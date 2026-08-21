@@ -53,7 +53,7 @@
   --dur: 0.15s;
 }
 
-.anytable-host {
+.rendertable-host {
   --at-font: var(--font-body);
   --at-size: 0.85rem;
   --at-fg: var(--color-ink);

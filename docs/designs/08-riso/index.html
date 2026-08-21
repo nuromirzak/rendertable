@@ -1,4 +1,4 @@
-<title>anytable — the two-ink table press</title>
+<title>rendertable — the two-ink table press</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -377,8 +377,8 @@ footer{border-top:6px double var(--ink);padding-block:1.6rem 2.4rem;margin-top:1
       <a class="brand" href="#">any<em>table</em></a>
       <nav class="mast-links" aria-label="Site">
         <a href="../../play/">sandbox</a>
-        <a href="https://github.com/nuromirzak/anytable">github</a>
-        <a href="https://www.npmjs.com/package/anytable">npm</a>
+        <a href="https://github.com/nuromirzak/rendertable">github</a>
+        <a href="https://www.npmjs.com/package/rendertable">npm</a>
       </nav>
     </div>
   </div>
@@ -390,7 +390,7 @@ footer{border-top:6px double var(--ink);padding-block:1.6rem 2.4rem;margin-top:1
       <div>
         <h1>Any data in. One table out.</h1>
         <p class="lede">Throw any data at one function and get back a sortable, searchable, accessible HTML table.</p>
-        <p class="install"><span class="dollar">$</span><code id="install-cmd">npm i anytable</code><button class="copy-btn" id="copy" type="button">copy</button></p>
+        <p class="install"><span class="dollar">$</span><code id="install-cmd">npm i rendertable</code><button class="copy-btn" id="copy" type="button">copy</button></p>
         <p class="facts"><b>5.6 KB</b> gzip · <b>0</b> dependencies · <b>0</b> polyfills · <b>7</b> input shapes · <b>1</b> function</p>
       </div>
       <div class="demo at-zone">
@@ -419,7 +419,7 @@ footer{border-top:6px double var(--ink);padding-block:1.6rem 2.4rem;margin-top:1
   <section class="section wrap">
     <div class="sec-head">
       <h2>Seven shapes, in stock.</h2>
-      <p>The whole catalogue of inputs one function accepts. Every proof below is printed live by <code>anytable.renderTable</code> — sort them, they are real.</p>
+      <p>The whole catalogue of inputs one function accepts. Every proof below is printed live by <code>rendertable.renderTable</code> — sort them, they are real.</p>
     </div>
     <div class="catalogue at-zone" id="catalogue">
       <div class="cell">
@@ -478,7 +478,7 @@ QCOM,20,8.7"</pre>
       </div>
       <div class="cell">
         <div class="cell-head"><span class="cell-no">№ ∞</span><span class="cell-name">describe()</span><span class="cell-note">The whole API as JSON, for agents that read machines, not docs.</span></div>
-        <pre>anytable.describe()</pre>
+        <pre>rendertable.describe()</pre>
         <p class="prints">returns ↓</p>
         <pre id="describe-out" aria-label="describe() output"></pre>
       </div>
@@ -487,12 +487,12 @@ QCOM,20,8.7"</pre>
 
   <section class="section wrap">
     <div class="sec-head">
-      <h2>Why anytable</h2>
+      <h2>Why rendertable</h2>
     </div>
     <div class="compare-scroll">
       <table class="compare">
         <thead>
-          <tr><th scope="col"><span class="visually-hidden">Criterion</span></th><th scope="col" class="us">anytable</th><th scope="col">Grid.js 6.2</th><th scope="col">Tabulator 6.5</th></tr>
+          <tr><th scope="col"><span class="visually-hidden">Criterion</span></th><th scope="col" class="us">rendertable</th><th scope="col">Grid.js 6.2</th><th scope="col">Tabulator 6.5</th></tr>
         </thead>
         <tbody>
           <tr><th scope="row">Bundle (gzip)</th><td class="us">5.6 KB</td><td>16.5 KB</td><td>102 KB</td></tr>
@@ -519,20 +519,20 @@ QCOM,20,8.7"</pre>
     <div class="install-grid">
       <div class="install-col">
         <p class="col-label">With a bundler</p>
-        <pre>npm install anytable
+        <pre>npm install rendertable
 
-import { renderTable, toRows, describe } from "anytable";</pre>
+import { renderTable, toRows, describe } from "rendertable";</pre>
       </div>
       <div class="install-col">
         <p class="col-label">No build step</p>
-        <pre>&lt;script src="https://cdn.jsdelivr.net/npm/anytable/dist/index.global.js"&gt;&lt;/script&gt;
+        <pre>&lt;script src="https://cdn.jsdelivr.net/npm/rendertable/dist/index.global.js"&gt;&lt;/script&gt;
 
-anytable.renderTable("#app", data);</pre>
+rendertable.renderTable("#app", data);</pre>
       </div>
     </div>
     <div class="ctas">
       <a class="btn" href="../../play/">Open the sandbox</a>
-      <a class="ghost" href="https://github.com/nuromirzak/anytable#configuration">All options →</a>
+      <a class="ghost" href="https://github.com/nuromirzak/rendertable#configuration">All options →</a>
     </div>
   </section>
 
@@ -557,11 +557,11 @@ anytable.renderTable("#app", data);</pre>
   <div class="wrap colophon">
     <span>MIT © Nurmukhammed Omirzak</span>
     <span class="inks"><span class="swatch blue" aria-hidden="true"></span><span class="swatch pink" aria-hidden="true"></span>set in Bricolage Grotesque · printed in two inks</span>
-    <span><a href="https://github.com/nuromirzak/anytable">source</a> · <a href="../../llms.txt">llms.txt</a></span>
+    <span><a href="https://github.com/nuromirzak/rendertable">source</a> · <a href="../../llms.txt">llms.txt</a></span>
   </div>
 </footer>
 
-<script src="../../anytable.js"></script>
+<script src="../../rendertable.js"></script>
 <script>
 const SAMPLES = {
   "JSON": JSON.stringify([
@@ -581,7 +581,7 @@ const chips = [...document.querySelectorAll(".chip")];
 
 function renderDemo(){
   try{
-    anytable.renderTable("#demo-out", input.value, { hide:["id"], dense:true });
+    rendertable.renderTable("#demo-out", input.value, { hide:["id"], dense:true });
     err.textContent = "";
   }catch(e){
     err.textContent = "unparseable — keep typing";
@@ -609,11 +609,11 @@ renderDemo();
 const copyBtn = document.getElementById("copy");
 copyBtn.addEventListener("click", async () => {
   try{
-    await navigator.clipboard.writeText("npm i anytable");
+    await navigator.clipboard.writeText("npm i rendertable");
     copyBtn.textContent = "copied";
     setTimeout(() => copyBtn.textContent = "copy", 1400);
   }catch(e){
-    copyBtn.textContent = "npm i anytable";
+    copyBtn.textContent = "npm i rendertable";
   }
 });
 
@@ -634,12 +634,12 @@ const CELLS = {
 
 document.querySelectorAll(".cell-out").forEach(el => {
   const [data, opts] = CELLS[el.dataset.shape];
-  anytable.renderTable(el, data, opts);
+  rendertable.renderTable(el, data, opts);
 });
 
 try{
   document.getElementById("describe-out").textContent =
-    JSON.stringify(anytable.describe(), null, 1);
+    JSON.stringify(rendertable.describe(), null, 1);
 }catch(e){
   document.getElementById("describe-out").textContent = "{ … call it in your console … }";
 }

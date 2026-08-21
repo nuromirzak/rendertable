@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>anytable — any data in, one table out</title>
+<title>rendertable — any data in, one table out</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
@@ -272,11 +272,11 @@ footer a{color:var(--muted)}
 <div class="shell">
 
 <nav aria-label="Main">
-  <a class="brand" href="#">anytable</a>
+  <a class="brand" href="#">rendertable</a>
   <ul>
     <li><a href="../../play/">sandbox</a></li>
-    <li><a href="https://github.com/nuromirzak/anytable">github</a></li>
-    <li><a href="https://www.npmjs.com/package/anytable">npm</a></li>
+    <li><a href="https://github.com/nuromirzak/rendertable">github</a></li>
+    <li><a href="https://www.npmjs.com/package/rendertable">npm</a></li>
   </ul>
 </nav>
 
@@ -286,7 +286,7 @@ footer a{color:var(--muted)}
     <p class="thesis">Throw any data at one function and get back a sortable, searchable, accessible HTML table.</p>
     <div class="install-line">
       <span class="prompt" aria-hidden="true">$</span>
-      <code id="install-cmd">npm i anytable</code>
+      <code id="install-cmd">npm i rendertable</code>
       <button class="copy-btn" id="copy-install" type="button" aria-label="Copy install command">copy</button>
     </div>
     <p class="facts"><strong>5.6&nbsp;KB</strong> gzip&nbsp;·&nbsp;<strong>0</strong> dependencies&nbsp;·&nbsp;<strong>0</strong> polyfills&nbsp;·&nbsp;<strong>7</strong> input shapes&nbsp;·&nbsp;<strong>1</strong> function</p>
@@ -305,7 +305,7 @@ footer a{color:var(--muted)}
 
 <section class="split split--flip" aria-labelledby="why-h">
   <div class="pane-text">
-    <h2 id="why-h">Why anytable</h2>
+    <h2 id="why-h">Why rendertable</h2>
     <ul class="points">
       <li><strong>Zero attack surface</strong> — <span>no deps, no polyfills: nothing to compromise, one file to audit.</span></li>
       <li><strong>SSR-safe</strong> — <span>importing is side-effect-free; <code class="mono">toRows()</code> and <code class="mono">describe()</code> run on the server; only <code class="mono">renderTable</code> touches the DOM.</span></li>
@@ -319,7 +319,7 @@ footer a{color:var(--muted)}
       <div class="compare-scroll">
         <table class="vs">
           <thead>
-            <tr><th scope="col"></th><th scope="col">anytable</th><th scope="col">Grid.js 6.2</th><th scope="col">Tabulator 6.5</th></tr>
+            <tr><th scope="col"></th><th scope="col">rendertable</th><th scope="col">Grid.js 6.2</th><th scope="col">Tabulator 6.5</th></tr>
           </thead>
           <tbody>
             <tr><th scope="row">Bundle (gzip)</th><td class="win">5.6 KB</td><td>16.5 KB</td><td>102 KB</td></tr>
@@ -340,19 +340,19 @@ footer a{color:var(--muted)}
     <p>One package from npm, or one script tag from a CDN. Either way you get the same three functions and nothing else.</p>
     <div class="ctas">
       <a class="cta cta--accent" href="../../play/">Open the sandbox</a>
-      <a class="cta" href="https://github.com/nuromirzak/anytable#configuration">All options</a>
+      <a class="cta" href="https://github.com/nuromirzak/rendertable#configuration">All options</a>
     </div>
   </div>
   <div class="pane-proof">
     <div class="codeblock">
       <span class="codeblock-label">npm / esm</span>
-      <pre><code>npm install anytable
-<span class="kw">import</span> { renderTable, toRows, describe } <span class="kw">from</span> <span class="str">"anytable"</span>;</code></pre>
+      <pre><code>npm install rendertable
+<span class="kw">import</span> { renderTable, toRows, describe } <span class="kw">from</span> <span class="str">"rendertable"</span>;</code></pre>
     </div>
     <div class="codeblock">
       <span class="codeblock-label">cdn / global</span>
-      <pre><code>&lt;script src=<span class="str">"https://cdn.jsdelivr.net/npm/anytable/dist/index.global.js"</span>&gt;&lt;/script&gt;
-anytable.renderTable(<span class="str">"#app"</span>, data);</code></pre>
+      <pre><code>&lt;script src=<span class="str">"https://cdn.jsdelivr.net/npm/rendertable/dist/index.global.js"</span>&gt;&lt;/script&gt;
+rendertable.renderTable(<span class="str">"#app"</span>, data);</code></pre>
     </div>
   </div>
 </section>
@@ -360,7 +360,7 @@ anytable.renderTable(<span class="str">"#app"</span>, data);</code></pre>
 <section class="split split--flip" aria-labelledby="phil-h">
   <div class="pane-text">
     <h2 id="phil-h">Philosophy</h2>
-    <p>Throw data in, get a table out — with zero ceremony. anytable is an opinionated data viewer, not a table construction kit.</p>
+    <p>Throw data in, get a table out — with zero ceremony. rendertable is an opinionated data viewer, not a table construction kit.</p>
     <ul class="convictions">
       <li><strong>Data-format-agnostic</strong> — <span>one entry point sniffs the shape.</span></li>
       <li><strong>Convention over configuration</strong> — <span>config only narrows, never builds.</span></li>
@@ -374,21 +374,21 @@ anytable.renderTable(<span class="str">"#app"</span>, data);</code></pre>
     <div class="describe-block">
       <pre id="describe-out" tabindex="0" aria-label="Output of describe()"></pre>
     </div>
-    <p class="describe-note">↑ live output of <code>anytable.describe()</code> — the whole API, as JSON, for humans and agents alike.</p>
+    <p class="describe-note">↑ live output of <code>rendertable.describe()</code> — the whole API, as JSON, for humans and agents alike.</p>
   </div>
 </section>
 
 <footer>
   <span>MIT © Nurmukhammed Omirzak</span>
   <div class="links">
-    <a href="https://github.com/nuromirzak/anytable">source</a>
+    <a href="https://github.com/nuromirzak/rendertable">source</a>
     <a href="../../llms.txt">llms.txt</a>
   </div>
 </footer>
 
 </div>
 
-<script src="../../anytable.js"></script>
+<script src="../../rendertable.js"></script>
 <script>
 const SAMPLES = {
   "JSON": JSON.stringify([
@@ -408,7 +408,7 @@ let activeChip = null;
 
 function render() {
   try {
-    anytable.renderTable("#demo-out", input.value, { dense: true });
+    rendertable.renderTable("#demo-out", input.value, { dense: true });
   } catch (e) {
     document.getElementById("demo-out").textContent = "Could not parse that — keep typing.";
   }
@@ -443,7 +443,7 @@ input.addEventListener("input", () => {
 });
 
 document.getElementById("copy-install").addEventListener("click", (e) => {
-  navigator.clipboard.writeText("npm i anytable").then(() => {
+  navigator.clipboard.writeText("npm i rendertable").then(() => {
     e.target.textContent = "copied";
     setTimeout(() => { e.target.textContent = "copy"; }, 1200);
   });
@@ -451,7 +451,7 @@ document.getElementById("copy-install").addEventListener("click", (e) => {
 
 const desc = document.getElementById("describe-out");
 try {
-  desc.textContent = JSON.stringify(anytable.describe(), null, 2);
+  desc.textContent = JSON.stringify(rendertable.describe(), null, 2);
 } catch (e) {
   desc.textContent = "describe() unavailable in this build.";
 }

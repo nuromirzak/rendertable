@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>anytable playground</title>
+<title>rendertable playground</title>
 <style>
   :root{
     --bg:#f6f7f9; --panel:#fff; --ink:#161821; --muted:#6b6f7d;
@@ -41,8 +41,8 @@
 </style>
 </head>
 <body>
-<h1>anytable sandbox</h1>
-<p class="sub">Edit data on the left, table re-renders live. <a href="../" style="color:var(--accent)">← back to anytable</a></p>
+<h1>rendertable sandbox</h1>
+<p class="sub">Edit data on the left, table re-renders live. <a href="../" style="color:var(--accent)">← back to rendertable</a></p>
 
 <div class="grid">
   <section class="panel">
@@ -68,7 +68,7 @@
   </section>
 </div>
 
-<script src="../anytable.js"></script>
+<script src="../rendertable.js"></script>
 <script>
 const PRESETS = {
   "Nested JSON": JSON.stringify([
@@ -81,7 +81,7 @@ const PRESETS = {
   "JSONL": '{"run":1,"model":"opus","score":{"acc":0.91,"f1":0.88}}\n{"run":2,"model":"fable","score":{"acc":0.93,"f1":0.90}}\n{"run":3,"model":"haiku","score":{"acc":0.85,"f1":0.81}}',
   "Matrix": JSON.stringify([["name","km","pace"],["long run",18,"5:40"],["tempo",8,"4:55"],["recovery",6,"6:30"]],null,2),
   "{columns, rows}": JSON.stringify({columns:["item","qty","price"],rows:[["gel",4,1200],["cap",1,8900],["socks",2,3400]]},null,2),
-  "Single object": JSON.stringify({name:"anytable",zeroDeps:true,formats:{count:7},author:{login:"nurma"}},null,2)
+  "Single object": JSON.stringify({name:"rendertable",zeroDeps:true,formats:{count:7},author:{login:"nurma"}},null,2)
 };
 
 const $ = (id) => document.getElementById(id);
@@ -116,8 +116,8 @@ function run() {
   const only = csvList($("o-only").value); if (only.length) opts.only = only;
   const ps = parseInt($("o-pageSize").value, 10); if (ps > 0) opts.pageSize = ps;
   try {
-    anytable.renderTable($("mount"), $("data").value, opts);
-    $("call").textContent = "anytable.renderTable(mount, data, " + JSON.stringify(opts) + ")";
+    rendertable.renderTable($("mount"), $("data").value, opts);
+    $("call").textContent = "rendertable.renderTable(mount, data, " + JSON.stringify(opts) + ")";
   } catch (e) {
     $("err").textContent = String(e);
   }

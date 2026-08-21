@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>anytable — the table function</title>
+<title>rendertable — the table function</title>
 <meta name="description" content="Zero-dependency function that renders JSON, CSV, JSONL, or a matrix as a sortable, searchable, accessible HTML table. 5.6 KB gzip.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -102,7 +102,7 @@
 <div class="wrap">
   <nav>
     <span class="brand">any<span>table</span></span>
-    <span class="lk"><a href="../../play/index.html">Sandbox</a><a href="https://github.com/nuromirzak/anytable">GitHub</a><a href="https://www.npmjs.com/package/anytable">npm</a></span>
+    <span class="lk"><a href="../../play/index.html">Sandbox</a><a href="https://github.com/nuromirzak/rendertable">GitHub</a><a href="https://www.npmjs.com/package/rendertable">npm</a></span>
   </nav>
 
   <header>
@@ -110,7 +110,7 @@
     <h1>The table function.</h1>
     <p class="lede">Throw any data at one function and get back a sortable, searchable, accessible HTML table. JSON, CSV, JSONL, a matrix — it sniffs the shape and unwraps nested objects into columns on its own.</p>
     <div class="row">
-      <span class="install"><b>$</b>npm i anytable</span>
+      <span class="install"><b>$</b>npm i rendertable</span>
       <a href="../../play/index.html">Try it live →</a>
     </div>
     <div class="facts"><span><b>5.6 KB</b> gzip</span><span><b>0</b> deps</span><span><b>0</b> polyfills</span><span><b>7</b> input shapes</span><span><b>1</b> function</span></div>
@@ -128,9 +128,9 @@
   </div>
 
   <section>
-    <div class="h2row"><h2>Why anytable</h2><span>vs the alternatives</span></div>
+    <div class="h2row"><h2>Why rendertable</h2><span>vs the alternatives</span></div>
     <table class="cmp">
-      <thead><tr><th></th><th>anytable</th><th>Grid.js 6.2</th><th>Tabulator 6.5</th></tr></thead>
+      <thead><tr><th></th><th>rendertable</th><th>Grid.js 6.2</th><th>Tabulator 6.5</th></tr></thead>
       <tbody>
         <tr><th>Bundle (gzip)</th><td class="win">5.6 KB</td><td>16.5 KB</td><td>102 KB</td></tr>
         <tr><th>Dependencies</th><td class="win">0</td><td>1 (Preact)</td><td>0</td></tr>
@@ -151,15 +151,15 @@
   <section>
     <div class="h2row"><h2>Install</h2><span>npm or a script tag</span></div>
     <pre><span class="c">// npm</span>
-npm install anytable
-<span class="k">import</span> { renderTable, toRows, describe } <span class="k">from</span> "anytable";
+npm install rendertable
+<span class="k">import</span> { renderTable, toRows, describe } <span class="k">from</span> "rendertable";
 
 <span class="c">// or a script tag, no build step</span>
-&lt;script src="https://cdn.jsdelivr.net/npm/anytable/dist/index.global.js"&gt;&lt;/script&gt;
-anytable.<span class="k">renderTable</span>("#app", data);</pre>
+&lt;script src="https://cdn.jsdelivr.net/npm/rendertable/dist/index.global.js"&gt;&lt;/script&gt;
+rendertable.<span class="k">renderTable</span>("#app", data);</pre>
     <div class="cta">
       <a class="btn btn-1" href="../../play/index.html">Open the sandbox</a>
-      <a class="btn btn-2" href="https://github.com/nuromirzak/anytable#configuration">All options</a>
+      <a class="btn btn-2" href="https://github.com/nuromirzak/rendertable#configuration">All options</a>
     </div>
   </section>
 
@@ -179,11 +179,11 @@ anytable.<span class="k">renderTable</span>("#app", data);</pre>
 
   <footer>
     <span>MIT © Nurmukhammed Omirzak</span>
-    <span><a href="https://github.com/nuromirzak/anytable">source</a> · <a href="../../llms.txt">llms.txt</a></span>
+    <span><a href="https://github.com/nuromirzak/rendertable">source</a> · <a href="../../llms.txt">llms.txt</a></span>
   </footer>
 </div>
 
-<script src="../../anytable.js"></script>
+<script src="../../rendertable.js"></script>
 <script>
 const SAMPLES = {
   "JSON": JSON.stringify([
@@ -207,7 +207,7 @@ Object.keys(SAMPLES).forEach((k) => {
   chips.appendChild(b);
 });
 src.value = SAMPLES[cur];
-function run(){ try { anytable.renderTable("#out", src.value, { hide:["id"], dense:true }); } catch(e){} }
+function run(){ try { rendertable.renderTable("#out", src.value, { hide:["id"], dense:true }); } catch(e){} }
 src.addEventListener("input", () => { [...chips.children].forEach(c=>c.classList.remove("on")); run(); });
 run();
 </script>

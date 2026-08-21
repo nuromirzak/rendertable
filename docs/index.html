@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>anytable — throw data in, get a table out</title>
+<title>rendertable — throw data in, get a table out</title>
 <meta name="description" content="Zero-dependency JavaScript function that turns JSON, JSONL, CSV/TSV, matrices, or {columns, rows} into a sortable, searchable, accessible HTML table. 5.6 KB gzip.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -98,8 +98,8 @@
     <a class="brand" href="./"><b>any</b>table</a>
     <div class="links">
       <a href="./play/">sandbox</a>
-      <a href="https://github.com/nuromirzak/anytable">github</a>
-      <a href="https://www.npmjs.com/package/anytable">npm</a>
+      <a href="https://github.com/nuromirzak/rendertable">github</a>
+      <a href="https://www.npmjs.com/package/rendertable">npm</a>
     </div>
   </nav>
 
@@ -136,10 +136,10 @@
     </section>
 
     <section>
-      <h2>Why anytable</h2>
+      <h2>Why rendertable</h2>
       <div style="overflow-x:auto">
       <table class="cmp">
-        <thead><tr><th></th><th>anytable</th><th>Grid.js 6.2</th><th>Tabulator 6.5</th></tr></thead>
+        <thead><tr><th></th><th>rendertable</th><th>Grid.js 6.2</th><th>Tabulator 6.5</th></tr></thead>
         <tbody>
           <tr><td>Bundle (gzip)</td><td><b>5.6 KB</b></td><td>16.5 KB</td><td>102 KB</td></tr>
           <tr><td>Dependencies</td><td><b>0</b></td><td>1 (Preact)</td><td>0</td></tr>
@@ -159,15 +159,15 @@
     <section>
       <h2>Install</h2>
       <pre><span class="c">// npm</span>
-npm install anytable
-<span class="fn">import</span> { renderTable, toRows, describe } <span class="fn">from</span> <span class="str">"anytable"</span>;
+npm install rendertable
+<span class="fn">import</span> { renderTable, toRows, describe } <span class="fn">from</span> <span class="str">"rendertable"</span>;
 
 <span class="c">// or a script tag, no build step</span>
-&lt;script src=<span class="str">"https://cdn.jsdelivr.net/npm/anytable/dist/index.global.js"</span>&gt;&lt;/script&gt;
-anytable.<span class="fn">renderTable</span>(<span class="str">"#app"</span>, data);</pre>
+&lt;script src=<span class="str">"https://cdn.jsdelivr.net/npm/rendertable/dist/index.global.js"</span>&gt;&lt;/script&gt;
+rendertable.<span class="fn">renderTable</span>(<span class="str">"#app"</span>, data);</pre>
       <div class="cta">
         <a class="btn btn-primary" href="./play/">Open the sandbox</a>
-        <a class="btn btn-ghost" href="https://github.com/nuromirzak/anytable#configuration">All options</a>
+        <a class="btn btn-ghost" href="https://github.com/nuromirzak/rendertable#configuration">All options</a>
       </div>
     </section>
 
@@ -185,16 +185,16 @@ anytable.<span class="fn">renderTable</span>(<span class="str">"#app"</span>, da
     <section>
       <h2>For AI agents</h2>
       <p class="sub" style="margin-bottom:10px">Agents use <code>describe()</code> to read the whole API as JSON - signature, input shapes, options, CSS variables - and generate a working call without docs.</p>
-      <pre>anytable.<span class="fn">describe</span>()  <span class="c">// → machine-readable API description</span></pre>
+      <pre>rendertable.<span class="fn">describe</span>()  <span class="c">// → machine-readable API description</span></pre>
     </section>
   </main>
 
   <footer>
-    MIT © Nurmukhammed Omirzak · <a href="https://github.com/nuromirzak/anytable">source</a> · <a href="./llms.txt">llms.txt</a>
+    MIT © Nurmukhammed Omirzak · <a href="https://github.com/nuromirzak/rendertable">source</a> · <a href="./llms.txt">llms.txt</a>
   </footer>
 </div>
 
-<script src="./anytable.js"></script>
+<script src="./rendertable.js"></script>
 <script>
 const SAMPLES = {
   "JSON": JSON.stringify([
@@ -224,7 +224,7 @@ Object.keys(SAMPLES).forEach((k) => {
 });
 src.value = SAMPLES[cur];
 function run() {
-  try { anytable.renderTable("#out", src.value, { hide: ["id"], dense: true }); } catch (e) {}
+  try { rendertable.renderTable("#out", src.value, { hide: ["id"], dense: true }); } catch (e) {}
 }
 src.addEventListener("input", () => {
   [...fmt.children].forEach((c) => c.classList.remove("on"));

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>anytable — any data, one function, one table</title>
+<title>rendertable — any data, one function, one table</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Geist:wght@400;600&display=swap" rel="stylesheet">
@@ -184,11 +184,11 @@ footer .foot-links a:hover{color:var(--accent)}
 <body>
 <nav class="wrap" aria-label="Main">
   <div class="nav-row">
-    <a class="brand" href="#top"><span class="ps1">❯</span> anytable</a>
+    <a class="brand" href="#top"><span class="ps1">❯</span> rendertable</a>
     <div class="nav-links">
       <a href="../../play/">sandbox</a>
-      <a href="https://github.com/nuromirzak/anytable">github</a>
-      <a href="https://www.npmjs.com/package/anytable">npm</a>
+      <a href="https://github.com/nuromirzak/rendertable">github</a>
+      <a href="https://www.npmjs.com/package/rendertable">npm</a>
     </div>
   </div>
 </nav>
@@ -196,17 +196,17 @@ footer .foot-links a:hover{color:var(--accent)}
 <header class="wrap" id="top">
   <div class="hero-grid">
     <div class="fade">
-      <h1>anytable<span class="cursor" aria-hidden="true"></span></h1>
+      <h1>rendertable<span class="cursor" aria-hidden="true"></span></h1>
       <p class="thesis">Throw any data at one function and get back a sortable, searchable, accessible HTML table.</p>
       <div class="install-line">
         <span class="ps1" aria-hidden="true">$</span>
-        <code id="install-cmd">npm i anytable</code>
-        <button class="copy-btn" type="button" data-copy="npm i anytable">copy</button>
+        <code id="install-cmd">npm i rendertable</code>
+        <button class="copy-btn" type="button" data-copy="npm i rendertable">copy</button>
       </div>
       <p class="facts"><b>5.6 KB</b> gzip · <b>0</b> dependencies · <b>0</b> polyfills · <b>7</b> input shapes · <b>1</b> function</p>
       <div class="hero-ctas">
         <a class="cta cta-primary" href="../../play/">Open the sandbox</a>
-        <a class="cta cta-ghost" href="https://github.com/nuromirzak/anytable#configuration">All options</a>
+        <a class="cta cta-ghost" href="https://github.com/nuromirzak/rendertable#configuration">All options</a>
       </div>
     </div>
     <div class="term fade at-zone">
@@ -230,12 +230,12 @@ footer .foot-links a:hover{color:var(--accent)}
 
 <main>
 <section class="wrap" id="why">
-  <h2><span class="ps1">❯</span>why anytable</h2>
+  <h2><span class="ps1">❯</span>why rendertable</h2>
   <p class="section-lede">The comparison is the argument. Same job, three libraries, one order of magnitude.</p>
   <div class="cmp-scroll" role="region" aria-label="Library comparison" tabindex="0">
     <table class="cmp">
       <thead>
-        <tr><th scope="col"><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Metric</span></th><th scope="col">anytable</th><th scope="col">Grid.js 6.2</th><th scope="col">Tabulator 6.5</th></tr>
+        <tr><th scope="col"><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Metric</span></th><th scope="col">rendertable</th><th scope="col">Grid.js 6.2</th><th scope="col">Tabulator 6.5</th></tr>
       </thead>
       <tbody>
         <tr><th scope="row">Bundle (gzip)</th><td class="win">5.6 KB</td><td>16.5 KB</td><td>102 KB</td></tr>
@@ -260,22 +260,22 @@ footer .foot-links a:hover{color:var(--accent)}
   <div class="install-blocks">
     <div class="install-card">
       <div class="term-title" style="border-bottom:1px solid var(--rule)"><span>module</span></div>
-      <button class="copy-btn copy-abs" type="button" data-copy='npm install anytable
-import { renderTable, toRows, describe } from "anytable";'>copy</button>
-      <pre><code><span class="tok-c">$</span> npm install anytable
-<span class="tok-k">import</span> { renderTable, toRows, describe } <span class="tok-k">from</span> <span class="tok-s">"anytable"</span>;</code></pre>
+      <button class="copy-btn copy-abs" type="button" data-copy='npm install rendertable
+import { renderTable, toRows, describe } from "rendertable";'>copy</button>
+      <pre><code><span class="tok-c">$</span> npm install rendertable
+<span class="tok-k">import</span> { renderTable, toRows, describe } <span class="tok-k">from</span> <span class="tok-s">"rendertable"</span>;</code></pre>
     </div>
     <div class="install-card">
       <div class="term-title" style="border-bottom:1px solid var(--rule)"><span>script tag</span></div>
-      <button class="copy-btn copy-abs" type="button" data-copy='<script src="https://cdn.jsdelivr.net/npm/anytable/dist/index.global.js"></script>
-anytable.renderTable("#app", data);'>copy</button>
-      <pre><code>&lt;<span class="tok-k">script</span> src=<span class="tok-s">"https://cdn.jsdelivr.net/npm/anytable/dist/index.global.js"</span>&gt;&lt;/<span class="tok-k">script</span>&gt;
-anytable.<span class="tok-k">renderTable</span>(<span class="tok-s">"#app"</span>, data);</code></pre>
+      <button class="copy-btn copy-abs" type="button" data-copy='<script src="https://cdn.jsdelivr.net/npm/rendertable/dist/index.global.js"></script>
+rendertable.renderTable("#app", data);'>copy</button>
+      <pre><code>&lt;<span class="tok-k">script</span> src=<span class="tok-s">"https://cdn.jsdelivr.net/npm/rendertable/dist/index.global.js"</span>&gt;&lt;/<span class="tok-k">script</span>&gt;
+rendertable.<span class="tok-k">renderTable</span>(<span class="tok-s">"#app"</span>, data);</code></pre>
     </div>
   </div>
   <div class="install-ctas">
     <a class="cta cta-primary" href="../../play/">Open the sandbox</a>
-    <a class="cta cta-ghost" href="https://github.com/nuromirzak/anytable#configuration">All options</a>
+    <a class="cta cta-ghost" href="https://github.com/nuromirzak/rendertable#configuration">All options</a>
   </div>
 </section>
 
@@ -286,8 +286,8 @@ anytable.<span class="tok-k">renderTable</span>(<span class="tok-s">"#app"</span
     <div class="block">
       <div class="block-code">
         <div class="term-title"><span>hide + dense</span></div>
-        <button class="copy-btn copy-abs" type="button" data-copy='anytable.renderTable("#out", team, { hide: ["id", "address.*"], dense: true });'>copy</button>
-        <pre><code>anytable.<span class="tok-k">renderTable</span>(<span class="tok-s">"#out"</span>, team, {
+        <button class="copy-btn copy-abs" type="button" data-copy='rendertable.renderTable("#out", team, { hide: ["id", "address.*"], dense: true });'>copy</button>
+        <pre><code>rendertable.<span class="tok-k">renderTable</span>(<span class="tok-s">"#out"</span>, team, {
   hide: [<span class="tok-s">"id"</span>, <span class="tok-s">"address.*"</span>],
   dense: <span class="tok-k">true</span>
 });</code></pre>
@@ -300,8 +300,8 @@ anytable.<span class="tok-k">renderTable</span>(<span class="tok-s">"#app"</span
     <div class="block">
       <div class="block-code">
         <div class="term-title"><span>pageSize + title</span></div>
-        <button class="copy-btn copy-abs" type="button" data-copy='anytable.renderTable("#out", runsJsonl, { title: "LLM runs", pageSize: 3, dense: true });'>copy</button>
-        <pre><code>anytable.<span class="tok-k">renderTable</span>(<span class="tok-s">"#out"</span>, runsJsonl, {
+        <button class="copy-btn copy-abs" type="button" data-copy='rendertable.renderTable("#out", runsJsonl, { title: "LLM runs", pageSize: 3, dense: true });'>copy</button>
+        <pre><code>rendertable.<span class="tok-k">renderTable</span>(<span class="tok-s">"#out"</span>, runsJsonl, {
   title: <span class="tok-s">"LLM runs"</span>,
   pageSize: <span class="tok-k">3</span>,
   dense: <span class="tok-k">true</span>
@@ -315,8 +315,8 @@ anytable.<span class="tok-k">renderTable</span>(<span class="tok-s">"#app"</span
     <div class="block">
       <div class="block-code">
         <div class="term-title"><span>only + format</span></div>
-        <button class="copy-btn copy-abs" type="button" data-copy='anytable.renderTable("#out", team, { only: ["name", "salary"], format: { salary: v => "$" + v }, dense: true });'>copy</button>
-        <pre><code>anytable.<span class="tok-k">renderTable</span>(<span class="tok-s">"#out"</span>, team, {
+        <button class="copy-btn copy-abs" type="button" data-copy='rendertable.renderTable("#out", team, { only: ["name", "salary"], format: { salary: v => "$" + v }, dense: true });'>copy</button>
+        <pre><code>rendertable.<span class="tok-k">renderTable</span>(<span class="tok-s">"#out"</span>, team, {
   only: [<span class="tok-s">"name"</span>, <span class="tok-s">"salary"</span>],
   format: { salary: v =&gt; <span class="tok-s">"$"</span> + v },
   dense: <span class="tok-k">true</span>
@@ -330,14 +330,14 @@ anytable.<span class="tok-k">renderTable</span>(<span class="tok-s">"#app"</span
     <div class="block">
       <div class="block-code">
         <div class="term-title"><span>describe() — the library documents itself</span></div>
-        <button class="copy-btn copy-abs" type="button" data-copy='anytable.renderTable("#out", anytable.describe().options, { dense: true, hide: ["default"] });'>copy</button>
-        <pre><code>anytable.<span class="tok-k">renderTable</span>(<span class="tok-s">"#out"</span>,
-  anytable.<span class="tok-k">describe</span>().options,
+        <button class="copy-btn copy-abs" type="button" data-copy='rendertable.renderTable("#out", rendertable.describe().options, { dense: true, hide: ["default"] });'>copy</button>
+        <pre><code>rendertable.<span class="tok-k">renderTable</span>(<span class="tok-s">"#out"</span>,
+  rendertable.<span class="tok-k">describe</span>().options,
   { dense: <span class="tok-k">true</span>, hide: [<span class="tok-s">"default"</span>] }
 );</code></pre>
       </div>
       <div class="block-prev">
-        <div class="term-title"><span>output — the options table is rendered by anytable itself</span></div>
+        <div class="term-title"><span>output — the options table is rendered by rendertable itself</span></div>
         <div id="ex-describe"></div>
       </div>
     </div>
@@ -364,12 +364,12 @@ anytable.<span class="tok-k">renderTable</span>(<span class="tok-s">"#app"</span
 <footer class="wrap">
   <span class="ps1" aria-hidden="true">$</span> exit 0 — MIT © Nurmukhammed Omirzak
   <span class="foot-links">
-    <a href="https://github.com/nuromirzak/anytable">source</a>
+    <a href="https://github.com/nuromirzak/rendertable">source</a>
     <a href="../../llms.txt">llms.txt</a>
   </span>
 </footer>
 
-<script src="../../anytable.js"></script>
+<script src="../../rendertable.js"></script>
 <script>
 (function(){
   var SAMPLES = {
@@ -391,7 +391,7 @@ anytable.<span class="tok-k">renderTable</span>(<span class="tok-s">"#app"</span
 
   function renderDemo(){
     try{
-      anytable.renderTable("#demo-out", input.value, { dense:true, hide:["id"] });
+      rendertable.renderTable("#demo-out", input.value, { dense:true, hide:["id"] });
       status.textContent = "";
     }catch(e){
       status.textContent = "parse error: " + e.message;
@@ -428,10 +428,10 @@ anytable.<span class="tok-k">renderTable</span>(<span class="tok-s">"#app"</span
     '{"run":6,"model":"haiku","score":{"acc":0.86}}'
   ].join("\n");
 
-  anytable.renderTable("#ex-hide", team, { hide:["id","address.*"], dense:true });
-  anytable.renderTable("#ex-page", runsJsonl, { title:"LLM runs", pageSize:3, dense:true });
-  anytable.renderTable("#ex-format", team, { only:["name","salary"], format:{ salary:function(v){ return "$" + v; } }, dense:true });
-  anytable.renderTable("#ex-describe", anytable.describe().options, { dense:true, hide:["default"] });
+  rendertable.renderTable("#ex-hide", team, { hide:["id","address.*"], dense:true });
+  rendertable.renderTable("#ex-page", runsJsonl, { title:"LLM runs", pageSize:3, dense:true });
+  rendertable.renderTable("#ex-format", team, { only:["name","salary"], format:{ salary:function(v){ return "$" + v; } }, dense:true });
+  rendertable.renderTable("#ex-describe", rendertable.describe().options, { dense:true, hide:["default"] });
 
   document.querySelectorAll(".copy-btn").forEach(function(btn){
     btn.addEventListener("click", function(){

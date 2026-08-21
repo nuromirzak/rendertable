@@ -1,18 +1,18 @@
-# anytable landing — shared content brief
+# rendertable landing — shared content brief
 
 Every design variant renders THIS content. Order of sections b/c/d, headings, and tone may vary by theme; facts and code may not.
 
 ## a. Hero (must be first)
-- Name: **anytable**
+- Name: **rendertable**
 - Thesis line: "Throw any data at one function and get back a sortable, searchable, accessible HTML table."
-- Short install command visibly in hero: `npm i anytable` (a theme may instead show `<script src="https://cdn.jsdelivr.net/npm/anytable/dist/index.global.js">`)
-- LIVE DEMO in hero: editable input with format chips (JSON / CSV / TSV / JSONL / {columns, rows}) feeding a real `anytable.renderTable` output. The demo must work.
+- Short install command visibly in hero: `npm i rendertable` (a theme may instead show `<script src="https://cdn.jsdelivr.net/npm/rendertable/dist/index.global.js">`)
+- LIVE DEMO in hero: editable input with format chips (JSON / CSV / TSV / JSONL / {columns, rows}) feeding a real `rendertable.renderTable` output. The demo must work.
 - Facts line: `5.6 KB gzip · 0 dependencies · 0 polyfills · 7 input shapes · 1 function`
 
-## b. Why anytable
+## b. Why rendertable
 Comparison table:
 
-|  | anytable | Grid.js 6.2 | Tabulator 6.5 |
+|  | rendertable | Grid.js 6.2 | Tabulator 6.5 |
 | --- | --- | --- | --- |
 | Bundle (gzip) | **5.6 KB** | 16.5 KB | 102 KB |
 | Dependencies | **0** | 1 (Preact) | 0 |
@@ -30,14 +30,14 @@ Five points:
 
 ## c. Install
 ```
-npm install anytable
-import { renderTable, toRows, describe } from "anytable";
+npm install rendertable
+import { renderTable, toRows, describe } from "rendertable";
 ```
 ```
-<script src="https://cdn.jsdelivr.net/npm/anytable/dist/index.global.js"></script>
-anytable.renderTable("#app", data);
+<script src="https://cdn.jsdelivr.net/npm/rendertable/dist/index.global.js"></script>
+rendertable.renderTable("#app", data);
 ```
-CTAs: "Open the sandbox" → `../../play/` and "All options" → `https://github.com/nuromirzak/anytable#configuration`
+CTAs: "Open the sandbox" → `../../play/` and "All options" → `https://github.com/nuromirzak/rendertable#configuration`
 
 ## d. Philosophy
 Thesis: "Throw data in, get a table out — with zero ceremony." An opinionated data viewer, not a table construction kit.
@@ -50,18 +50,18 @@ Five convictions (short forms allowed):
 Closing line: "The value is not in what you can configure. It is in the 90% of cases that need no configuration at all."
 
 ## Chrome
-- Nav: brand "anytable" + links: sandbox (`../../play/`), github, npm.
+- Nav: brand "rendertable" + links: sandbox (`../../play/`), github, npm.
 - Footer: `MIT © Nurmukhammed Omirzak` + source + llms.txt links.
 
 ## Hard tech constraints
 - One self-contained `index.html`. Vanilla HTML/CSS/JS. No frameworks, no build.
-- Load the library with `<script src="../../anytable.js"></script>` (path is correct from `docs/designs/<NN-slug>/index.html`).
+- Load the library with `<script src="../../rendertable.js"></script>` (path is correct from `docs/designs/<NN-slug>/index.html`).
 - External assets: Google Fonts only.
 - Demo wiring reference (adapt freely to the theme):
 
 ```html
 <div id="out"></div>
-<script src="../../anytable.js"></script>
+<script src="../../rendertable.js"></script>
 <script>
 const SAMPLES = {
   "JSON": JSON.stringify([
@@ -74,7 +74,7 @@ const SAMPLES = {
   "JSONL": '{"run":1,"score":{"acc":0.91}}\n{"run":2,"score":{"acc":0.93}}',
   "{columns, rows}": JSON.stringify({columns:["item","qty"],rows:[["gel",4],["cap",1]]},null,2)
 };
-anytable.renderTable("#out", SAMPLES["JSON"], { hide: ["id"], dense: true });
+rendertable.renderTable("#out", SAMPLES["JSON"], { hide: ["id"], dense: true });
 </script>
 ```
 

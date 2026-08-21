@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>anytable — 5.6 KB, one function, any data</title>
+<title>rendertable — 5.6 KB, one function, any data</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -350,11 +350,11 @@ body.palette-lock { overflow: hidden; }
 
 <nav class="nav" aria-label="Main">
   <div class="wrap nav__inner">
-    <a class="nav__brand" href="#top">anytable<span class="tick" aria-hidden="true">▮</span></a>
+    <a class="nav__brand" href="#top">rendertable<span class="tick" aria-hidden="true">▮</span></a>
     <div class="nav__links">
       <a href="../../play/">sandbox</a>
-      <a href="https://github.com/nuromirzak/anytable" data-optional>github</a>
-      <a href="https://www.npmjs.com/package/anytable" data-optional>npm</a>
+      <a href="https://github.com/nuromirzak/rendertable" data-optional>github</a>
+      <a href="https://www.npmjs.com/package/rendertable" data-optional>npm</a>
     </div>
     <button class="kbtn" id="cmdk-btn" type="button" aria-haspopup="dialog" aria-expanded="false">
       <span>Search</span><kbd class="kbd-hint">⌘K</kbd>
@@ -370,10 +370,10 @@ body.palette-lock { overflow: hidden; }
       <p class="hero__stat tnum" aria-label="5.6 kilobytes"><span id="stat-num">5.6</span><span class="unit">KB</span></p>
       <h1 class="hero__h1">Throw any data at <em>one function</em> and get back a sortable, searchable, accessible HTML table.</h1>
       <p class="hero__facts tnum"><b>5.6 KB</b> gzip<span class="sep">·</span><b>0</b> dependencies<span class="sep">·</span><b>0</b> polyfills<span class="sep">·</span><b>7</b> input shapes<span class="sep">·</span><b>1</b> function</p>
-      <p class="install-line"><span class="ps1" aria-hidden="true">$</span><code id="install-cmd">npm i anytable</code><button type="button" id="copy-btn" aria-label="Copy install command">copy</button></p>
+      <p class="install-line"><span class="ps1" aria-hidden="true">$</span><code id="install-cmd">npm i rendertable</code><button type="button" id="copy-btn" aria-label="Copy install command">copy</button></p>
       <div class="hero__ctas">
-        <a class="btn-outline" href="#why">Why anytable</a>
-        <a class="btn-outline" href="https://github.com/nuromirzak/anytable#configuration">All options</a>
+        <a class="btn-outline" href="#why">Why rendertable</a>
+        <a class="btn-outline" href="https://github.com/nuromirzak/rendertable#configuration">All options</a>
       </div>
     </div>
     <div class="demo">
@@ -401,14 +401,14 @@ body.palette-lock { overflow: hidden; }
 <section class="block" id="why">
   <div class="wrap">
     <div class="reveal">
-      <h2 class="block__title">Why anytable</h2>
-      <p class="block__lede">Table libraries grew into frameworks. anytable stays a function — small enough to audit in one sitting, honest enough to compare in one table.</p>
+      <h2 class="block__title">Why rendertable</h2>
+      <p class="block__lede">Table libraries grew into frameworks. rendertable stays a function — small enough to audit in one sitting, honest enough to compare in one table.</p>
     </div>
     <div class="reveal">
       <div class="cmp-scroll" tabindex="0" role="region" aria-label="Comparison with Grid.js and Tabulator">
         <table class="cmp">
           <thead>
-            <tr><th scope="col"><span style="position:absolute;clip:rect(0 0 0 0)">Criterion</span></th><th scope="col" class="us">anytable</th><th scope="col">Grid.js 6.2</th><th scope="col">Tabulator 6.5</th></tr>
+            <tr><th scope="col"><span style="position:absolute;clip:rect(0 0 0 0)">Criterion</span></th><th scope="col" class="us">rendertable</th><th scope="col">Grid.js 6.2</th><th scope="col">Tabulator 6.5</th></tr>
           </thead>
           <tbody>
             <tr><th scope="row">Bundle (gzip)</th><td class="us tnum">5.6 KB</td><td class="tnum">16.5 KB</td><td class="tnum">102 KB</td></tr>
@@ -464,18 +464,18 @@ body.palette-lock { overflow: hidden; }
     <div class="band__grid reveal">
       <div class="codecard">
         <div class="codecard__bar"><span class="mono-label">npm + esm</span><span class="ok">3 KB PARSED</span></div>
-        <pre><code><span class="tm">$</span> npm install anytable
-<span class="tk">import</span> { renderTable, toRows, describe } <span class="tk">from</span> <span class="ts">"anytable"</span>;</code></pre>
+        <pre><code><span class="tm">$</span> npm install rendertable
+<span class="tk">import</span> { renderTable, toRows, describe } <span class="tk">from</span> <span class="ts">"rendertable"</span>;</code></pre>
       </div>
       <div class="codecard">
         <div class="codecard__bar"><span class="mono-label">cdn + global</span><span class="ok">200 OK</span></div>
-        <pre><code><span class="tm">&lt;</span><span class="tk">script</span> src=<span class="ts">"https://cdn.jsdelivr.net/npm/anytable/dist/index.global.js"</span><span class="tm">&gt;&lt;/</span><span class="tk">script</span><span class="tm">&gt;</span>
-anytable.<span class="tk">renderTable</span>(<span class="ts">"#app"</span>, data);</code></pre>
+        <pre><code><span class="tm">&lt;</span><span class="tk">script</span> src=<span class="ts">"https://cdn.jsdelivr.net/npm/rendertable/dist/index.global.js"</span><span class="tm">&gt;&lt;/</span><span class="tk">script</span><span class="tm">&gt;</span>
+rendertable.<span class="tk">renderTable</span>(<span class="ts">"#app"</span>, data);</code></pre>
       </div>
     </div>
     <div class="band__ctas reveal">
       <a class="btn-primary" href="../../play/">Open the sandbox</a>
-      <a class="btn-outline" href="https://github.com/nuromirzak/anytable#configuration">All options</a>
+      <a class="btn-outline" href="https://github.com/nuromirzak/rendertable#configuration">All options</a>
     </div>
   </div>
 </section>
@@ -500,10 +500,10 @@ anytable.<span class="tk">renderTable</span>(<span class="ts">"#app"</span>, dat
 
 <footer>
   <div class="wrap foot__inner">
-    <span class="brand">anytable</span>
+    <span class="brand">rendertable</span>
     <span class="tnum">MIT © Nurmukhammed Omirzak</span>
-    <a href="https://github.com/nuromirzak/anytable">source</a>
-    <a href="https://github.com/nuromirzak/anytable/blob/main/llms.txt">llms.txt</a>
+    <a href="https://github.com/nuromirzak/rendertable">source</a>
+    <a href="https://github.com/nuromirzak/rendertable/blob/main/llms.txt">llms.txt</a>
   </div>
 </footer>
 
@@ -516,7 +516,7 @@ anytable.<span class="tk">renderTable</span>(<span class="ts">"#app"</span>, dat
   </div>
 </div>
 
-<script src="../../anytable.js"></script>
+<script src="../../rendertable.js"></script>
 <script>
 (function () {
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -545,7 +545,7 @@ anytable.<span class="tk">renderTable</span>(<span class="ts">"#app"</span>, dat
   function render() {
     var raw = input.value;
     try {
-      anytable.renderTable("#out", raw, { hide: ["id"], dense: true });
+      rendertable.renderTable("#out", raw, { hide: ["id"], dense: true });
       var rows = document.querySelectorAll("#out tbody tr").length;
       status.className = "demo__status";
       status.textContent = "rendered · " + rows + " rows";
@@ -631,13 +631,13 @@ anytable.<span class="tk">renderTable</span>(<span class="ts">"#app"</span>, dat
 
   var COMMANDS = [
     { label: "Open the sandbox", hint: "go", run: function () { window.location.href = "../../play/"; } },
-    { label: "Copy npm i anytable", hint: "copy", run: function () { if (navigator.clipboard) navigator.clipboard.writeText("npm i anytable"); } },
-    { label: "Why anytable", hint: "jump", run: function () { document.getElementById("why").scrollIntoView(); } },
+    { label: "Copy npm i rendertable", hint: "copy", run: function () { if (navigator.clipboard) navigator.clipboard.writeText("npm i rendertable"); } },
+    { label: "Why rendertable", hint: "jump", run: function () { document.getElementById("why").scrollIntoView(); } },
     { label: "Install", hint: "jump", run: function () { document.getElementById("install").scrollIntoView(); } },
     { label: "Philosophy", hint: "jump", run: function () { document.getElementById("philosophy").scrollIntoView(); } },
-    { label: "GitHub repository", hint: "open", run: function () { window.open("https://github.com/nuromirzak/anytable", "_blank", "noopener"); } },
-    { label: "npm package", hint: "open", run: function () { window.open("https://www.npmjs.com/package/anytable", "_blank", "noopener"); } },
-    { label: "All configuration options", hint: "open", run: function () { window.open("https://github.com/nuromirzak/anytable#configuration", "_blank", "noopener"); } }
+    { label: "GitHub repository", hint: "open", run: function () { window.open("https://github.com/nuromirzak/rendertable", "_blank", "noopener"); } },
+    { label: "npm package", hint: "open", run: function () { window.open("https://www.npmjs.com/package/rendertable", "_blank", "noopener"); } },
+    { label: "All configuration options", hint: "open", run: function () { window.open("https://github.com/nuromirzak/rendertable#configuration", "_blank", "noopener"); } }
   ];
 
   var filtered = COMMANDS.slice();

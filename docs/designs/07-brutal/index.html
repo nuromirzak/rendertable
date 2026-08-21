@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>anytable — throw data in, get a table out</title>
+<title>rendertable — throw data in, get a table out</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;700&family=Geist+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -352,11 +352,11 @@ footer a:hover{color:var(--accent)}
 <body>
 <a class="skip" href="#demo">Skip to the live demo</a>
 <nav aria-label="Main">
-  <a class="wordmark" href="#">anytable</a>
+  <a class="wordmark" href="#">rendertable</a>
   <ul class="nav-links">
     <li><a href="../../play/">Sandbox</a></li>
-    <li><a href="https://github.com/nuromirzak/anytable">GitHub</a></li>
-    <li><a href="https://www.npmjs.com/package/anytable">npm</a></li>
+    <li><a href="https://github.com/nuromirzak/rendertable">GitHub</a></li>
+    <li><a href="https://www.npmjs.com/package/rendertable">npm</a></li>
   </ul>
 </nav>
 
@@ -368,7 +368,7 @@ footer a:hover{color:var(--accent)}
       <span class="sweep sweep-3"><span class="h1-accent">Zero ceremony.</span></span>
     </h1>
     <p class="thesis">Throw any data at one function and get back a sortable, searchable, accessible HTML table.</p>
-    <p class="install-line"><span class="dollar" aria-hidden="true">$</span><code>npm i anytable</code></p>
+    <p class="install-line"><span class="dollar" aria-hidden="true">$</span><code>npm i rendertable</code></p>
 
     <section class="demo" id="demo" aria-label="Live demo">
       <div class="demo-head">
@@ -393,7 +393,7 @@ footer a:hover{color:var(--accent)}
 <section class="bleed" aria-labelledby="believe-h">
   <div class="bleed-inner">
     <h2 id="believe-h">What we <span class="h1-accent">believe</span></h2>
-    <p style="max-width:44ch;font-size:1.15rem;font-weight:700;margin-bottom:2.5rem">anytable is an opinionated data viewer, not a table construction kit.</p>
+    <p style="max-width:44ch;font-size:1.15rem;font-weight:700;margin-bottom:2.5rem">rendertable is an opinionated data viewer, not a table construction kit.</p>
     <ul class="claims">
       <li><em>Data-format-agnostic.</em>
         <span class="gloss">One entry point sniffs the shape. JSON, CSV, TSV, JSONL, matrices, {columns, rows} — all the same call.</span>
@@ -417,11 +417,11 @@ footer a:hover{color:var(--accent)}
 
 <section class="why" aria-labelledby="why-h">
   <div class="why-inner">
-    <h2 id="why-h">Why anytable</h2>
+    <h2 id="why-h">Why rendertable</h2>
     <div class="table-frame">
       <table class="compare">
         <thead>
-          <tr><th scope="col"><span style="position:absolute;left:-9999px">Criterion</span></th><th scope="col">anytable</th><th scope="col">Grid.js 6.2</th><th scope="col">Tabulator 6.5</th></tr>
+          <tr><th scope="col"><span style="position:absolute;left:-9999px">Criterion</span></th><th scope="col">rendertable</th><th scope="col">Grid.js 6.2</th><th scope="col">Tabulator 6.5</th></tr>
         </thead>
         <tbody>
           <tr><th scope="row">Bundle (gzip)</th><td class="win">5.6 KB</td><td>16.5 KB</td><td>102 KB</td></tr>
@@ -448,18 +448,18 @@ footer a:hover{color:var(--accent)}
     <div class="code-cols">
       <div class="code-block">
         <span class="panel-label">npm</span>
-        <pre><code><span class="kw">npm install</span> anytable
-<span class="kw">import</span> { renderTable, toRows, describe } <span class="kw">from</span> "anytable";</code></pre>
+        <pre><code><span class="kw">npm install</span> rendertable
+<span class="kw">import</span> { renderTable, toRows, describe } <span class="kw">from</span> "rendertable";</code></pre>
       </div>
       <div class="code-block">
         <span class="panel-label">CDN</span>
-        <pre><code>&lt;<span class="kw">script</span> src="https://cdn.jsdelivr.net/npm/anytable/dist/index.global.js"&gt;&lt;/<span class="kw">script</span>&gt;
-anytable.<span class="kw">renderTable</span>("#app", data);</code></pre>
+        <pre><code>&lt;<span class="kw">script</span> src="https://cdn.jsdelivr.net/npm/rendertable/dist/index.global.js"&gt;&lt;/<span class="kw">script</span>&gt;
+rendertable.<span class="kw">renderTable</span>("#app", data);</code></pre>
       </div>
     </div>
     <div class="ctas">
       <a class="cta" href="../../play/">Open the sandbox</a>
-      <a class="cta cta-ghost" href="https://github.com/nuromirzak/anytable#configuration">All options</a>
+      <a class="cta cta-ghost" href="https://github.com/nuromirzak/rendertable#configuration">All options</a>
     </div>
   </div>
 </section>
@@ -467,12 +467,12 @@ anytable.<span class="kw">renderTable</span>("#app", data);</code></pre>
 <footer>
   <p>MIT © Nurmukhammed Omirzak</p>
   <ul class="foot-links">
-    <li><a href="https://github.com/nuromirzak/anytable">Source</a></li>
+    <li><a href="https://github.com/nuromirzak/rendertable">Source</a></li>
     <li><a href="../../llms.txt">llms.txt</a></li>
   </ul>
 </footer>
 
-<script src="../../anytable.js"></script>
+<script src="../../rendertable.js"></script>
 <script>
 const SAMPLES = {
   "JSON": JSON.stringify([
@@ -490,7 +490,7 @@ const src = document.getElementById("src");
 const chipsWrap = document.getElementById("chips");
 
 function render() {
-  anytable.renderTable("#out", src.value, { hide: ["id"], dense: true, emptyText: "Nothing parseable yet — keep typing." });
+  rendertable.renderTable("#out", src.value, { hide: ["id"], dense: true, emptyText: "Nothing parseable yet — keep typing." });
 }
 
 function setActive(name) {

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>anytable — any data in, one table out</title>
+<title>rendertable — any data in, one table out</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -284,11 +284,11 @@ footer{border-top:2px solid var(--ink)}
 
   <nav>
     <div class="shell nav-in">
-      <a class="brand" href="#">anytable<span class="period"></span></a>
+      <a class="brand" href="#">rendertable<span class="period"></span></a>
       <div class="nav-links">
         <a href="../../play/">sandbox</a>
-        <a href="https://github.com/nuromirzak/anytable">github</a>
-        <a href="https://www.npmjs.com/package/anytable">npm</a>
+        <a href="https://github.com/nuromirzak/rendertable">github</a>
+        <a href="https://www.npmjs.com/package/rendertable">npm</a>
       </div>
     </div>
   </nav>
@@ -296,11 +296,11 @@ footer{border-top:2px solid var(--ink)}
   <header class="hero">
     <div class="shell">
       <div class="hero-numeral" aria-hidden="true">7</div>
-      <h1>anytable<span class="period"></span></h1>
+      <h1>rendertable<span class="period"></span></h1>
       <p class="thesis">Throw any data at one function and get back a sortable, searchable, accessible HTML table.</p>
       <div class="install-strip">
         <span class="sq" aria-hidden="true"></span>
-        <code id="install-cmd">npm i anytable</code>
+        <code id="install-cmd">npm i rendertable</code>
         <button type="button" id="copy-btn" aria-label="Copy install command">copy</button>
       </div>
       <p class="facts label">5.6 KB gzip · 0 dependencies · 0 polyfills · 7 input shapes · 1 function</p>
@@ -335,12 +335,12 @@ footer{border-top:2px solid var(--ink)}
     <div class="shell">
       <div class="sec-numeral" aria-hidden="true">5.6</div>
       <span class="bar" aria-hidden="true"></span>
-      <h2>why anytable</h2>
+      <h2>why rendertable</h2>
       <div class="g12 why-grid">
         <div class="cell cmp-cell">
           <table class="cmp">
             <thead>
-              <tr><th scope="col"></th><th scope="col">anytable</th><th scope="col">Grid.js 6.2</th><th scope="col">Tabulator 6.5</th></tr>
+              <tr><th scope="col"></th><th scope="col">rendertable</th><th scope="col">Grid.js 6.2</th><th scope="col">Tabulator 6.5</th></tr>
             </thead>
             <tbody>
               <tr><th scope="row">Bundle (gzip)</th><td class="us"><em>5.6 KB</em></td><td>16.5 KB</td><td>102 KB</td></tr>
@@ -355,7 +355,7 @@ footer{border-top:2px solid var(--ink)}
           <span class="label">bundle, gzip, to scale</span>
           <div class="steps">
             <div class="step">
-              <span class="num">5.6<small>anytable</small></span>
+              <span class="num">5.6<small>rendertable</small></span>
               <div class="track"><span class="fill" style="width:5.5%"></span></div>
             </div>
             <div class="step">
@@ -407,18 +407,18 @@ footer{border-top:2px solid var(--ink)}
       <div class="g12 inst-grid">
         <div class="inst-cell">
           <span class="label">module</span>
-          <pre class="code">npm install anytable
-import { renderTable, toRows, describe } from "anytable";</pre>
+          <pre class="code">npm install rendertable
+import { renderTable, toRows, describe } from "rendertable";</pre>
         </div>
         <div class="inst-cell">
           <span class="label">script tag</span>
-          <pre class="code">&lt;script src="https://cdn.jsdelivr.net/npm/anytable/dist/index.global.js"&gt;&lt;/script&gt;
-anytable.renderTable("#app", data);</pre>
+          <pre class="code">&lt;script src="https://cdn.jsdelivr.net/npm/rendertable/dist/index.global.js"&gt;&lt;/script&gt;
+rendertable.renderTable("#app", data);</pre>
         </div>
       </div>
       <div class="ctas">
         <a class="cta" href="../../play/">Open the sandbox <span class="arr" aria-hidden="true"></span></a>
-        <a class="cta" href="https://github.com/nuromirzak/anytable#configuration">All options <span class="arr" aria-hidden="true"></span></a>
+        <a class="cta" href="https://github.com/nuromirzak/rendertable#configuration">All options <span class="arr" aria-hidden="true"></span></a>
       </div>
     </div>
   </section>
@@ -468,14 +468,14 @@ anytable.renderTable("#app", data);</pre>
     <div class="shell foot-in">
       <span class="label"><span class="register" aria-hidden="true"></span>MIT © Nurmukhammed Omirzak</span>
       <div class="foot-links label">
-        <a href="https://github.com/nuromirzak/anytable">source</a>
+        <a href="https://github.com/nuromirzak/rendertable">source</a>
         <a href="../../llms.txt">llms.txt</a>
       </div>
     </div>
   </footer>
 </div>
 
-<script src="../../anytable.js"></script>
+<script src="../../rendertable.js"></script>
 <script>
 const SAMPLES = {
   "JSON": JSON.stringify([
@@ -502,7 +502,7 @@ let currentFmt = "JSON";
 
 function render(note){
   try{
-    anytable.renderTable("#demo-out", input.value, { hide: ["id"], dense: true });
+    rendertable.renderTable("#demo-out", input.value, { hide: ["id"], dense: true });
     status.textContent = note || "rendered";
     status.classList.remove("err");
   }catch(e){
@@ -528,7 +528,7 @@ input.addEventListener("input", () => {
 });
 
 document.getElementById("copy-btn").addEventListener("click", (e) => {
-  navigator.clipboard.writeText("npm i anytable").then(() => {
+  navigator.clipboard.writeText("npm i rendertable").then(() => {
     e.target.textContent = "copied";
     setTimeout(() => { e.target.textContent = "copy"; }, 1400);
   });

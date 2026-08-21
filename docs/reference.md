@@ -1,11 +1,11 @@
-# anytable — reference
+# rendertable — reference
 
 Full API, configuration, styling, and accessibility. For the overview and philosophy, see the [README](../README.md).
 
 ## API
 
 ```js
-import { renderTable, toRows, describe } from "anytable";
+import { renderTable, toRows, describe } from "rendertable";
 ```
 
 - `renderTable(target, data, opts?)` → `{ redraw(), element }`. Renders into `target` (a CSS selector or element).
@@ -16,7 +16,7 @@ import { renderTable, toRows, describe } from "anytable";
 
 ## Accepted data shapes
 
-`data` can be any of these — `anytable` detects which:
+`data` can be any of these — `rendertable` detects which:
 
 ```js
 renderTable("#app", [{ id: 1, user: { name: "Aida", city: "Almaty" } }]); // JSON array

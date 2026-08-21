@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>anytable — a memorandum on tables</title>
+<title>rendertable — a memorandum on tables</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,700;0,6..72,800;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -357,11 +357,11 @@ blockquote.closing{
     <span>Vol. I, No. 6 · August 2026</span>
     <nav aria-label="Site">
       <a href="../../play/">Sandbox</a>
-      <a href="https://github.com/nuromirzak/anytable">GitHub</a>
-      <a href="https://www.npmjs.com/package/anytable">npm</a>
+      <a href="https://github.com/nuromirzak/rendertable">GitHub</a>
+      <a href="https://www.npmjs.com/package/rendertable">npm</a>
     </nav>
   </div>
-  <h1>anytable<span class="tld">.</span></h1>
+  <h1>rendertable<span class="tld">.</span></h1>
   <div class="masthead__rules" aria-hidden="true"></div>
   <p class="masthead__tag">A memorandum concerning the rendering of tabular matter, set in one function.</p>
 </header>
@@ -369,7 +369,7 @@ blockquote.closing{
 <main class="memo">
   <p class="lede">Throw any data at one function and get back a sortable, searchable, accessible HTML table. That is the entire proposition, and this memo will not enlarge it. What follows is the evidence.</p>
 
-  <p class="install-line"><code><span class="ps1">$ </span>npm i anytable</code></p>
+  <p class="install-line"><code><span class="ps1">$ </span>npm i rendertable</code></p>
   <p class="facts">5.6 KB gzip · 0 dependencies · 0 polyfills · 7 input shapes · 1 function</p>
 
   <figure class="exhibit">
@@ -398,7 +398,7 @@ blockquote.closing{
   <div class="compare">
     <table>
       <thead>
-        <tr><th scope="col"></th><th scope="col">anytable</th><th scope="col">Grid.js 6.2</th><th scope="col">Tabulator 6.5</th></tr>
+        <tr><th scope="col"></th><th scope="col">rendertable</th><th scope="col">Grid.js 6.2</th><th scope="col">Tabulator 6.5</th></tr>
       </thead>
       <tbody>
         <tr><th scope="row">Bundle (gzip)</th><td class="win">5.6 KB</td><td>16.5 KB</td><td>102 KB</td></tr>
@@ -425,21 +425,21 @@ blockquote.closing{
   <p>From a package manager, the library arrives as three named exports.</p>
   <figure class="codeblock">
     <figcaption>via npm</figcaption>
-    <pre><code>npm install anytable
-import { renderTable, toRows, describe } from "anytable";</code></pre>
+    <pre><code>npm install rendertable
+import { renderTable, toRows, describe } from "rendertable";</code></pre>
   </figure>
   <p>From a script tag, it arrives as a single global.</p>
   <figure class="codeblock">
     <figcaption>via CDN</figcaption>
-    <pre><code>&lt;script src="https://cdn.jsdelivr.net/npm/anytable/dist/index.global.js"&gt;&lt;/script&gt;
-anytable.renderTable("#app", data);</code></pre>
+    <pre><code>&lt;script src="https://cdn.jsdelivr.net/npm/rendertable/dist/index.global.js"&gt;&lt;/script&gt;
+rendertable.renderTable("#app", data);</code></pre>
   </figure>
-  <p>The impatient reader may <a href="../../play/">open the sandbox</a> and paste their own data; the thorough one will find <a href="https://github.com/nuromirzak/anytable#configuration">all options</a> documented in the repository.</p>
+  <p>The impatient reader may <a href="../../play/">open the sandbox</a> and paste their own data; the thorough one will find <a href="https://github.com/nuromirzak/rendertable#configuration">all options</a> documented in the repository.</p>
 
   <p class="ornament" aria-hidden="true">❦</p>
 
   <h2 class="inline">A note on philosophy</h2>
-  <p>Throw data in, get a table out — with zero ceremony. anytable is an opinionated data viewer, not a table construction kit, and the opinions are these.</p>
+  <p>Throw data in, get a table out — with zero ceremony. rendertable is an opinionated data viewer, not a table construction kit, and the opinions are these.</p>
   <ul class="points">
     <li><b>Data-format-agnostic</b> — one entry point sniffs the shape.</li>
     <li><b>Convention over configuration</b> — config only narrows, never builds.</li>
@@ -457,15 +457,15 @@ anytable.renderTable("#app", data);</code></pre>
   <div class="colophon__inner">
     <span>MIT © Nurmukhammed Omirzak</span>
     <nav aria-label="Colophon">
-      <a href="https://github.com/nuromirzak/anytable">Source</a>
+      <a href="https://github.com/nuromirzak/rendertable">Source</a>
       <a href="../../llms.txt">llms.txt</a>
       <a href="../../play/">Sandbox</a>
-      <a href="https://www.npmjs.com/package/anytable">npm</a>
+      <a href="https://www.npmjs.com/package/rendertable">npm</a>
     </nav>
   </div>
 </footer>
 
-<script src="../../anytable.js"></script>
+<script src="../../rendertable.js"></script>
 <script>
 (function(){
   var SAMPLES = {
@@ -487,7 +487,7 @@ anytable.renderTable("#app", data);</code></pre>
   function render(){
     var value = input.value;
     try{
-      anytable.renderTable("#out", value, { hide: ["id"], dense: true });
+      rendertable.renderTable("#out", value, { hide: ["id"], dense: true });
       err.textContent = "";
     }catch(e){
       err.textContent = "Could not parse input — " + (e && e.message ? e.message : String(e));

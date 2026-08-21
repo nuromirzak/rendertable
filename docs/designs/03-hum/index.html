@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>anytable — any data in, one table out</title>
+<title>rendertable — any data in, one table out</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
@@ -203,11 +203,11 @@ table.cmp tbody th{font-weight:500;color:var(--ink-88)}
 <body>
 
 <nav class="nav" aria-label="Main">
-  <a class="wordmark" href="#"><span class="dot" aria-hidden="true"></span>anytable</a>
+  <a class="wordmark" href="#"><span class="dot" aria-hidden="true"></span>rendertable</a>
   <div class="nav-links">
     <a href="../../play/">Sandbox</a>
-    <a href="https://github.com/nuromirzak/anytable">GitHub</a>
-    <a href="https://www.npmjs.com/package/anytable">npm</a>
+    <a href="https://github.com/nuromirzak/rendertable">GitHub</a>
+    <a href="https://www.npmjs.com/package/rendertable">npm</a>
   </div>
 </nav>
 
@@ -215,7 +215,7 @@ table.cmp tbody th{font-weight:500;color:var(--ink-88)}
   <div class="hero-copy">
     <h1>Throw <span class="hl">any data</span> at one function.</h1>
     <p class="thesis">Get back a sortable, searchable, accessible HTML table. That's the whole job, and it does the whole job.</p>
-    <div class="install-line"><span class="ps1">$</span><span>npm i anytable</span><button class="copy-btn" id="copyInstall" type="button">Copy</button></div>
+    <div class="install-line"><span class="ps1">$</span><span>npm i rendertable</span><button class="copy-btn" id="copyInstall" type="button">Copy</button></div>
     <p class="facts">5.6 KB gzip · 0 dependencies · 0 polyfills · 7 input shapes · 1 function</p>
     <div class="hero-ctas">
       <a class="btn" id="ctaSandbox" href="../../play/">Open the sandbox</a>
@@ -244,11 +244,11 @@ table.cmp tbody th{font-weight:500;color:var(--ink-88)}
 </section>
 
 <section class="section why" id="why">
-  <h2>Why anytable</h2>
-  <p style="max-width:52ch">Table libraries grew into construction kits. anytable stays a viewer: it sniffs the shape of whatever you hand it and renders, no column schema required.</p>
+  <h2>Why rendertable</h2>
+  <p style="max-width:52ch">Table libraries grew into construction kits. rendertable stays a viewer: it sniffs the shape of whatever you hand it and renders, no column schema required.</p>
   <div class="cmp-wrap">
     <table class="cmp">
-      <thead><tr><th scope="col"></th><th scope="col">anytable</th><th scope="col">Grid.js 6.2</th><th scope="col">Tabulator 6.5</th></tr></thead>
+      <thead><tr><th scope="col"></th><th scope="col">rendertable</th><th scope="col">Grid.js 6.2</th><th scope="col">Tabulator 6.5</th></tr></thead>
       <tbody>
         <tr><th scope="row">Bundle (gzip)</th><td class="win">5.6 KB</td><td>16.5 KB</td><td>102 KB</td></tr>
         <tr><th scope="row">Dependencies</th><td class="win">0</td><td>1 (Preact)</td><td>0</td></tr>
@@ -276,7 +276,7 @@ table.cmp tbody th{font-weight:500;color:var(--ink-88)}
   <div class="tour-grid">
     <div>
       <h2>The API documents itself.</h2>
-      <p class="tour-note">One call returns the full option surface as JSON. An agent reads it; so can you. Here it is, rendered as a table — by anytable, obviously.</p>
+      <p class="tour-note">One call returns the full option surface as JSON. An agent reads it; so can you. Here it is, rendered as a table — by rendertable, obviously.</p>
       <button class="btn btn--sm" id="describeBtn" type="button">Call describe()</button>
     </div>
     <div class="tour-out" id="describeOut"></div>
@@ -288,18 +288,18 @@ table.cmp tbody th{font-weight:500;color:var(--ink-88)}
   <div class="codes">
     <div class="code-card">
       <span class="mono-label">npm / esm</span>
-      <pre>npm install anytable
-<span class="kw">import</span> { renderTable, toRows, describe } <span class="kw">from</span> <span class="str">"anytable"</span>;</pre>
+      <pre>npm install rendertable
+<span class="kw">import</span> { renderTable, toRows, describe } <span class="kw">from</span> <span class="str">"rendertable"</span>;</pre>
     </div>
     <div class="code-card">
       <span class="mono-label">cdn / script tag</span>
-      <pre>&lt;script src=<span class="str">"https://cdn.jsdelivr.net/npm/anytable/dist/index.global.js"</span>&gt;&lt;/script&gt;
-anytable.renderTable(<span class="str">"#app"</span>, data);</pre>
+      <pre>&lt;script src=<span class="str">"https://cdn.jsdelivr.net/npm/rendertable/dist/index.global.js"</span>&gt;&lt;/script&gt;
+rendertable.renderTable(<span class="str">"#app"</span>, data);</pre>
     </div>
   </div>
   <div class="install-ctas">
     <a class="btn" href="../../play/">Open the sandbox</a>
-    <a class="btn btn--outline" href="https://github.com/nuromirzak/anytable#configuration">All options</a>
+    <a class="btn btn--outline" href="https://github.com/nuromirzak/rendertable#configuration">All options</a>
   </div>
 </section>
 
@@ -307,7 +307,7 @@ anytable.renderTable(<span class="str">"#app"</span>, data);</pre>
   <div class="phil-grid">
     <div>
       <h2>Throw data in, get a table out.</h2>
-      <p>Zero ceremony. anytable is an opinionated data viewer, not a table construction kit.</p>
+      <p>Zero ceremony. rendertable is an opinionated data viewer, not a table construction kit.</p>
       <p class="phil-close">The value is not in what you can configure. It is in the <span class="hl hl--coral">90% of cases</span> that need no configuration at all.</p>
     </div>
     <ol>
@@ -326,11 +326,11 @@ anytable.renderTable(<span class="str">"#app"</span>, data);</pre>
   </div>
   <div class="footer-meta">
     <span>MIT © Nurmukhammed Omirzak</span>
-    <span><a href="https://github.com/nuromirzak/anytable">source</a> · <a href="../../llms.txt">llms.txt</a></span>
+    <span><a href="https://github.com/nuromirzak/rendertable">source</a> · <a href="../../llms.txt">llms.txt</a></span>
   </div>
 </footer>
 
-<script src="../../anytable.js"></script>
+<script src="../../rendertable.js"></script>
 <script>
 const SAMPLES = {
   "JSON": JSON.stringify([
@@ -352,7 +352,7 @@ function renderDemo(){
   const v = input.value.trim();
   if(!v){ status.textContent = ""; document.getElementById("out").innerHTML = ""; return; }
   try{
-    anytable.renderTable("#out", v, { hide:["id"], dense:true });
+    rendertable.renderTable("#out", v, { hide:["id"], dense:true });
     status.textContent = "";
   }catch(e){
     status.textContent = "couldn't parse that yet — keep typing";
@@ -399,7 +399,7 @@ function burst(x, y){
 }
 
 document.getElementById("copyInstall").addEventListener("click", function(ev){
-  navigator.clipboard.writeText("npm i anytable").then(()=>{
+  navigator.clipboard.writeText("npm i rendertable").then(()=>{
     this.textContent = "Copied";
     setTimeout(()=>{ this.textContent = "Copy"; }, 1400);
   });
@@ -408,8 +408,8 @@ document.getElementById("copyInstall").addEventListener("click", function(ev){
 
 const describeBtn = document.getElementById("describeBtn");
 function renderDescribe(){
-  const d = anytable.describe();
-  anytable.renderTable("#describeOut", d.options, { only:["name","type","default","description"], dense:true, title:"describe().options" });
+  const d = rendertable.describe();
+  rendertable.renderTable("#describeOut", d.options, { only:["name","type","default","description"], dense:true, title:"describe().options" });
 }
 describeBtn.addEventListener("click", (ev)=>{
   renderDescribe();

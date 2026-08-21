@@ -1,4 +1,4 @@
-# anytable — design system
+# rendertable — design system
 
 The chosen visual language: **Cobalt** (modern-minimal). White paper, one cobalt-blue accent, engineered restraint. All values are OKLCH and locked; use these tokens, do not introduce new colors. Canonical machine-readable copy: [`tokens.css`](./tokens.css).
 
@@ -60,11 +60,11 @@ Scale is a 1.2 (minor-third) ratio, `--step--1` … `--step-6`. Headings carry `
 
 4 px base scale (`--space-*`). Radii: `--radius-sm` 6px (inputs, cells), `--radius` 10px (panels), `--radius-lg` 16px (demo card). Motion: `--dur` 0.15s on `--ease-out`; respect `prefers-reduced-motion`.
 
-## anytable table binding
+## rendertable table binding
 
-The library reads `--at-*` variables from any ancestor. Add class `anytable-host` (defined in `tokens.css`) to the demo container so the table adopts Cobalt natively — accent, header, borders, and radius all map to the tokens above.
+The library reads `--at-*` variables from any ancestor. Add class `rendertable-host` (defined in `tokens.css`) to the demo container so the table adopts Cobalt natively — accent, header, borders, and radius all map to the tokens above.
 
 ```html
 <link rel="stylesheet" href="./tokens.css">
-<div id="app" class="anytable-host"></div>
+<div id="app" class="rendertable-host"></div>
 ```

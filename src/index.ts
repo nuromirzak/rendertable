@@ -309,7 +309,7 @@ function cmp(a: CellValue, b: CellValue): number {
   return sa.localeCompare(sb, undefined, { numeric: true });
 }
 
-const CSS_ID = "__anytable_css";
+const CSS_ID = "__rendertable_css";
 
 const CSS = `
 .at-wrap{

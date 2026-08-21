@@ -1,18 +1,18 @@
 <div align="center">
 
-# anytable
+# rendertable
 
 **Throw any data at one function, get back a real table.**
 
 Sortable, searchable, filterable, accessible HTML tables from JSON, CSV, JSONL, or a matrix — nested objects unwrapped automatically. Zero dependencies, 5.6 KB, one function.
 
-[![npm](https://img.shields.io/npm/v/anytable?color=2563ff&label=npm)](https://www.npmjs.com/package/anytable)
-[![bundle size](https://img.shields.io/bundlejs/size/anytable?color=2563ff&label=gzip)](https://bundlejs.com/?q=anytable)
-[![zero dependencies](https://img.shields.io/badge/dependencies-0-2563ff)](https://www.npmjs.com/package/anytable?activeTab=dependencies)
-[![types included](https://img.shields.io/npm/types/anytable?color=2563ff)](https://www.npmjs.com/package/anytable)
-[![license MIT](https://img.shields.io/npm/l/anytable?color=2563ff)](./LICENSE)
+[![npm](https://img.shields.io/npm/v/rendertable?color=2563ff&label=npm)](https://www.npmjs.com/package/rendertable)
+[![bundle size](https://img.shields.io/bundlejs/size/rendertable?color=2563ff&label=gzip)](https://bundlejs.com/?q=rendertable)
+[![zero dependencies](https://img.shields.io/badge/dependencies-0-2563ff)](https://www.npmjs.com/package/rendertable?activeTab=dependencies)
+[![types included](https://img.shields.io/npm/types/rendertable?color=2563ff)](https://www.npmjs.com/package/rendertable)
+[![license MIT](https://img.shields.io/npm/l/rendertable?color=2563ff)](./LICENSE)
 
-[Live demo &amp; sandbox](https://nuromirzak.github.io/anytable/) · [Docs](./docs/reference.md) · [Philosophy](#philosophy)
+[Live demo &amp; sandbox](https://nuromirzak.github.io/rendertable/) · [Docs](./docs/reference.md) · [Philosophy](#philosophy)
 
 </div>
 
@@ -20,7 +20,7 @@ Sortable, searchable, filterable, accessible HTML tables from JSON, CSV, JSONL, 
 renderTable("#app", data);
 ```
 
-That is the whole API. `data` can be any of these and `anytable` figures out which:
+That is the whole API. `data` can be any of these and `rendertable` figures out which:
 
 ```js
 renderTable("#app", [{ id: 1, user: { name: "Aida", city: "Almaty" } }]); // JSON array
@@ -34,9 +34,9 @@ renderTable("#app", "ticker\tpnl\nNVDA\t42.1");                            // CS
 
 Delimited strings detect their own separator: comma, tab, semicolon, or pipe.
 
-## Why anytable
+## Why rendertable
 
-|  | anytable | Grid.js 6.2 | Tabulator 6.5 |
+|  | rendertable | Grid.js 6.2 | Tabulator 6.5 |
 | --- | --- | --- | --- |
 | Bundle (gzip) | **5.6 KB** | 16.5 KB | 102 KB |
 | Dependencies | **0** | 1 (Preact) | 0 |
@@ -56,12 +56,12 @@ Sizes from [bundlephobia](https://bundlephobia.com), August 2026.
 
 **"Throw data in, get a table out" - with zero ceremony.**
 
-Most table libraries make you describe your table before you can see your data. `anytable` inverts that. It is an opinionated data viewer, not a table construction kit, and it is built on five convictions:
+Most table libraries make you describe your table before you can see your data. `rendertable` inverts that. It is an opinionated data viewer, not a table construction kit, and it is built on five convictions:
 
 - **Data-format-agnostic.** One entry point sniffs the shape. You think about your data, never about which parser to reach for.
 - **Convention over configuration.** Sane defaults do the work: sort and search are on, columns are discovered from the data. Configuration exists only to *narrow or remove*, never to stand the table up from nothing.
 - **Nested is a first-class citizen.** Real-world data is nested. Auto-unwrapping objects into `a.b.c` columns is not a feature flag, it is the baseline assumption.
-- **Batteries included, not headless.** Headless tables trade every line of markup you write for control you rarely need. `anytable` keeps the markup, semantics, and styling inside and exposes only behavior, because the goal is less code, not more.
+- **Batteries included, not headless.** Headless tables trade every line of markup you write for control you rarely need. `rendertable` keeps the markup, semantics, and styling inside and exposes only behavior, because the goal is less code, not more.
 - **A portable primitive.** Zero dependencies, one function, one theme-aware stylesheet. It runs anywhere JavaScript runs and is small enough to wrap - as a web component or a React component - without rewriting the core.
 
 The value is not in what you can configure. It is in the 90% of cases that need no configuration at all.
@@ -69,20 +69,20 @@ The value is not in what you can configure. It is in the 90% of cases that need 
 ## Install
 
 ```bash
-npm install anytable
+npm install rendertable
 ```
 
 ```js
-import { renderTable, toRows, describe } from "anytable";
+import { renderTable, toRows, describe } from "rendertable";
 ```
 
 Or straight from a CDN, no build step:
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/anytable/dist/index.global.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/rendertable/dist/index.global.js"></script>
 <div id="app"></div>
 <script>
-  anytable.renderTable("#app", DATA);
+  rendertable.renderTable("#app", DATA);
 </script>
 ```
 

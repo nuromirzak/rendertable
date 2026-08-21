@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>anytable — any data, rendered.</title>
+<title>rendertable — any data, rendered.</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -554,10 +554,10 @@ a:hover { color: var(--color-accent); }
 <body>
 
 <nav class="nav" aria-label="Main">
-  <a class="nav__brand" href="#top">anytable<span class="dot">.</span></a>
+  <a class="nav__brand" href="#top">rendertable<span class="dot">.</span></a>
   <a href="../../play/">sandbox</a>
-  <a href="https://github.com/nuromirzak/anytable">github</a>
-  <a href="https://www.npmjs.com/package/anytable">npm</a>
+  <a href="https://github.com/nuromirzak/rendertable">github</a>
+  <a href="https://www.npmjs.com/package/rendertable">npm</a>
 </nav>
 
 <header class="hero" id="top">
@@ -566,7 +566,7 @@ a:hover { color: var(--color-accent); }
       <span class="eyebrow">00 · One Function</span>
       <h1 class="hero__title">any data,&nbsp;<em>rendered</em>.</h1>
       <p class="hero__lede">throw any data at one function and get back a sortable, searchable, accessible html table.</p>
-      <p class="install"><span class="ps1">$</span><span>npm i anytable</span></p>
+      <p class="install"><span class="ps1">$</span><span>npm i rendertable</span></p>
       <span class="facts">5.6 kb gzip · 0 dependencies · 0 polyfills · 7 input shapes · 1 function</span>
     </div>
     <div class="instrument-rail">
@@ -603,14 +603,14 @@ a:hover { color: var(--color-accent); }
 <section class="section">
   <div class="section__inner">
     <span class="eyebrow">01 · Comparison</span>
-    <h2 class="section__title">why anytable</h2>
+    <h2 class="section__title">why rendertable</h2>
     <p class="section__lede">a data viewer measured against the table libraries you already know.</p>
     <div class="compare-card">
       <table class="compare">
         <thead>
           <tr>
             <th scope="col"><span class="visually-hidden">metric</span></th>
-            <th scope="col">anytable</th>
+            <th scope="col">rendertable</th>
             <th scope="col">grid.js 6.2</th>
             <th scope="col">tabulator 6.5</th>
           </tr>
@@ -691,18 +691,18 @@ a:hover { color: var(--color-accent); }
     <div class="codes">
       <div class="code">
         <span class="code__label">via npm</span>
-        <pre><code>npm install anytable
-<span class="tok">import</span> { renderTable, toRows, describe } <span class="tok">from</span> "anytable";</code></pre>
+        <pre><code>npm install rendertable
+<span class="tok">import</span> { renderTable, toRows, describe } <span class="tok">from</span> "rendertable";</code></pre>
       </div>
       <div class="code">
         <span class="code__label">via cdn</span>
-        <pre><code>&lt;script src="https://cdn.jsdelivr.net/npm/anytable/dist/index.global.js"&gt;&lt;/script&gt;
-anytable.<span class="tok">renderTable</span>("#app", data);</code></pre>
+        <pre><code>&lt;script src="https://cdn.jsdelivr.net/npm/rendertable/dist/index.global.js"&gt;&lt;/script&gt;
+rendertable.<span class="tok">renderTable</span>("#app", data);</code></pre>
       </div>
     </div>
     <div class="ctas">
       <a class="btn btn--primary" href="../../play/">open the sandbox</a>
-      <a class="btn btn--ghost" href="https://github.com/nuromirzak/anytable#configuration">all options</a>
+      <a class="btn btn--ghost" href="https://github.com/nuromirzak/rendertable#configuration">all options</a>
     </div>
   </div>
 </section>
@@ -741,12 +741,12 @@ anytable.<span class="tok">renderTable</span>("#app", data);</code></pre>
   <p class="footer__statement">the value is not in what you can configure. it is in the <em>90%</em> of cases that need no configuration at all.</p>
   <div class="footer__meta">
     <span>mit © nurmukhammed omirzak</span>
-    <a href="https://github.com/nuromirzak/anytable">source</a>
+    <a href="https://github.com/nuromirzak/rendertable">source</a>
     <a href="../../llms.txt">llms.txt</a>
   </div>
 </footer>
 
-<script src="../../anytable.js"></script>
+<script src="../../rendertable.js"></script>
 <script>
 (function () {
   var SAMPLES = {
@@ -766,7 +766,7 @@ anytable.<span class="tok">renderTable</span>("#app", data);</code></pre>
 
   function render() {
     try {
-      anytable.renderTable("#out", input.value, { hide: ["id"], dense: true, maxHeight: "260px" });
+      rendertable.renderTable("#out", input.value, { hide: ["id"], dense: true, maxHeight: "260px" });
       err.textContent = "";
     } catch (e) {
       err.textContent = "parse error: " + e.message;
