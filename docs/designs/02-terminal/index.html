@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>anytable — any data, one function, one table</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Geist:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:oklch(13% 0.012 75);
+  --paper-2:oklch(16.5% 0.014 75);
+  --paper-3:oklch(20% 0.016 75);
+  --rule:oklch(30% 0.02 75);
+  --neutral:oklch(64% 0.022 75);
+  --muted:oklch(76% 0.016 78);
+  --ink:oklch(93% 0.01 80);
+  --accent:oklch(81% 0.145 75);
+  --accent-deep:oklch(68% 0.13 68);
+  --font-display:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --font-body:"Geist",ui-sans-serif,system-ui,sans-serif;
+  --text-sm:0.8rem;
+  --text-base:1rem;
+  --text-md:1.25rem;
+  --text-lg:1.5625rem;
+  --text-xl:1.9531rem;
+  --text-display:clamp(2.5rem,4.5vw + 1rem,4.25rem);
+  --dur:240ms;
+  --ease:cubic-bezier(0.16,1,0.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+body{
+  font-family:var(--font-body);
+  font-size:var(--text-base);
+  line-height:1.6;
+  color:var(--ink);
+  background:
+    radial-gradient(56rem 34rem at 12% -6%, oklch(34% 0.075 72 / .34), transparent 62%),
+    radial-gradient(44rem 30rem at 96% 42%, oklch(30% 0.06 60 / .26), transparent 60%),
+    var(--paper);
+  background-attachment:fixed;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:oklch(60% 0.13 75 / .45);color:var(--ink)}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:2px}
+code,pre,kbd{font-family:var(--font-display)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 clamp(1rem,4vw,2.5rem)}
+.fade{animation:rise .6s var(--ease) both}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+nav{padding:1.4rem 0 0}
+.nav-row{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;font-family:var(--font-display);font-size:var(--text-sm)}
+.brand{color:var(--ink);font-weight:700;letter-spacing:-0.01em;white-space:nowrap}
+.brand .ps1{color:var(--accent);font-weight:500}
+.nav-links{display:flex;gap:1.6rem;white-space:nowrap}
+.nav-links a{color:var(--muted)}
+.nav-links a:hover{color:var(--accent)}
+
+header{padding:clamp(3rem,7vw,5.5rem) 0 clamp(2.5rem,5vw,4rem)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,0.92fr) minmax(0,1.08fr);gap:clamp(1.6rem,4vw,3.5rem);align-items:start}
+h1{font-family:var(--font-display);font-weight:700;font-size:var(--text-display);letter-spacing:-0.035em;line-height:1.05;color:var(--ink)}
+h1 .cursor{display:inline-block;width:0.55ch;height:0.82em;background:var(--accent);vertical-align:-0.08em;margin-left:0.12em;animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.thesis{margin-top:1.1rem;font-size:var(--text-md);color:var(--muted);max-width:34ch;line-height:1.5}
+.install-line{margin-top:1.6rem;display:inline-flex;align-items:center;gap:.7rem;font-family:var(--font-display);font-size:var(--text-base);background:var(--paper-2);border:1px solid var(--rule);border-radius:8px;padding:.65rem 1rem;max-width:100%}
+.install-line .ps1{color:var(--accent);font-weight:700}
+.install-line code{color:var(--ink);white-space:nowrap;overflow-x:auto}
+.copy-btn{font-family:var(--font-display);font-size:0.72rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--neutral);background:none;border:1px solid var(--rule);border-radius:5px;padding:.28rem .6rem;cursor:pointer;white-space:nowrap;transition:color var(--dur) var(--ease),border-color var(--dur) var(--ease)}
+.copy-btn:hover{color:var(--accent);border-color:var(--accent-deep)}
+.copy-btn[data-done="1"]{color:var(--accent);border-color:var(--accent-deep)}
+.facts{margin-top:1.4rem;font-family:var(--font-display);font-size:var(--text-sm);color:var(--neutral);font-variant-numeric:tabular-nums;line-height:1.9}
+.facts b{color:var(--accent);font-weight:500}
+.hero-ctas{margin-top:1.8rem;display:flex;gap:1rem;flex-wrap:wrap}
+.cta{font-family:var(--font-display);font-size:var(--text-sm);font-weight:500;padding:.6rem 1.25rem;border-radius:999px;white-space:nowrap}
+.cta-primary{background:var(--accent);color:oklch(18% 0.03 75);border:1px solid var(--accent)}
+.cta-primary:hover{background:oklch(86% 0.14 78);text-decoration:none}
+.cta-ghost{color:var(--muted);border:1px solid var(--rule)}
+.cta-ghost:hover{color:var(--accent);border-color:var(--accent-deep);text-decoration:none}
+
+.term{background:var(--paper-2);border:1px solid var(--rule);border-radius:10px;overflow:hidden}
+.term-title{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;padding:.65rem 1rem;font-family:var(--font-display);font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--neutral);border-bottom:1px solid var(--rule)}
+.term-title .live{color:var(--accent)}
+.term-body{padding:1rem}
+.chips{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.8rem}
+.chip{font-family:var(--font-display);font-size:0.75rem;padding:.32rem .75rem;border-radius:999px;border:1px solid var(--rule);background:none;color:var(--muted);cursor:pointer;transition:color var(--dur) var(--ease),border-color var(--dur) var(--ease)}
+.chip:hover{color:var(--accent)}
+.chip[aria-pressed="true"]{color:oklch(18% 0.03 75);background:var(--accent);border-color:var(--accent);font-weight:500}
+.demo-input{width:100%;min-height:9.5rem;resize:vertical;font-family:var(--font-display);font-size:0.82rem;line-height:1.55;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:8px;padding:.8rem .9rem;tab-size:2}
+.demo-input:focus-visible{outline-offset:0}
+.demo-status{min-height:1.4rem;margin-top:.45rem;font-family:var(--font-display);font-size:0.75rem;color:var(--accent-deep)}
+.demo-out{margin-top:.5rem}
+
+.at-zone{
+  --at-font:var(--font-display);
+  --at-size:12.5px;
+  --at-fg:var(--ink);
+  --at-muted:var(--neutral);
+  --at-accent:var(--accent);
+  --at-border:var(--rule);
+  --at-bg:var(--paper);
+  --at-head:var(--paper-3);
+  --at-hover:oklch(23% 0.02 75);
+  --at-input-bg:var(--paper);
+  --at-radius:8px;
+  --at-pad-y:7px;
+  --at-pad-x:11px;
+  --at-cell-max:280px;
+  color-scheme:dark;
+}
+
+section{padding:clamp(2.6rem,6vw,4.5rem) 0}
+h2{font-family:var(--font-display);font-weight:700;font-size:var(--text-lg);letter-spacing:-0.02em;line-height:1.15;margin-bottom:1.6rem}
+h2 .ps1{color:var(--accent);margin-right:.5ch;font-weight:500}
+.section-lede{max-width:58ch;color:var(--muted);margin:-0.8rem 0 2rem}
+
+.cmp-scroll{overflow-x:auto;border:1px solid var(--rule);border-radius:10px;background:var(--paper-2)}
+table.cmp{width:100%;border-collapse:collapse;font-family:var(--font-display);font-size:0.85rem;font-variant-numeric:tabular-nums;min-width:560px}
+table.cmp th,table.cmp td{text-align:left;padding:.75rem 1.1rem;border-bottom:1px solid var(--rule);white-space:nowrap}
+table.cmp thead th{background:var(--paper-3);color:var(--muted);font-weight:500;font-size:0.78rem;letter-spacing:0.06em;text-transform:uppercase}
+table.cmp tbody tr:last-child th,table.cmp tbody tr:last-child td{border-bottom:0}
+table.cmp tbody th{font-weight:400;color:var(--neutral)}
+table.cmp td.win{color:var(--accent);font-weight:700}
+.cmp-caption{margin-top:.6rem;font-size:var(--text-sm);color:var(--neutral);font-family:var(--font-display)}
+
+.points{margin-top:2.4rem;display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+.point{display:grid;grid-template-columns:15rem minmax(0,1fr);gap:1.2rem;padding:1.05rem 0;border-bottom:1px solid oklch(24% 0.016 75)}
+.point:last-child{border-bottom:0}
+.point dt{font-family:var(--font-display);font-size:0.88rem;font-weight:700;color:var(--accent)}
+.point dd{color:var(--muted);max-width:62ch}
+
+.blocks{display:grid;gap:2.2rem}
+.block{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;background:var(--paper-2);border:1px solid var(--rule);border-radius:10px;overflow:hidden}
+.block-code{position:relative;background:var(--paper);border-right:1px solid var(--rule);display:flex;flex-direction:column}
+.block-code .term-title{border-bottom:1px solid var(--rule)}
+.block-code pre{padding:1rem 1.1rem;overflow-x:auto;font-size:0.82rem;line-height:1.65;flex:1}
+.block-code .tok-k{color:var(--accent)}
+.block-code .tok-s{color:oklch(84% 0.07 100)}
+.block-code .tok-c{color:var(--neutral)}
+.block-prev{padding:1rem 1.1rem;min-width:0}
+.block-prev .term-title{border-bottom:0;padding:0 0 .7rem;margin:0}
+.copy-abs{position:absolute;top:.5rem;right:.6rem}
+
+.install-blocks{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.4rem}
+.install-card{position:relative;background:var(--paper);border:1px solid var(--rule);border-radius:10px;overflow:hidden}
+.install-card pre{padding:1rem 1.1rem;overflow-x:auto;font-size:0.82rem;line-height:1.7}
+.install-ctas{margin-top:1.8rem;display:flex;gap:1rem;flex-wrap:wrap}
+
+.phil{max-width:64ch}
+.phil-thesis{font-family:var(--font-display);font-size:var(--text-md);line-height:1.45;color:var(--ink);max-width:44ch;margin-bottom:.9rem}
+.phil-sub{color:var(--muted);margin-bottom:2rem}
+.convictions{list-style:none;font-size:var(--text-base)}
+.convictions li{padding:.55rem 0;color:var(--muted)}
+.convictions b{font-family:var(--font-display);font-size:0.88rem;color:var(--ink);font-weight:700}
+.convictions .ps1{color:var(--accent);margin-right:.6ch;font-family:var(--font-display)}
+.closing{margin-top:2.4rem;padding:1.3rem 1.4rem;border-left:3px solid var(--accent);background:var(--paper-2);border-radius:0 10px 10px 0;font-family:var(--font-display);font-size:0.95rem;line-height:1.6;color:var(--ink);max-width:56ch}
+
+footer{padding:2.6rem 0 3.4rem;font-family:var(--font-display);font-size:var(--text-sm);color:var(--neutral)}
+footer .ps1{color:var(--accent)}
+footer .foot-links{margin-left:1.2rem}
+footer .foot-links a{color:var(--muted);margin-right:1.2rem}
+footer .foot-links a:hover{color:var(--accent)}
+
+@media (max-width:900px){
+  .hero-grid{grid-template-columns:minmax(0,1fr)}
+  .block{grid-template-columns:minmax(0,1fr)}
+  .block-code{border-right:0;border-bottom:1px solid var(--rule)}
+  .install-blocks{grid-template-columns:minmax(0,1fr)}
+  .point{grid-template-columns:minmax(0,1fr);gap:.25rem}
+}
+@media (max-width:520px){
+  .nav-links{gap:1rem}
+  .install-line{gap:.5rem;padding:.55rem .75rem}
+}
+</style>
+</head>
+<body>
+<nav class="wrap" aria-label="Main">
+  <div class="nav-row">
+    <a class="brand" href="#top"><span class="ps1">❯</span> anytable</a>
+    <div class="nav-links">
+      <a href="../../play/">sandbox</a>
+      <a href="https://github.com/nuromirzak/anytable">github</a>
+      <a href="https://www.npmjs.com/package/anytable">npm</a>
+    </div>
+  </div>
+</nav>
+
+<header class="wrap" id="top">
+  <div class="hero-grid">
+    <div class="fade">
+      <h1>anytable<span class="cursor" aria-hidden="true"></span></h1>
+      <p class="thesis">Throw any data at one function and get back a sortable, searchable, accessible HTML table.</p>
+      <div class="install-line">
+        <span class="ps1" aria-hidden="true">$</span>
+        <code id="install-cmd">npm i anytable</code>
+        <button class="copy-btn" type="button" data-copy="npm i anytable">copy</button>
+      </div>
+      <p class="facts"><b>5.6 KB</b> gzip · <b>0</b> dependencies · <b>0</b> polyfills · <b>7</b> input shapes · <b>1</b> function</p>
+      <div class="hero-ctas">
+        <a class="cta cta-primary" href="../../play/">Open the sandbox</a>
+        <a class="cta cta-ghost" href="https://github.com/nuromirzak/anytable#configuration">All options</a>
+      </div>
+    </div>
+    <div class="term fade at-zone">
+      <div class="term-title"><span>stdin → renderTable → stdout</span><span class="live">● live</span></div>
+      <div class="term-body">
+        <div class="chips" role="group" aria-label="Input format">
+          <button class="chip" type="button" data-fmt="JSON" aria-pressed="true">JSON</button>
+          <button class="chip" type="button" data-fmt="CSV" aria-pressed="false">CSV</button>
+          <button class="chip" type="button" data-fmt="TSV" aria-pressed="false">TSV</button>
+          <button class="chip" type="button" data-fmt="JSONL" aria-pressed="false">JSONL</button>
+          <button class="chip" type="button" data-fmt="COLROWS" aria-pressed="false">{columns, rows}</button>
+        </div>
+        <label for="demo-in" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Paste any data</label>
+        <textarea id="demo-in" class="demo-input" spellcheck="false"></textarea>
+        <p class="demo-status" id="demo-status" role="status" aria-live="polite"></p>
+        <div class="demo-out" id="demo-out"></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="wrap" id="why">
+  <h2><span class="ps1">❯</span>why anytable</h2>
+  <p class="section-lede">The comparison is the argument. Same job, three libraries, one order of magnitude.</p>
+  <div class="cmp-scroll" role="region" aria-label="Library comparison" tabindex="0">
+    <table class="cmp">
+      <thead>
+        <tr><th scope="col"><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Metric</span></th><th scope="col">anytable</th><th scope="col">Grid.js 6.2</th><th scope="col">Tabulator 6.5</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Bundle (gzip)</th><td class="win">5.6 KB</td><td>16.5 KB</td><td>102 KB</td></tr>
+        <tr><th scope="row">Dependencies</th><td class="win">0</td><td>1 (Preact)</td><td>0</td></tr>
+        <tr><th scope="row">Input shapes parsed</th><td class="win">7</td><td>1</td><td>1</td></tr>
+        <tr><th scope="row">Machine-readable API</th><td class="win">describe()</td><td>—</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="cmp-caption">Sizes from bundlephobia, August 2026.</p>
+  <dl class="points">
+    <div class="point"><dt>Zero attack surface</dt><dd>No deps, no polyfills: nothing to compromise, one file to audit.</dd></div>
+    <div class="point"><dt>SSR-safe</dt><dd>Importing is side-effect-free; <code>toRows()</code> and <code>describe()</code> run on the server; only <code>renderTable</code> touches the DOM.</dd></div>
+    <div class="point"><dt>CSP-friendly</dt><dd>No external requests, no eval; works in strict sandboxes.</dd></div>
+    <div class="point"><dt>Accessible by default</dt><dd>aria-sort, keyboard-operable sorting, labeled inputs, live-region row counts.</dd></div>
+    <div class="point"><dt>AI-native</dt><dd>Agents call <code>describe()</code> and get the whole API as JSON.</dd></div>
+  </dl>
+</section>
+
+<section class="wrap" id="install">
+  <h2><span class="ps1">❯</span>install</h2>
+  <div class="install-blocks">
+    <div class="install-card">
+      <div class="term-title" style="border-bottom:1px solid var(--rule)"><span>module</span></div>
+      <button class="copy-btn copy-abs" type="button" data-copy='npm install anytable
+import { renderTable, toRows, describe } from "anytable";'>copy</button>
+      <pre><code><span class="tok-c">$</span> npm install anytable
+<span class="tok-k">import</span> { renderTable, toRows, describe } <span class="tok-k">from</span> <span class="tok-s">"anytable"</span>;</code></pre>
+    </div>
+    <div class="install-card">
+      <div class="term-title" style="border-bottom:1px solid var(--rule)"><span>script tag</span></div>
+      <button class="copy-btn copy-abs" type="button" data-copy='<script src="https://cdn.jsdelivr.net/npm/anytable/dist/index.global.js"></script>
+anytable.renderTable("#app", data);'>copy</button>
+      <pre><code>&lt;<span class="tok-k">script</span> src=<span class="tok-s">"https://cdn.jsdelivr.net/npm/anytable/dist/index.global.js"</span>&gt;&lt;/<span class="tok-k">script</span>&gt;
+anytable.<span class="tok-k">renderTable</span>(<span class="tok-s">"#app"</span>, data);</code></pre>
+    </div>
+  </div>
+  <div class="install-ctas">
+    <a class="cta cta-primary" href="../../play/">Open the sandbox</a>
+    <a class="cta cta-ghost" href="https://github.com/nuromirzak/anytable#configuration">All options</a>
+  </div>
+</section>
+
+<section class="wrap" id="flags">
+  <h2><span class="ps1">❯</span>flags</h2>
+  <p class="section-lede">Every example is editable in the sandbox. Every output below is real: the code on the left produced the table on the right, in this page, just now.</p>
+  <div class="blocks at-zone">
+    <div class="block">
+      <div class="block-code">
+        <div class="term-title"><span>hide + dense</span></div>
+        <button class="copy-btn copy-abs" type="button" data-copy='anytable.renderTable("#out", team, { hide: ["id", "address.*"], dense: true });'>copy</button>
+        <pre><code>anytable.<span class="tok-k">renderTable</span>(<span class="tok-s">"#out"</span>, team, {
+  hide: [<span class="tok-s">"id"</span>, <span class="tok-s">"address.*"</span>],
+  dense: <span class="tok-k">true</span>
+});</code></pre>
+      </div>
+      <div class="block-prev">
+        <div class="term-title"><span>output</span></div>
+        <div id="ex-hide"></div>
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-code">
+        <div class="term-title"><span>pageSize + title</span></div>
+        <button class="copy-btn copy-abs" type="button" data-copy='anytable.renderTable("#out", runsJsonl, { title: "LLM runs", pageSize: 3, dense: true });'>copy</button>
+        <pre><code>anytable.<span class="tok-k">renderTable</span>(<span class="tok-s">"#out"</span>, runsJsonl, {
+  title: <span class="tok-s">"LLM runs"</span>,
+  pageSize: <span class="tok-k">3</span>,
+  dense: <span class="tok-k">true</span>
+});</code></pre>
+      </div>
+      <div class="block-prev">
+        <div class="term-title"><span>output — nested score.acc unwrapped from JSONL</span></div>
+        <div id="ex-page"></div>
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-code">
+        <div class="term-title"><span>only + format</span></div>
+        <button class="copy-btn copy-abs" type="button" data-copy='anytable.renderTable("#out", team, { only: ["name", "salary"], format: { salary: v => "$" + v }, dense: true });'>copy</button>
+        <pre><code>anytable.<span class="tok-k">renderTable</span>(<span class="tok-s">"#out"</span>, team, {
+  only: [<span class="tok-s">"name"</span>, <span class="tok-s">"salary"</span>],
+  format: { salary: v =&gt; <span class="tok-s">"$"</span> + v },
+  dense: <span class="tok-k">true</span>
+});</code></pre>
+      </div>
+      <div class="block-prev">
+        <div class="term-title"><span>output</span></div>
+        <div id="ex-format"></div>
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-code">
+        <div class="term-title"><span>describe() — the library documents itself</span></div>
+        <button class="copy-btn copy-abs" type="button" data-copy='anytable.renderTable("#out", anytable.describe().options, { dense: true, hide: ["default"] });'>copy</button>
+        <pre><code>anytable.<span class="tok-k">renderTable</span>(<span class="tok-s">"#out"</span>,
+  anytable.<span class="tok-k">describe</span>().options,
+  { dense: <span class="tok-k">true</span>, hide: [<span class="tok-s">"default"</span>] }
+);</code></pre>
+      </div>
+      <div class="block-prev">
+        <div class="term-title"><span>output — the options table is rendered by anytable itself</span></div>
+        <div id="ex-describe"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="philosophy">
+  <h2><span class="ps1">❯</span>philosophy</h2>
+  <div class="phil">
+    <p class="phil-thesis">Throw data in, get a table out — with zero ceremony.</p>
+    <p class="phil-sub">An opinionated data viewer, not a table construction kit.</p>
+    <ul class="convictions">
+      <li><span class="ps1" aria-hidden="true">›</span><b>Data-format-agnostic</b> — one entry point sniffs the shape.</li>
+      <li><span class="ps1" aria-hidden="true">›</span><b>Convention over configuration</b> — config only narrows, never builds.</li>
+      <li><span class="ps1" aria-hidden="true">›</span><b>Nested is first-class</b> — unwrapping into a.b.c columns is the baseline.</li>
+      <li><span class="ps1" aria-hidden="true">›</span><b>Batteries included, not headless</b> — the goal is less code, not more control.</li>
+      <li><span class="ps1" aria-hidden="true">›</span><b>A portable primitive</b> — runs anywhere JavaScript runs, small enough to wrap.</li>
+    </ul>
+    <p class="closing">The value is not in what you can configure. It is in the 90% of cases that need no configuration at all.</p>
+  </div>
+</section>
+</main>
+
+<footer class="wrap">
+  <span class="ps1" aria-hidden="true">$</span> exit 0 — MIT © Nurmukhammed Omirzak
+  <span class="foot-links">
+    <a href="https://github.com/nuromirzak/anytable">source</a>
+    <a href="../../llms.txt">llms.txt</a>
+  </span>
+</footer>
+
+<script src="../../anytable.js"></script>
+<script>
+(function(){
+  var SAMPLES = {
+    "JSON": JSON.stringify([
+      {id:1,name:"Aida",role:"eng",address:{city:"Almaty"},salary:4200},
+      {id:2,name:"Timur",role:"pm",address:{city:"Astana"},salary:5100},
+      {id:3,name:"Dana",role:"design",address:{city:"Almaty"},salary:3900}
+    ],null,2),
+    "CSV": "ticker,shares,pnl_pct\nNVDA,12,42.1\nSOXX,30,-3.4\nQCOM,20,8.7",
+    "TSV": "city\televation\nAlmaty\t800\nBaku\t28",
+    "JSONL": '{"run":1,"score":{"acc":0.91}}\n{"run":2,"score":{"acc":0.93}}',
+    "COLROWS": JSON.stringify({columns:["item","qty"],rows:[["gel",4],["cap",1]]},null,2)
+  };
+
+  var input = document.getElementById("demo-in");
+  var status = document.getElementById("demo-status");
+  var chips = Array.prototype.slice.call(document.querySelectorAll(".chip"));
+  var timer = null;
+
+  function renderDemo(){
+    try{
+      anytable.renderTable("#demo-out", input.value, { dense:true, hide:["id"] });
+      status.textContent = "";
+    }catch(e){
+      status.textContent = "parse error: " + e.message;
+    }
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener("click", function(){
+      chips.forEach(function(c){ c.setAttribute("aria-pressed", c === chip ? "true" : "false"); });
+      input.value = SAMPLES[chip.getAttribute("data-fmt")];
+      renderDemo();
+    });
+  });
+
+  input.addEventListener("input", function(){
+    clearTimeout(timer);
+    timer = setTimeout(renderDemo, 200);
+  });
+
+  input.value = SAMPLES["JSON"];
+  renderDemo();
+
+  var team = [
+    {id:1,name:"Aida",role:"eng",address:{city:"Almaty"},salary:4200},
+    {id:2,name:"Timur",role:"pm",address:{city:"Astana"},salary:5100},
+    {id:3,name:"Dana",role:"design",address:{city:"Almaty"},salary:3900}
+  ];
+  var runsJsonl = [
+    '{"run":1,"model":"opus","score":{"acc":0.91}}',
+    '{"run":2,"model":"fable","score":{"acc":0.93}}',
+    '{"run":3,"model":"haiku","score":{"acc":0.84}}',
+    '{"run":4,"model":"opus","score":{"acc":0.92}}',
+    '{"run":5,"model":"fable","score":{"acc":0.95}}',
+    '{"run":6,"model":"haiku","score":{"acc":0.86}}'
+  ].join("\n");
+
+  anytable.renderTable("#ex-hide", team, { hide:["id","address.*"], dense:true });
+  anytable.renderTable("#ex-page", runsJsonl, { title:"LLM runs", pageSize:3, dense:true });
+  anytable.renderTable("#ex-format", team, { only:["name","salary"], format:{ salary:function(v){ return "$" + v; } }, dense:true });
+  anytable.renderTable("#ex-describe", anytable.describe().options, { dense:true, hide:["default"] });
+
+  document.querySelectorAll(".copy-btn").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var text = btn.getAttribute("data-copy");
+      function done(){
+        btn.setAttribute("data-done","1");
+        btn.textContent = "ok";
+        setTimeout(function(){ btn.removeAttribute("data-done"); btn.textContent = "copy"; }, 1200);
+      }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(done, done);
+      }else{
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try{ document.execCommand("copy"); }catch(e){}
+        document.body.removeChild(ta);
+        done();
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>

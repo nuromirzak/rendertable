@@ -1,0 +1,71 @@
+:root {
+  --color-paper: oklch(98.5% 0.004 250);
+  --color-paper-2: oklch(96.5% 0.006 250);
+  --color-rule: oklch(89% 0.008 252);
+  --color-rule-strong: oklch(83% 0.01 252);
+  --color-ink: oklch(24% 0.02 258);
+  --color-ink-2: oklch(34% 0.018 257);
+  --color-muted: oklch(50% 0.015 255);
+
+  --color-accent: oklch(58% 0.2 256);
+  --color-accent-dim: oklch(50% 0.19 256);
+  --color-accent-lite: oklch(72% 0.14 256);
+  --color-accent-ink: oklch(98.5% 0.004 250);
+  --color-accent-wash: oklch(58% 0.2 256 / 0.1);
+
+  --color-graphite: oklch(22% 0.016 260);
+  --color-graphite-2: oklch(26% 0.016 260);
+  --color-graphite-rule: oklch(33% 0.016 260);
+  --color-graphite-fg: oklch(93% 0.006 252);
+  --color-graphite-muted: oklch(66% 0.015 254);
+
+  --color-success: oklch(64% 0.13 160);
+  --color-warning: oklch(72% 0.15 70);
+  --color-error: oklch(58% 0.2 25);
+
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  --step--1: 0.833rem;
+  --step-0: 1rem;
+  --step-1: 1.2rem;
+  --step-2: 1.44rem;
+  --step-3: 1.728rem;
+  --step-4: 2.074rem;
+  --step-5: 2.488rem;
+  --step-6: clamp(2.6rem, 5vw, 3.6rem);
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+
+  --radius-sm: 6px;
+  --radius: 10px;
+  --radius-lg: 16px;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur: 0.15s;
+}
+
+.anytable-host {
+  --at-font: var(--font-body);
+  --at-size: 0.85rem;
+  --at-fg: var(--color-ink);
+  --at-muted: var(--color-muted);
+  --at-accent: var(--color-accent);
+  --at-border: var(--color-rule);
+  --at-bg: var(--color-paper);
+  --at-head: var(--color-paper-2);
+  --at-hover: oklch(94.5% 0.01 252);
+  --at-input-bg: var(--color-paper);
+  --at-radius: var(--radius-sm);
+  --at-pad-y: 0.42rem;
+  --at-pad-x: 0.65rem;
+  --at-cell-max: 16rem;
+}

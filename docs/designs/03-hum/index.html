@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>anytable — any data in, one table out</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --color-paper:oklch(97% 0.012 95);
+  --color-paper-2:oklch(94% 0.016 95);
+  --color-paper-3:oklch(91% 0.02 95);
+  --color-ink:oklch(20% 0.012 250);
+  --color-accent:oklch(86% 0.18 95);
+  --color-accent-deep:oklch(72% 0.16 95);
+  --color-accent-2:oklch(66% 0.18 235);
+  --color-accent-2-soft:oklch(93% 0.045 235);
+  --color-accent-3:oklch(68% 0.24 18);
+  --color-accent-3-soft:oklch(94% 0.035 18);
+  --color-mint:oklch(80% 0.16 150);
+  --color-focus:oklch(55% 0.19 235);
+  --font-body:"Plus Jakarta Sans",Geist,ui-rounded,system-ui,sans-serif;
+  --font-label:"JetBrains Mono",ui-monospace,monospace;
+  --radius-card:20px;
+  --radius-pill:999px;
+  --radius-input:12px;
+  --shell:1120px;
+  --page-gutter:clamp(1.1rem,4vw,2rem);
+  --section-gap:clamp(3.5rem,8vw,6.5rem);
+  --ease-spring:cubic-bezier(0.34,1.56,0.64,1);
+  --ease-snap:cubic-bezier(0.22,1,0.36,1);
+  --ink-88:oklch(20% 0.012 250 / 0.88);
+  --ink-60:oklch(20% 0.012 250 / 0.6);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--color-paper);
+  color:var(--ink-88);
+  font-family:var(--font-body);
+  font-size:1rem;
+  line-height:1.6;
+  font-feature-settings:"ss01" on,"cv11" on;
+}
+h1,h2,h3{color:var(--color-ink);line-height:1.12;letter-spacing:-0.025em;font-weight:700;margin:0 0 0.6em}
+p{margin:0 0 1em}
+a{color:oklch(45% 0.16 235);text-decoration-thickness:1.5px;text-underline-offset:3px}
+a:hover{color:var(--color-ink)}
+:focus-visible{outline:3px solid var(--color-focus);outline-offset:3px;border-radius:4px}
+.mono-label{font-family:var(--font-label);font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-60)}
+.hl{background-image:linear-gradient(var(--hl,oklch(86% 0.18 95 / 0.55)) 0 0);background-repeat:no-repeat;background-size:100% 0.34em;background-position:0 84%;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding-bottom:0.02em}
+.hl--coral{--hl:oklch(68% 0.24 18 / 0.35)}
+
+.section{max-width:var(--shell);margin-inline:auto;padding:var(--section-gap) var(--page-gutter)}
+.section--band{max-width:none;padding-inline:0}
+.section--band>*{max-width:var(--shell);margin-inline:auto;padding-inline:var(--page-gutter)}
+.band-pear{background:var(--color-paper-2)}
+.band-cyan{background:var(--color-accent-2-soft)}
+.band-coral{background:var(--color-accent-3-soft)}
+
+.nav{max-width:var(--shell);margin-inline:auto;padding:1.1rem var(--page-gutter);display:flex;align-items:center;justify-content:space-between;gap:1rem;border-bottom:2px solid var(--color-ink)}
+.wordmark{font-weight:800;font-size:1.25rem;letter-spacing:-0.03em;color:var(--color-ink);text-decoration:none;display:inline-flex;align-items:center;gap:0.45rem}
+.wordmark .dot{width:0.62em;height:0.62em;border-radius:50%;background:var(--color-accent);box-shadow:0 0 0 2px var(--color-accent-deep) inset;animation:dot-pulse 4s ease-in-out infinite}
+@keyframes dot-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+.nav-links{display:flex;gap:1.4rem;align-items:center}
+.nav-links a{font-family:var(--font-label);font-size:0.74rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--color-ink);text-decoration:none;border-bottom:2px solid transparent;padding-bottom:2px;transition:border-color 140ms}
+.nav-links a:hover{border-bottom-color:var(--color-accent-deep)}
+
+.btn{
+  --btn-face:var(--color-accent);--btn-ink:var(--color-ink);
+  --btn-edge:var(--color-accent-deep);--btn-cast:oklch(76% 0.2 95 / 0.45);
+  display:inline-flex;align-items:center;justify-content:center;gap:0.5em;
+  padding:0.8rem 1.4rem;font-family:var(--font-body);font-size:1rem;font-weight:600;border:0;border-radius:var(--radius-pill);
+  color:var(--btn-ink);background:var(--btn-face);cursor:pointer;position:relative;isolation:isolate;
+  text-decoration:none;white-space:nowrap;
+  box-shadow:0 4px 0 0 var(--btn-edge),0 6px 12px -3px var(--btn-cast);
+  transform:translateY(0);
+  transition:transform 140ms cubic-bezier(0.2,0.7,0.3,1),box-shadow 140ms cubic-bezier(0.2,0.7,0.3,1),background-color 160ms;
+}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 0 0 var(--btn-edge),0 12px 22px -4px var(--btn-cast)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 0 var(--btn-edge),0 2px 6px -2px var(--btn-cast);transition-duration:70ms}
+.btn:focus-visible{outline:3px solid color-mix(in oklch,var(--btn-edge) 70%,var(--color-focus));outline-offset:3px}
+.btn--outline{--btn-face:transparent;--btn-cast:transparent;background:transparent;box-shadow:none;border:2px solid var(--color-ink);color:var(--color-ink);transition:background-color 160ms,transform 140ms cubic-bezier(0.2,0.7,0.3,1)}
+.btn--outline:hover{background:var(--color-paper-2);box-shadow:none;transform:translateY(-2px)}
+.btn--outline:active{transform:translateY(2px);box-shadow:none}
+.btn--sm{padding:0.5rem 1rem;font-size:0.88rem}
+
+.hero{max-width:var(--shell);margin-inline:auto;padding:clamp(2.5rem,6vw,4.5rem) var(--page-gutter) var(--section-gap);display:grid;grid-template-columns:minmax(0,0.92fr) minmax(0,1.08fr);gap:clamp(1.6rem,4vw,3.2rem);align-items:start}
+.hero h1{font-size:clamp(2.3rem,3.4vw + 1rem,3.6rem);font-weight:800}
+.hero-copy p.thesis{font-size:1.14rem;max-width:34ch}
+.install-line{display:flex;align-items:center;gap:0.6rem;background:var(--color-ink);color:oklch(94% 0.02 95);border-radius:var(--radius-input);padding:0.75rem 1rem;font-family:var(--font-label);font-size:0.95rem;width:fit-content;max-width:100%;margin:1.4rem 0 1rem}
+.install-line .ps1{color:var(--color-accent);user-select:none}
+.copy-btn{margin-left:0.4rem;border:0;background:oklch(32% 0.02 250);color:oklch(94% 0.02 95);font-family:var(--font-label);font-size:0.7rem;letter-spacing:0.08em;text-transform:uppercase;padding:0.3rem 0.65rem;border-radius:var(--radius-pill);cursor:pointer;transition:background-color 140ms}
+.copy-btn:hover{background:oklch(40% 0.03 250)}
+.facts{font-family:var(--font-label);font-size:0.78rem;letter-spacing:0.02em;color:var(--ink-60);margin:0 0 1.6rem}
+.hero-ctas{display:flex;gap:0.9rem;flex-wrap:wrap;align-items:center}
+
+.workbench{position:relative;background:oklch(99% 0.008 95);border:1.5px solid oklch(84% 0.03 95);border-radius:var(--radius-card);padding:1.1rem;box-shadow:0 2px 4px -2px oklch(20% 0.012 250 / 0.1),0 18px 44px -20px oklch(20% 0.012 250 / 0.22);transform:rotate(-0.6deg)}
+.workbench-head{display:flex;align-items:center;justify-content:space-between;gap:0.8rem;flex-wrap:wrap;margin-bottom:0.8rem}
+.chips{display:flex;gap:0.4rem;flex-wrap:wrap}
+.chip{font-family:var(--font-label);font-size:0.72rem;letter-spacing:0.04em;border:1.5px solid oklch(80% 0.03 95);background:transparent;color:var(--color-ink);border-radius:var(--radius-pill);padding:0.34rem 0.8rem;cursor:pointer;transition:background-color 140ms,border-color 140ms,transform 140ms var(--ease-spring)}
+.chip:hover{background:var(--color-paper-2);transform:translateY(-1px)}
+.chip[aria-pressed="true"]{background:var(--color-accent);border-color:var(--color-accent-deep);font-weight:700}
+.demo-input{width:100%;min-height:118px;resize:vertical;font-family:var(--font-label);font-size:0.82rem;line-height:1.5;color:var(--color-ink);background:var(--color-paper);border:1.5px solid oklch(84% 0.03 95);border-radius:var(--radius-input);padding:0.8rem 0.95rem;margin-bottom:0.9rem}
+.demo-input:focus-visible{outline:3px solid var(--color-focus);outline-offset:1px}
+.demo-status{font-family:var(--font-label);font-size:0.72rem;color:var(--color-accent-3);min-height:1.1em;margin:0 0 0.5rem}
+.demo-out{--at-font:var(--font-body);--at-size:13.5px;--at-fg:var(--color-ink);--at-muted:var(--ink-60);--at-accent:oklch(52% 0.17 235);--at-border:oklch(88% 0.025 95);--at-bg:oklch(99% 0.008 95);--at-head:var(--color-paper-2);--at-hover:oklch(95% 0.03 95);--at-input-bg:oklch(99% 0.008 95);--at-radius:14px;--at-pad-y:8px;--at-pad-x:12px;--at-cell-max:280px}
+.bench-note{position:absolute;right:1.2rem;bottom:-1.15rem;background:var(--color-accent);color:var(--color-ink);font-family:var(--font-label);font-size:0.68rem;letter-spacing:0.06em;padding:0.35rem 0.85rem;border-radius:var(--radius-pill);box-shadow:0 3px 0 0 var(--color-accent-deep);transform:rotate(1.4deg)}
+
+.counters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;padding-block:clamp(2.2rem,5vw,3.4rem)}
+.counter b{display:block;font-size:clamp(2.4rem,4.5vw,4.2rem);font-weight:800;letter-spacing:-0.03em;color:var(--color-ink);font-variant-numeric:tabular-nums;line-height:1;transition:transform 300ms var(--ease-spring)}
+.counter.done b{transform:scale(1)}
+.counter small{font-family:var(--font-label);font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-60)}
+.counter .unit{font-size:0.45em;font-weight:700;color:var(--ink-60)}
+
+.why h2,.tour h2,.install h2,.phil h2{font-size:clamp(1.7rem,2.4vw + 0.6rem,2.4rem)}
+.cmp-wrap{overflow-x:auto;border-radius:var(--radius-card);border:1.5px solid oklch(84% 0.03 95);background:oklch(99% 0.008 95);margin:1.6rem 0 0.4rem}
+table.cmp{border-collapse:collapse;width:100%;min-width:560px;font-variant-numeric:tabular-nums}
+table.cmp th,table.cmp td{text-align:left;padding:0.85rem 1.2rem;border-bottom:1px solid oklch(90% 0.02 95)}
+table.cmp thead th{font-family:var(--font-label);font-size:0.72rem;letter-spacing:0.09em;text-transform:uppercase;color:var(--ink-60);background:var(--color-paper-2)}
+table.cmp tbody tr:last-child td,table.cmp tbody tr:last-child th{border-bottom:0}
+table.cmp td.win{font-weight:700;color:var(--color-ink);background:oklch(86% 0.18 95 / 0.22)}
+table.cmp tbody th{font-weight:500;color:var(--ink-88)}
+.cmp-cap{font-family:var(--font-label);font-size:0.72rem;color:var(--ink-60);margin:0.5rem 0 2.4rem}
+
+.points{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:1rem;align-items:stretch}
+.point{border-radius:var(--radius-card);padding:1.4rem 1.5rem;transition:transform 220ms var(--ease-spring),background-color 220ms;border:1.5px solid transparent}
+.point h3{font-size:1.08rem;margin-bottom:0.35rem}
+.point p{margin:0;font-size:0.95rem}
+.point--big{grid-row:span 2;background:oklch(86% 0.18 95 / 0.14);border-color:oklch(86% 0.18 95 / 0.4);display:flex;flex-direction:column;justify-content:center}
+.point--big h3{font-size:1.5rem}
+.point--big p{font-size:1.05rem}
+.point--cyan{background:oklch(66% 0.18 235 / 0.07)}
+.point--mint{background:oklch(80% 0.16 150 / 0.1)}
+.point--coral{background:oklch(68% 0.24 18 / 0.07)}
+.point--lav{background:oklch(74% 0.16 305 / 0.08)}
+.point:hover{transform:translateY(-4px)}
+.point--big:hover{background:oklch(86% 0.18 95 / 0.24)}
+.point--cyan:hover{background:oklch(66% 0.18 235 / 0.13)}
+.point--mint:hover{background:oklch(80% 0.16 150 / 0.17)}
+.point--coral:hover{background:oklch(68% 0.24 18 / 0.13)}
+.point--lav:hover{background:oklch(74% 0.16 305 / 0.14)}
+.points-stack{display:grid;gap:1rem}
+
+.tour-grid{display:grid;grid-template-columns:minmax(0,0.8fr) minmax(0,1.2fr);gap:clamp(1.5rem,4vw,3rem);align-items:start;padding-block:var(--section-gap)}
+.tour-out{--at-font:var(--font-body);--at-size:13px;--at-fg:var(--color-ink);--at-muted:var(--ink-60);--at-accent:oklch(52% 0.17 235);--at-border:oklch(85% 0.03 235);--at-bg:oklch(98% 0.01 235);--at-head:oklch(90% 0.04 235);--at-hover:oklch(93% 0.03 235);--at-input-bg:oklch(98% 0.01 235);--at-radius:14px;--at-cell-max:340px;min-height:2rem}
+.tour-note{font-size:0.92rem;color:var(--ink-60);max-width:40ch}
+
+.codes{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.6rem 0 2rem}
+.code-card{background:var(--color-ink);border-radius:var(--radius-card);padding:1.2rem 1.4rem;overflow-x:auto}
+.code-card .mono-label{color:oklch(70% 0.03 95);display:block;margin-bottom:0.7rem}
+.code-card pre{margin:0;font-family:var(--font-label);font-size:0.84rem;line-height:1.7;color:oklch(94% 0.02 95)}
+.code-card .kw{color:var(--color-accent)}
+.code-card .str{color:oklch(78% 0.12 150)}
+.install-ctas{display:flex;gap:0.9rem;flex-wrap:wrap}
+
+.phil-grid{display:grid;grid-template-columns:minmax(0,0.65fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,3rem);padding-block:var(--section-gap)}
+.phil ol{list-style:none;counter-reset:c;margin:0;padding:0}
+.phil ol li{counter-increment:c;display:grid;grid-template-columns:3.2rem 1fr;gap:1rem;padding:1.05rem 0;border-bottom:1.5px dashed oklch(80% 0.04 18 / 0.5)}
+.phil ol li:last-child{border-bottom:0}
+.phil ol li::before{content:counter(c);font-family:var(--font-label);font-weight:700;font-size:1.6rem;color:var(--color-accent-3);line-height:1.1}
+.phil ol b{display:block;color:var(--color-ink);font-weight:700}
+.phil ol span{font-size:0.95rem}
+.phil-close{font-size:clamp(1.15rem,1.4vw + 0.7rem,1.5rem);font-weight:600;color:var(--color-ink);line-height:1.4;max-width:26ch;margin-top:0.5rem}
+
+.marquee{overflow:hidden;border-top:2px solid var(--color-ink);padding-block:1.1rem;background:var(--color-paper)}
+.marquee-track{display:flex;gap:0;width:max-content;animation:marquee 26s linear infinite;white-space:nowrap}
+.marquee-track span{font-weight:800;font-size:1.15rem;letter-spacing:-0.02em;color:var(--color-ink);padding-right:0.6em}
+.marquee-track span i{font-style:normal;color:var(--color-accent-deep);padding-left:0.6em}
+@keyframes marquee{to{transform:translateX(-50%)}}
+.footer-meta{max-width:var(--shell);margin-inline:auto;padding:1.3rem var(--page-gutter) 2.2rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-family:var(--font-label);font-size:0.76rem;color:var(--ink-60)}
+.footer-meta a{color:var(--ink-88)}
+
+.star-burst{position:fixed;z-index:50;width:24px;height:24px;background:linear-gradient(90deg,transparent 47%,var(--color-accent-3) 47% 53%,transparent 53%),linear-gradient(0deg,transparent 47%,var(--color-accent-3) 47% 53%,transparent 53%);animation:star-burst 420ms ease-out forwards;pointer-events:none}
+@keyframes star-burst{0%{transform:scale(0) rotate(0deg);opacity:1}60%{transform:scale(1.2) rotate(35deg);opacity:0.9}100%{transform:scale(1.4) rotate(45deg);opacity:0}}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr}
+  .workbench{transform:none}
+  .tour-grid,.phil-grid{grid-template-columns:1fr}
+  .codes{grid-template-columns:1fr}
+  .counters{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.6rem 1rem}
+  .points{grid-template-columns:1fr}
+  .point--big{grid-row:auto}
+}
+@media (max-width:520px){
+  .nav-links{gap:0.9rem}
+  .install-line{font-size:0.82rem;flex-wrap:wrap}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .wordmark .dot{animation:none}
+  .marquee-track{animation:none}
+  .star-burst{display:none}
+  .btn,.chip,.point,.counter b{transition:none}
+  .btn:hover,.point:hover,.chip:hover{transform:none}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Main">
+  <a class="wordmark" href="#"><span class="dot" aria-hidden="true"></span>anytable</a>
+  <div class="nav-links">
+    <a href="../../play/">Sandbox</a>
+    <a href="https://github.com/nuromirzak/anytable">GitHub</a>
+    <a href="https://www.npmjs.com/package/anytable">npm</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-copy">
+    <h1>Throw <span class="hl">any data</span> at one function.</h1>
+    <p class="thesis">Get back a sortable, searchable, accessible HTML table. That's the whole job, and it does the whole job.</p>
+    <div class="install-line"><span class="ps1">$</span><span>npm i anytable</span><button class="copy-btn" id="copyInstall" type="button">Copy</button></div>
+    <p class="facts">5.6 KB gzip · 0 dependencies · 0 polyfills · 7 input shapes · 1 function</p>
+    <div class="hero-ctas">
+      <a class="btn" id="ctaSandbox" href="../../play/">Open the sandbox</a>
+      <a class="btn btn--outline" href="#install">Install</a>
+    </div>
+  </div>
+  <div class="workbench" aria-label="Live demo">
+    <div class="workbench-head">
+      <span class="mono-label">paste anything</span>
+      <div class="chips" role="group" aria-label="Sample formats" id="chips"></div>
+    </div>
+    <textarea class="demo-input" id="demoIn" spellcheck="false" aria-label="Demo data input"></textarea>
+    <p class="demo-status" id="demoStatus" role="status"></p>
+    <div class="demo-out" id="out"></div>
+    <span class="bench-note" aria-hidden="true">this table is live — sort it</span>
+  </div>
+</header>
+
+<section class="section--band band-pear" aria-label="Facts">
+  <div class="counters" id="counters">
+    <div class="counter"><b><span data-count="5.6" data-dec="1">0</span><span class="unit"> KB</span></b><small>gzipped, whole thing</small></div>
+    <div class="counter"><b><span data-count="0">0</span></b><small>dependencies</small></div>
+    <div class="counter"><b><span data-count="7">0</span></b><small>input shapes parsed</small></div>
+    <div class="counter"><b><span data-count="1">0</span></b><small>function to learn</small></div>
+  </div>
+</section>
+
+<section class="section why" id="why">
+  <h2>Why anytable</h2>
+  <p style="max-width:52ch">Table libraries grew into construction kits. anytable stays a viewer: it sniffs the shape of whatever you hand it and renders, no column schema required.</p>
+  <div class="cmp-wrap">
+    <table class="cmp">
+      <thead><tr><th scope="col"></th><th scope="col">anytable</th><th scope="col">Grid.js 6.2</th><th scope="col">Tabulator 6.5</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Bundle (gzip)</th><td class="win">5.6 KB</td><td>16.5 KB</td><td>102 KB</td></tr>
+        <tr><th scope="row">Dependencies</th><td class="win">0</td><td>1 (Preact)</td><td>0</td></tr>
+        <tr><th scope="row">Input shapes parsed</th><td class="win">7</td><td>1</td><td>1</td></tr>
+        <tr><th scope="row">Machine-readable API</th><td class="win">describe()</td><td>—</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="cmp-cap">Sizes from bundlephobia, August 2026.</p>
+  <div class="points">
+    <div class="point point--big">
+      <h3>Zero attack surface</h3>
+      <p>No deps, no polyfills: nothing to compromise, one file to audit. Your security review is a coffee break.</p>
+    </div>
+    <div class="points-stack">
+      <div class="point point--cyan"><h3>SSR-safe</h3><p>Importing is side-effect-free; <code>toRows()</code> and <code>describe()</code> run on the server. Only <code>renderTable</code> touches the DOM.</p></div>
+      <div class="point point--mint"><h3>CSP-friendly</h3><p>No external requests, no eval. Works in strict sandboxes.</p></div>
+      <div class="point point--coral"><h3>Accessible by default</h3><p>aria-sort, keyboard-operable sorting, labeled inputs, live-region row counts.</p></div>
+      <div class="point point--lav"><h3>AI-native</h3><p>Agents call <code>describe()</code> and get the whole API as JSON.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section--band band-cyan tour" aria-label="describe demo">
+  <div class="tour-grid">
+    <div>
+      <h2>The API documents itself.</h2>
+      <p class="tour-note">One call returns the full option surface as JSON. An agent reads it; so can you. Here it is, rendered as a table — by anytable, obviously.</p>
+      <button class="btn btn--sm" id="describeBtn" type="button">Call describe()</button>
+    </div>
+    <div class="tour-out" id="describeOut"></div>
+  </div>
+</section>
+
+<section class="section install" id="install">
+  <h2>Install</h2>
+  <div class="codes">
+    <div class="code-card">
+      <span class="mono-label">npm / esm</span>
+      <pre>npm install anytable
+<span class="kw">import</span> { renderTable, toRows, describe } <span class="kw">from</span> <span class="str">"anytable"</span>;</pre>
+    </div>
+    <div class="code-card">
+      <span class="mono-label">cdn / script tag</span>
+      <pre>&lt;script src=<span class="str">"https://cdn.jsdelivr.net/npm/anytable/dist/index.global.js"</span>&gt;&lt;/script&gt;
+anytable.renderTable(<span class="str">"#app"</span>, data);</pre>
+    </div>
+  </div>
+  <div class="install-ctas">
+    <a class="btn" href="../../play/">Open the sandbox</a>
+    <a class="btn btn--outline" href="https://github.com/nuromirzak/anytable#configuration">All options</a>
+  </div>
+</section>
+
+<section class="section--band band-coral phil" aria-label="Philosophy">
+  <div class="phil-grid">
+    <div>
+      <h2>Throw data in, get a table out.</h2>
+      <p>Zero ceremony. anytable is an opinionated data viewer, not a table construction kit.</p>
+      <p class="phil-close">The value is not in what you can configure. It is in the <span class="hl hl--coral">90% of cases</span> that need no configuration at all.</p>
+    </div>
+    <ol>
+      <li><div><b>Data-format-agnostic</b><span>One entry point sniffs the shape.</span></div></li>
+      <li><div><b>Convention over configuration</b><span>Config only narrows, never builds.</span></div></li>
+      <li><div><b>Nested is first-class</b><span>Unwrapping into a.b.c columns is the baseline.</span></div></li>
+      <li><div><b>Batteries included, not headless</b><span>The goal is less code, not more control.</span></div></li>
+      <li><div><b>A portable primitive</b><span>Runs anywhere JavaScript runs, small enough to wrap.</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<footer>
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track" id="marqueeTrack"></div>
+  </div>
+  <div class="footer-meta">
+    <span>MIT © Nurmukhammed Omirzak</span>
+    <span><a href="https://github.com/nuromirzak/anytable">source</a> · <a href="../../llms.txt">llms.txt</a></span>
+  </div>
+</footer>
+
+<script src="../../anytable.js"></script>
+<script>
+const SAMPLES = {
+  "JSON": JSON.stringify([
+    {id:1,name:"Aida",role:"eng",address:{city:"Almaty"},salary:4200},
+    {id:2,name:"Timur",role:"pm",address:{city:"Astana"},salary:5100},
+    {id:3,name:"Dana",role:"design",address:{city:"Almaty"},salary:3900}
+  ],null,2),
+  "CSV": "ticker,shares,pnl_pct\nNVDA,12,42.1\nSOXX,30,-3.4\nQCOM,20,8.7",
+  "TSV": "city\televation\nAlmaty\t800\nBaku\t28",
+  "JSONL": '{"run":1,"score":{"acc":0.91}}\n{"run":2,"score":{"acc":0.93}}',
+  "{columns, rows}": JSON.stringify({columns:["item","qty"],rows:[["gel",4],["cap",1]]},null,2)
+};
+const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const input = document.getElementById("demoIn");
+const status = document.getElementById("demoStatus");
+const chipsEl = document.getElementById("chips");
+
+function renderDemo(){
+  const v = input.value.trim();
+  if(!v){ status.textContent = ""; document.getElementById("out").innerHTML = ""; return; }
+  try{
+    anytable.renderTable("#out", v, { hide:["id"], dense:true });
+    status.textContent = "";
+  }catch(e){
+    status.textContent = "couldn't parse that yet — keep typing";
+  }
+}
+
+Object.keys(SAMPLES).forEach((k,i)=>{
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = "chip";
+  b.textContent = k;
+  b.setAttribute("aria-pressed", String(i===0));
+  b.addEventListener("click", (ev)=>{
+    chipsEl.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed","false"));
+    b.setAttribute("aria-pressed","true");
+    input.value = SAMPLES[k];
+    renderDemo();
+    burst(ev.clientX, ev.clientY);
+  });
+  chipsEl.appendChild(b);
+});
+
+input.value = SAMPLES["JSON"];
+renderDemo();
+let t;
+input.addEventListener("input", ()=>{
+  chipsEl.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed","false"));
+  clearTimeout(t);
+  t = setTimeout(renderDemo, 200);
+});
+
+let lastBurst = 0;
+function burst(x, y){
+  if(reduced) return;
+  const now = Date.now();
+  if(now - lastBurst < 300) return;
+  lastBurst = now;
+  const s = document.createElement("span");
+  s.className = "star-burst";
+  s.style.left = (x - 12) + "px";
+  s.style.top = (y - 12) + "px";
+  document.body.appendChild(s);
+  setTimeout(()=>s.remove(), 450);
+}
+
+document.getElementById("copyInstall").addEventListener("click", function(ev){
+  navigator.clipboard.writeText("npm i anytable").then(()=>{
+    this.textContent = "Copied";
+    setTimeout(()=>{ this.textContent = "Copy"; }, 1400);
+  });
+  burst(ev.clientX, ev.clientY);
+});
+
+const describeBtn = document.getElementById("describeBtn");
+function renderDescribe(){
+  const d = anytable.describe();
+  anytable.renderTable("#describeOut", d.options, { only:["name","type","default","description"], dense:true, title:"describe().options" });
+}
+describeBtn.addEventListener("click", (ev)=>{
+  renderDescribe();
+  burst(ev.clientX, ev.clientY);
+});
+renderDescribe();
+
+const counterSpans = document.querySelectorAll("#counters [data-count]");
+function setFinal(el){
+  const target = parseFloat(el.dataset.count);
+  const dec = parseInt(el.dataset.dec || "0", 10);
+  el.textContent = target.toFixed(dec);
+}
+if(reduced){
+  counterSpans.forEach(setFinal);
+}else{
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(!entry.isIntersecting) return;
+      io.unobserve(entry.target);
+      const el = entry.target;
+      const target = parseFloat(el.dataset.count);
+      const dec = parseInt(el.dataset.dec || "0", 10);
+      const start = performance.now();
+      const dur = 1200;
+      function ease(p){ return 1 - Math.pow(1 - p, 4); }
+      function tick(now){
+        const p = Math.min(1, (now - start) / dur);
+        el.textContent = (target * ease(p)).toFixed(dec);
+        if(p < 1){ requestAnimationFrame(tick); }
+        else{
+          setFinal(el);
+          const box = el.closest(".counter");
+          const num = box.querySelector("b");
+          num.style.transform = "scale(1.06)";
+          setTimeout(()=>{ num.style.transform = "scale(1)"; }, 220);
+        }
+      }
+      requestAnimationFrame(tick);
+    });
+  }, { threshold: 0.4 });
+  counterSpans.forEach(el=>io.observe(el));
+}
+
+const track = document.getElementById("marqueeTrack");
+for(let i=0;i<12;i++){
+  const s = document.createElement("span");
+  s.innerHTML = "throw data in<i>·</i>get a table out<i>·</i>";
+  track.appendChild(s);
+}
+</script>
+</body>
+</html>

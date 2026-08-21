@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>anytable — any data, rendered.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · genre: atmospheric · macrostructure: marquee-hero · theme: lumen (night foundry) · enrichment: apparatus-demo · nav: N5 · footer: Ft5 */
+:root {
+  --color-paper: oklch(13% 0.014 265);
+  --color-paper-2: oklch(17% 0.016 265);
+  --color-paper-3: oklch(20% 0.017 265);
+  --color-ink: oklch(96% 0.006 262);
+  --color-ink-2: oklch(86% 0.008 262);
+  --color-muted: oklch(66% 0.012 262);
+  --color-rule: oklch(30% 0.014 265);
+  --color-rule-2: oklch(24% 0.014 265);
+  --color-accent: oklch(76% 0.17 50);
+  --color-accent-2: oklch(68% 0.16 18);
+  --color-glow: oklch(80% 0.16 50 / 0.42);
+  --color-paper-emit: oklch(76% 0.17 50 / 0.04);
+  --rule-blueprint: oklch(96% 0.006 262 / 0.04);
+  --font-display: "Instrument Serif", "Tiempos Headline", ui-serif, Georgia, serif;
+  --font-body: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --text-display: clamp(2.9rem, 5.5vw + 1rem, 5.5rem);
+  --tracking-micro: 0.10em;
+  --page-gutter: clamp(1.25rem, 4vw, 4rem);
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-pulse: 4s;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--color-paper);
+  color: var(--color-ink-2);
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 1rem;
+  line-height: 1.6;
+  font-variant-numeric: tabular-nums;
+  text-transform: lowercase;
+}
+pre, code, textarea, .demo-out, .at-wrap { text-transform: none; }
+::selection { background: oklch(76% 0.17 50 / 0.28); }
+a { color: var(--color-ink); text-decoration: none; }
+a:hover { color: var(--color-accent); }
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+.eyebrow, .callout span, .meter__label, .stat__label, .code__label, .facts {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: var(--tracking-micro);
+  text-transform: uppercase;
+  color: var(--color-ink);
+  opacity: 0.55;
+}
+.eyebrow { display: block; margin-bottom: 1.1rem; }
+
+.nav {
+  position: fixed;
+  top: 1.1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 1.6rem;
+  padding: 0.55rem 1.35rem;
+  border: 1px solid var(--color-rule);
+  border-radius: 999px;
+  background: oklch(15% 0.015 265 / 0.86);
+  box-shadow: 0 18px 44px -22px oklch(0% 0 0 / 0.6);
+  white-space: nowrap;
+}
+.nav__brand {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  letter-spacing: -0.01em;
+  color: var(--color-ink);
+}
+.nav__brand .dot { color: var(--color-accent); }
+.nav a:not(.nav__brand) { font-size: 0.86rem; color: var(--color-muted); }
+.nav a:not(.nav__brand):hover { color: var(--color-accent); }
+
+.hero {
+  position: relative;
+  overflow: clip;
+  padding: clamp(7rem, 12vh, 9.5rem) var(--page-gutter) clamp(3rem, 6vh, 5rem);
+  background:
+    linear-gradient(var(--rule-blueprint) 1px, transparent 1px) 0 0 / 48px 48px,
+    linear-gradient(90deg, var(--rule-blueprint) 1px, transparent 1px) 0 0 / 48px 48px,
+    radial-gradient(60% 50% at 74% 26%, var(--color-paper-emit) 0%, transparent 65%),
+    var(--color-paper);
+}
+.hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(2rem, 4vw, 4.5rem);
+  max-width: 1240px;
+  margin: 0 auto;
+  align-items: start;
+}
+.hero__title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--text-display);
+  line-height: 1.02;
+  letter-spacing: -0.032em;
+  color: var(--color-ink);
+  max-width: 14ch;
+}
+.hero__title em {
+  font-style: normal;
+  color: var(--color-accent-2);
+  position: relative;
+  white-space: nowrap;
+}
+.hero__title em::after {
+  content: "";
+  position: absolute;
+  left: 0.05em;
+  right: 0.05em;
+  bottom: 0.04em;
+  height: 1px;
+  background: var(--color-accent-2);
+  transform-origin: left;
+  animation: verb-underline 320ms var(--ease-soft) 900ms backwards;
+}
+@keyframes verb-underline {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.hero__lede {
+  margin-top: 1.4rem;
+  max-width: 42ch;
+  color: var(--color-muted);
+  font-size: 1.06rem;
+}
+.install {
+  margin-top: 2rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.7rem 1.1rem;
+  border: 1px solid var(--color-rule);
+  border-radius: 8px;
+  background: var(--color-paper-2);
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  color: var(--color-ink);
+}
+.install .ps1 { color: var(--color-accent); user-select: none; }
+.facts { display: block; margin-top: 1.3rem; opacity: 0.5; line-height: 2; }
+
+.instrument-rail { position: relative; }
+.instrument {
+  position: relative;
+  border: 1px solid var(--color-rule);
+  border-radius: 12px;
+  background:
+    radial-gradient(120% 90% at 50% 0%, oklch(76% 0.17 50 / 0.05) 0%, transparent 60%),
+    var(--color-paper-2);
+  padding: 1.1rem 1.1rem 1.25rem;
+  animation: instrument-pulse var(--dur-pulse) ease-in-out infinite;
+}
+@keyframes instrument-pulse {
+  0%, 100% { box-shadow: 0 0 40px -8px var(--color-glow), 0 24px 60px -28px oklch(0% 0 0 / 0.55); }
+  50% { box-shadow: 0 0 28px -10px var(--color-glow), 0 24px 60px -28px oklch(0% 0 0 / 0.55); }
+}
+.instrument__stencil {
+  position: absolute;
+  top: -0.55rem;
+  left: 1.1rem;
+  padding: 0 0.5rem;
+  background: var(--color-paper);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: var(--tracking-micro);
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.75rem;
+}
+.chip {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  background: transparent;
+  border: 1px solid var(--color-rule);
+  border-radius: 999px;
+  padding: 0.32rem 0.8rem;
+  cursor: pointer;
+  transition: color 160ms var(--ease-soft), border-color 160ms var(--ease-soft), background-color 160ms var(--ease-soft);
+}
+.chip:hover { color: var(--color-ink); border-color: var(--color-muted); }
+.chip[aria-pressed="true"] {
+  color: var(--color-paper);
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+}
+.demo-in {
+  width: 100%;
+  min-height: 118px;
+  resize: vertical;
+  border: 1px solid var(--color-rule);
+  border-radius: 8px;
+  background: oklch(11% 0.013 265);
+  color: var(--color-ink-2);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.55;
+  padding: 0.75rem 0.9rem;
+}
+.demo-in:focus-visible { outline-offset: 0; }
+.demo-arrow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0.8rem 0;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  color: var(--color-accent);
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.demo-arrow::before, .demo-arrow::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: var(--color-rule);
+}
+.demo-out {
+  --at-font: var(--font-mono);
+  --at-size: 12.5px;
+  --at-fg: var(--color-ink-2);
+  --at-muted: var(--color-muted);
+  --at-accent: var(--color-accent);
+  --at-border: var(--color-rule-2);
+  --at-bg: transparent;
+  --at-head: oklch(19% 0.016 265);
+  --at-hover: oklch(22% 0.017 265);
+  --at-input-bg: oklch(11% 0.013 265);
+  --at-radius: 8px;
+  --at-pad-y: 7px;
+  --at-pad-x: 11px;
+  --at-cell-max: 260px;
+  min-height: 180px;
+}
+.demo-err {
+  margin-top: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--color-accent-2);
+  min-height: 1.2em;
+}
+.callouts { list-style: none; }
+.callout { position: absolute; left: 100%; top: var(--y); width: 168px; }
+.callout::before {
+  content: "";
+  position: absolute;
+  top: 0.65em;
+  left: -20px;
+  width: 34px;
+  height: 1px;
+  background: var(--color-rule);
+}
+.callout span {
+  display: block;
+  padding-left: 20px;
+  opacity: 0.6;
+  white-space: nowrap;
+}
+
+.meter {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 1.5rem;
+  align-items: center;
+  padding: 0.85rem var(--page-gutter);
+  border-block: 1px solid var(--color-rule);
+  background:
+    linear-gradient(var(--rule-blueprint) 1px, transparent 1px) 0 0 / 32px 32px,
+    var(--color-paper);
+}
+.meter__label { white-space: nowrap; opacity: 0.5; }
+.meter__bars { display: flex; gap: 2px; align-items: flex-end; height: 28px; }
+.meter__bars > span {
+  flex: 1;
+  min-width: 1px;
+  background: var(--color-accent);
+  border-radius: 0.5px;
+}
+
+.section {
+  padding: clamp(4rem, 9vh, 7rem) var(--page-gutter);
+}
+.section__inner { max-width: 1080px; margin: 0 auto; }
+.section__title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.9rem, 2.4vw + 0.8rem, 2.9rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+  max-width: 24ch;
+}
+.section__lede {
+  margin-top: 0.9rem;
+  color: var(--color-muted);
+  max-width: 58ch;
+}
+
+.compare-card {
+  margin-top: 2.4rem;
+  border: 1px solid var(--color-rule);
+  border-radius: 12px;
+  background:
+    radial-gradient(100% 80% at 50% 0%, oklch(76% 0.17 50 / 0.04) 0%, transparent 60%),
+    var(--color-paper-2);
+  overflow-x: auto;
+}
+.compare {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.94rem;
+  min-width: 560px;
+}
+.compare th, .compare td {
+  text-align: left;
+  padding: 0.85rem 1.25rem;
+  border-bottom: 1px solid var(--color-rule-2);
+}
+.compare thead th {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: var(--tracking-micro);
+  text-transform: uppercase;
+  color: var(--color-ink);
+  opacity: 0.55;
+}
+.compare tbody th { font-weight: 500; color: var(--color-muted); }
+.compare tbody tr:last-child th, .compare tbody tr:last-child td { border-bottom: 0; }
+.compare td { font-family: var(--font-mono); font-size: 0.88rem; color: var(--color-ink-2); }
+.compare td.win { color: var(--color-accent); font-weight: 500; }
+.compare-caption {
+  margin-top: 0.8rem;
+  font-size: 0.82rem;
+  color: var(--color-muted);
+}
+
+.points { margin-top: 3rem; list-style: none; }
+.points li {
+  display: grid;
+  grid-template-columns: minmax(150px, 220px) 1fr;
+  gap: 1.5rem;
+  padding: 1.1rem 0;
+  border-top: 1px solid var(--color-rule-2);
+}
+.points li:last-child { border-bottom: 1px solid var(--color-rule-2); }
+.points strong {
+  font-weight: 500;
+  color: var(--color-ink);
+}
+.points strong::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 0.6rem;
+  background: var(--color-accent);
+  transform: translateY(-1px);
+}
+.points p { color: var(--color-muted); font-size: 0.96rem; max-width: 62ch; }
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: clamp(2.5rem, 6vh, 4rem) var(--page-gutter);
+}
+.stat { text-align: center; padding: 0.5rem 1rem; }
+.stat + .stat { border-left: 1px solid var(--color-rule-2); }
+.stat__value {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 4vw + 1rem, 4.5rem);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  color: var(--color-ink);
+}
+.stat__value .unit { font-size: 0.4em; color: var(--color-muted); }
+.stat__label { display: block; margin-top: 0.7rem; opacity: 0.5; }
+
+.codes {
+  margin-top: 2.4rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.2rem;
+}
+.code {
+  border-top: 1px solid var(--color-rule);
+}
+.code__label { display: block; padding: 0.7rem 0 0.9rem; opacity: 0.5; }
+.code pre {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  line-height: 1.7;
+  color: var(--color-ink-2);
+  overflow-x: auto;
+  padding-bottom: 0.9rem;
+}
+.code .tok { color: var(--color-accent); }
+.ctas { margin-top: 2.6rem; display: flex; flex-wrap: wrap; gap: 0.9rem; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.62rem 1.4rem;
+  border-radius: 999px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  white-space: nowrap;
+  border: 1px solid var(--color-rule);
+  transition: transform 220ms var(--ease-soft), box-shadow 220ms var(--ease-soft);
+}
+.btn--primary {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: oklch(16% 0.02 50);
+}
+.btn--primary:hover {
+  color: oklch(16% 0.02 50);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px -10px var(--color-glow);
+}
+.btn--ghost:hover { border-color: var(--color-muted); transform: translateY(-2px); }
+
+.philo { border-top: 1px solid var(--color-rule); }
+.philo .section__title { max-width: 22ch; }
+.convictions {
+  margin-top: 2.6rem;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.4rem;
+}
+.conviction {
+  border: 1px solid var(--color-rule);
+  border-radius: 12px;
+  padding: 1.4rem 1.5rem;
+  background:
+    radial-gradient(120% 100% at 50% 0%, oklch(76% 0.17 50 / 0.05) 0%, transparent 62%),
+    var(--color-paper-2);
+  transition: transform 220ms var(--ease-soft), background-color 220ms var(--ease-soft);
+}
+.conviction:hover {
+  transform: translateY(-4px);
+  background:
+    radial-gradient(120% 100% at 50% 0%, oklch(76% 0.17 50 / 0.11) 0%, transparent 62%),
+    var(--color-paper-2);
+}
+.conviction:last-child { grid-column: 1 / -1; }
+.conviction strong { display: block; font-weight: 500; color: var(--color-ink); margin-bottom: 0.35rem; }
+.conviction p { color: var(--color-muted); font-size: 0.95rem; }
+
+.footer {
+  border-top: 1px solid var(--color-rule);
+  padding: clamp(3.5rem, 8vh, 6rem) var(--page-gutter) 2.5rem;
+  background:
+    radial-gradient(50% 60% at 50% 100%, var(--color-paper-emit) 0%, transparent 70%),
+    var(--color-paper);
+}
+.footer__statement {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.5rem, 2vw + 0.6rem, 2.2rem);
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: var(--color-ink);
+  max-width: 34ch;
+  margin: 0 auto;
+  text-align: center;
+}
+.footer__statement em { font-style: normal; color: var(--color-accent); }
+.footer__meta {
+  margin-top: 3rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem 1.6rem;
+  font-size: 0.85rem;
+  color: var(--color-muted);
+}
+.footer__meta a { color: var(--color-muted); border-bottom: 1px solid var(--color-rule); }
+.footer__meta a:hover { color: var(--color-accent); border-color: var(--color-accent); }
+
+@media (max-width: 1279px) {
+  .callouts { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin-top: 1rem; }
+  .callout { position: static; width: auto; }
+  .callout::before { display: none; }
+  .callout span { padding-left: 0; }
+}
+@media (min-width: 1280px) {
+  .instrument-rail { padding-right: 168px; }
+}
+@media (max-width: 960px) {
+  .hero__grid { grid-template-columns: 1fr; }
+  .hero__title { max-width: 18ch; }
+  .codes { grid-template-columns: 1fr; }
+  .convictions { grid-template-columns: 1fr; }
+  .points li { grid-template-columns: 1fr; gap: 0.3rem; }
+}
+@media (max-width: 640px) {
+  .nav { gap: 1rem; padding: 0.5rem 1.05rem; }
+  .stats { grid-template-columns: 1fr; gap: 1.6rem; padding-inline: var(--page-gutter); }
+  .stat + .stat { border-left: 0; border-top: 1px solid var(--color-rule-2); padding-top: 1.6rem; }
+  .meter { grid-template-columns: 1fr; gap: 0.6rem; }
+  .meter__label--right { text-align: right; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .instrument { animation: none; box-shadow: 0 0 40px -8px var(--color-glow), 0 24px 60px -28px oklch(0% 0 0 / 0.55); }
+  .hero__title em::after { animation: none; }
+  .chip, .btn, .conviction { transition: none; }
+  .btn:hover, .conviction:hover { transform: none; }
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Main">
+  <a class="nav__brand" href="#top">anytable<span class="dot">.</span></a>
+  <a href="../../play/">sandbox</a>
+  <a href="https://github.com/nuromirzak/anytable">github</a>
+  <a href="https://www.npmjs.com/package/anytable">npm</a>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero__grid">
+    <div>
+      <span class="eyebrow">00 · One Function</span>
+      <h1 class="hero__title">any data,&nbsp;<em>rendered</em>.</h1>
+      <p class="hero__lede">throw any data at one function and get back a sortable, searchable, accessible html table.</p>
+      <p class="install"><span class="ps1">$</span><span>npm i anytable</span></p>
+      <span class="facts">5.6 kb gzip · 0 dependencies · 0 polyfills · 7 input shapes · 1 function</span>
+    </div>
+    <div class="instrument-rail">
+      <figure class="instrument">
+        <figcaption class="instrument__stencil">at-01 · live</figcaption>
+        <div class="chips" role="group" aria-label="Sample format">
+          <button class="chip" type="button" data-fmt="JSON" aria-pressed="true">json</button>
+          <button class="chip" type="button" data-fmt="CSV" aria-pressed="false">csv</button>
+          <button class="chip" type="button" data-fmt="TSV" aria-pressed="false">tsv</button>
+          <button class="chip" type="button" data-fmt="JSONL" aria-pressed="false">jsonl</button>
+          <button class="chip" type="button" data-fmt="COLROWS" aria-pressed="false">{columns, rows}</button>
+        </div>
+        <textarea class="demo-in" id="demo-in" spellcheck="false" aria-label="Paste data in any format"></textarea>
+        <p class="demo-arrow">renderTable("#out", data)</p>
+        <div class="demo-out" id="out" aria-live="polite"></div>
+        <p class="demo-err" id="demo-err" role="status"></p>
+      </figure>
+      <ul class="callouts" aria-hidden="true">
+        <li class="callout" style="--y: 14%"><span>gzip · 5.6 kb</span></li>
+        <li class="callout" style="--y: 38%"><span>deps · 0</span></li>
+        <li class="callout" style="--y: 62%"><span>shapes · 7</span></li>
+        <li class="callout" style="--y: 86%"><span>a11y · aria-sort</span></li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<aside class="meter" aria-label="Bundle readout">
+  <p class="meter__label">bundle · 5.6 kb gzip</p>
+  <div class="meter__bars" id="meter-bars"></div>
+  <p class="meter__label meter__label--right">polyfills · 0</p>
+</aside>
+
+<section class="section">
+  <div class="section__inner">
+    <span class="eyebrow">01 · Comparison</span>
+    <h2 class="section__title">why anytable</h2>
+    <p class="section__lede">a data viewer measured against the table libraries you already know.</p>
+    <div class="compare-card">
+      <table class="compare">
+        <thead>
+          <tr>
+            <th scope="col"><span class="visually-hidden">metric</span></th>
+            <th scope="col">anytable</th>
+            <th scope="col">grid.js 6.2</th>
+            <th scope="col">tabulator 6.5</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">bundle (gzip)</th>
+            <td class="win">5.6 kb</td>
+            <td>16.5 kb</td>
+            <td>102 kb</td>
+          </tr>
+          <tr>
+            <th scope="row">dependencies</th>
+            <td class="win">0</td>
+            <td>1 (preact)</td>
+            <td>0</td>
+          </tr>
+          <tr>
+            <th scope="row">input shapes parsed</th>
+            <td class="win">7</td>
+            <td>1</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <th scope="row">machine-readable api</th>
+            <td class="win">describe()</td>
+            <td>—</td>
+            <td>—</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="compare-caption">sizes from bundlephobia, august 2026.</p>
+    <ul class="points">
+      <li>
+        <strong>zero attack surface</strong>
+        <p>no deps, no polyfills: nothing to compromise, one file to audit.</p>
+      </li>
+      <li>
+        <strong>ssr-safe</strong>
+        <p>importing is side-effect-free; toRows() and describe() run on the server; only renderTable touches the dom.</p>
+      </li>
+      <li>
+        <strong>csp-friendly</strong>
+        <p>no external requests, no eval; works in strict sandboxes.</p>
+      </li>
+      <li>
+        <strong>accessible by default</strong>
+        <p>aria-sort, keyboard-operable sorting, labeled inputs, live-region row counts.</p>
+      </li>
+      <li>
+        <strong>ai-native</strong>
+        <p>agents call describe() and get the whole api as json.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<div class="stats" role="list" aria-label="Key numbers">
+  <div class="stat" role="listitem">
+    <p class="stat__value">5.6<span class="unit"> kb</span></p>
+    <span class="stat__label">gzipped, whole library</span>
+  </div>
+  <div class="stat" role="listitem">
+    <p class="stat__value">7</p>
+    <span class="stat__label">input shapes parsed</span>
+  </div>
+  <div class="stat" role="listitem">
+    <p class="stat__value">1</p>
+    <span class="stat__label">function to learn</span>
+  </div>
+</div>
+
+<section class="section" style="padding-top: clamp(3rem, 7vh, 5.5rem);">
+  <div class="section__inner">
+    <span class="eyebrow">02 · Install</span>
+    <h2 class="section__title">two ways in</h2>
+    <div class="codes">
+      <div class="code">
+        <span class="code__label">via npm</span>
+        <pre><code>npm install anytable
+<span class="tok">import</span> { renderTable, toRows, describe } <span class="tok">from</span> "anytable";</code></pre>
+      </div>
+      <div class="code">
+        <span class="code__label">via cdn</span>
+        <pre><code>&lt;script src="https://cdn.jsdelivr.net/npm/anytable/dist/index.global.js"&gt;&lt;/script&gt;
+anytable.<span class="tok">renderTable</span>("#app", data);</code></pre>
+      </div>
+    </div>
+    <div class="ctas">
+      <a class="btn btn--primary" href="../../play/">open the sandbox</a>
+      <a class="btn btn--ghost" href="https://github.com/nuromirzak/anytable#configuration">all options</a>
+    </div>
+  </div>
+</section>
+
+<section class="section philo">
+  <div class="section__inner">
+    <span class="eyebrow">03 · Philosophy</span>
+    <h2 class="section__title">throw data in, get a table out — with zero ceremony.</h2>
+    <p class="section__lede">an opinionated data viewer, not a table construction kit.</p>
+    <div class="convictions">
+      <div class="conviction">
+        <strong>data-format-agnostic</strong>
+        <p>one entry point sniffs the shape.</p>
+      </div>
+      <div class="conviction">
+        <strong>convention over configuration</strong>
+        <p>config only narrows, never builds.</p>
+      </div>
+      <div class="conviction">
+        <strong>nested is first-class</strong>
+        <p>unwrapping into a.b.c columns is the baseline.</p>
+      </div>
+      <div class="conviction">
+        <strong>batteries included, not headless</strong>
+        <p>the goal is less code, not more control.</p>
+      </div>
+      <div class="conviction">
+        <strong>a portable primitive</strong>
+        <p>runs anywhere javascript runs, small enough to wrap.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <p class="footer__statement">the value is not in what you can configure. it is in the <em>90%</em> of cases that need no configuration at all.</p>
+  <div class="footer__meta">
+    <span>mit © nurmukhammed omirzak</span>
+    <a href="https://github.com/nuromirzak/anytable">source</a>
+    <a href="../../llms.txt">llms.txt</a>
+  </div>
+</footer>
+
+<script src="../../anytable.js"></script>
+<script>
+(function () {
+  var SAMPLES = {
+    "JSON": JSON.stringify([
+      { id: 1, name: "Aida", role: "eng", address: { city: "Almaty" }, salary: 4200 },
+      { id: 2, name: "Timur", role: "pm", address: { city: "Astana" }, salary: 5100 },
+      { id: 3, name: "Dana", role: "design", address: { city: "Almaty" }, salary: 3900 }
+    ], null, 2),
+    "CSV": "ticker,shares,pnl_pct\nNVDA,12,42.1\nSOXX,30,-3.4\nQCOM,20,8.7",
+    "TSV": "city\televation\nAlmaty\t800\nBaku\t28",
+    "JSONL": '{"run":1,"score":{"acc":0.91}}\n{"run":2,"score":{"acc":0.93}}',
+    "COLROWS": JSON.stringify({ columns: ["item", "qty"], rows: [["gel", 4], ["cap", 1]] }, null, 2)
+  };
+  var input = document.getElementById("demo-in");
+  var err = document.getElementById("demo-err");
+  var chips = Array.prototype.slice.call(document.querySelectorAll(".chip"));
+
+  function render() {
+    try {
+      anytable.renderTable("#out", input.value, { hide: ["id"], dense: true, maxHeight: "260px" });
+      err.textContent = "";
+    } catch (e) {
+      err.textContent = "parse error: " + e.message;
+    }
+  }
+  chips.forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      chips.forEach(function (c) { c.setAttribute("aria-pressed", "false"); });
+      chip.setAttribute("aria-pressed", "true");
+      input.value = SAMPLES[chip.dataset.fmt];
+      render();
+    });
+  });
+  input.addEventListener("input", render);
+  input.value = SAMPLES["JSON"];
+  render();
+
+  var bars = document.getElementById("meter-bars");
+  var N = 72;
+  for (var i = 0; i < N; i++) {
+    var t = i / (N - 1);
+    var envelope = Math.exp(-Math.pow((t - 0.42) / 0.3, 2));
+    var ripple = 0.5 + 0.5 * Math.sin(i * 2.399);
+    var h = 3 + 25 * envelope * (0.55 + 0.45 * ripple);
+    var s = document.createElement("span");
+    s.style.height = h.toFixed(1) + "px";
+    s.style.opacity = (0.25 + 0.6 * envelope).toFixed(2);
+    bars.appendChild(s);
+  }
+})();
+</script>
+</body>
+</html>

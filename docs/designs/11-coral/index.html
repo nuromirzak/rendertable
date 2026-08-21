@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>anytable — any data, one table</title>
+<meta name="description" content="Zero-dependency function that turns JSON, CSV, JSONL, or a matrix into a sortable, searchable, accessible HTML table. 5.6 KB gzip.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+  :root{
+    --paper:#fdfcfb; --ink:#1c1a19; --muted:#78706c; --line:#ececea;
+    --panel:#ffffff; --accent:#e5533d; --accent-soft:#fdeee9; --accent-ink:#fff;
+    --code:#f7f5f3;
+    --ui:"Space Grotesk",ui-sans-serif,system-ui,sans-serif;
+    --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+    --at-font:var(--ui); --at-accent:#e5533d; --at-head:#fbf1ee; --at-radius:10px;
+    --at-border:#ececea; --at-fg:#1c1a19; --at-muted:#78706c; --at-hover:#fdf4f1; --at-input-bg:#fff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 var(--ui)}
+  .wrap{max-width:940px;margin:0 auto;padding:0 clamp(18px,4vw,32px)}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  ::selection{background:var(--accent-soft)}
+
+  nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+  .brand{font-weight:700;font-size:16px;color:var(--ink)}
+  .brand i{color:var(--accent);font-style:normal}
+  nav .lk{display:flex;gap:20px;font-size:14px}
+  nav .lk a{color:var(--muted)}
+
+  header{padding:40px 0 30px;text-align:center}
+  .pill{display:inline-block;font:500 12px var(--mono);color:var(--accent);background:var(--accent-soft);
+        padding:5px 12px;border-radius:999px;margin-bottom:20px}
+  h1{font-size:clamp(34px,6vw,56px);line-height:1.05;letter-spacing:-.03em;margin:0 0 16px;font-weight:700;text-wrap:balance}
+  .lede{color:var(--muted);font-size:17px;max-width:56ch;margin:0 auto 24px}
+  .install{display:inline-flex;align-items:center;gap:10px;font:500 15px var(--mono);
+           background:var(--ink);color:#fdfcfb;padding:12px 18px;border-radius:12px}
+  .install .p{color:#e5533d}
+  .facts{margin-top:18px;font:500 13px var(--mono);color:var(--muted)}
+  .facts b{color:var(--ink)}
+
+  .demo{margin:34px 0;background:var(--panel);border:1px solid var(--line);border-radius:16px;
+        padding:16px;box-shadow:0 1px 0 rgba(0,0,0,.02)}
+  .chips{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-bottom:14px}
+  .chips button{font:500 13px var(--mono);padding:6px 13px;border-radius:999px;border:1px solid var(--line);
+                background:transparent;color:var(--ink);cursor:pointer}
+  .chips button:hover{border-color:var(--accent);color:var(--accent)}
+  .chips button.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  .demo-body{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:14px}
+  @media(max-width:720px){.demo-body{grid-template-columns:1fr}}
+  textarea{width:100%;min-height:180px;resize:vertical;font:13px/1.55 var(--mono);padding:12px;
+           border:1px solid var(--line);border-radius:12px;background:var(--code);color:var(--ink)}
+  textarea:focus-visible{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+
+  section{padding:40px 0;border-top:1px solid var(--line)}
+  h2{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 22px}
+
+  table.cmp{width:100%;border-collapse:collapse;font-size:14.5px}
+  table.cmp th,table.cmp td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line)}
+  table.cmp thead th{font:600 12px var(--mono);color:var(--muted)}
+  table.cmp tbody th{font-weight:500}
+  table.cmp td.win{color:var(--accent);font-weight:700}
+  .cap{font-size:12px;color:var(--muted);margin-top:10px}
+
+  .sell{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+  .sell li{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--panel)}
+  .sell b{display:block;margin-bottom:6px}
+  .sell p{margin:0;color:var(--muted);font-size:13.5px}
+  .sell code{font-family:var(--mono);font-size:.88em;color:var(--accent)}
+
+  pre{background:var(--code);border:1px solid var(--line);border-radius:14px;padding:15px 18px;
+      overflow-x:auto;font:13.5px/1.65 var(--mono);margin:0 0 14px}
+  pre .c{color:var(--muted)} pre .k{color:var(--accent)}
+  .cta{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{padding:11px 20px;border-radius:12px;font-weight:600;font-size:14px}
+  .btn-1{background:var(--accent);color:var(--accent-ink)}
+  .btn-2{border:1px solid var(--line);color:var(--ink)}
+  .btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+  .beliefs{display:grid;gap:12px;max-width:640px}
+  .beliefs div b{color:var(--ink)} .beliefs div span{color:var(--muted)}
+  .close{margin-top:22px;font-size:17px;font-weight:500;max-width:52ch}
+  .close em{color:var(--accent);font-style:normal}
+
+  footer{padding:26px 0 46px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <span class="brand">any<i>table</i></span>
+    <span class="lk"><a href="../../play/index.html">sandbox</a><a href="https://github.com/nuromirzak/anytable">github</a><a href="https://www.npmjs.com/package/anytable">npm</a></span>
+  </nav>
+
+  <header>
+    <span class="pill">zero dependencies · 5.6 KB</span>
+    <h1>Any data,<br>one table.</h1>
+    <p class="lede">One function turns JSON, a single object, CSV, TSV, JSONL, or a matrix into a sortable, searchable, accessible HTML table. Nested objects unwrap on their own.</p>
+    <div class="install"><span class="p">$</span> npm i anytable</div>
+    <div class="facts"><b>5.6 KB</b> gzip · <b>0</b> deps · <b>0</b> polyfills · <b>7</b> input shapes · <b>1</b> function</div>
+  </header>
+
+  <div class="demo">
+    <div class="chips" id="chips"></div>
+    <div class="demo-body">
+      <textarea id="src" spellcheck="false" aria-label="Input data"></textarea>
+      <div id="out"></div>
+    </div>
+  </div>
+
+  <section>
+    <h2>Why anytable</h2>
+    <table class="cmp">
+      <thead><tr><th></th><th>anytable</th><th>Grid.js 6.2</th><th>Tabulator 6.5</th></tr></thead>
+      <tbody>
+        <tr><th>Bundle (gzip)</th><td class="win">5.6 KB</td><td>16.5 KB</td><td>102 KB</td></tr>
+        <tr><th>Dependencies</th><td class="win">0</td><td>1 (Preact)</td><td>0</td></tr>
+        <tr><th>Input shapes parsed</th><td class="win">7</td><td>1</td><td>1</td></tr>
+        <tr><th>Machine-readable API</th><td class="win">describe()</td><td>—</td><td>—</td></tr>
+      </tbody>
+    </table>
+    <p class="cap">Sizes from bundlephobia, August 2026.</p>
+    <ul class="sell" style="margin-top:24px">
+      <li><b>Zero attack surface</b><p>No deps, no polyfills: nothing to compromise, one file to audit.</p></li>
+      <li><b>SSR-safe</b><p>Import is side-effect-free; <code>toRows()</code> runs on the server, <code>renderTable</code> on the client.</p></li>
+      <li><b>CSP-friendly</b><p>No external requests, no eval; works in strict sandboxes.</p></li>
+      <li><b>Accessible by default</b><p>aria-sort, keyboard sorting, labeled inputs, live-region counts.</p></li>
+      <li><b>AI-native</b><p>Agents call <code>describe()</code> and get the whole API as JSON.</p></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Install</h2>
+    <pre><span class="c">// npm</span>
+npm install anytable
+<span class="k">import</span> { renderTable, toRows, describe } <span class="k">from</span> "anytable";
+
+<span class="c">// or a script tag, no build step</span>
+&lt;script src="https://cdn.jsdelivr.net/npm/anytable/dist/index.global.js"&gt;&lt;/script&gt;
+anytable.<span class="k">renderTable</span>("#app", data);</pre>
+    <div class="cta">
+      <a class="btn btn-1" href="../../play/index.html">Open the sandbox</a>
+      <a class="btn btn-2" href="https://github.com/nuromirzak/anytable#configuration">All options</a>
+    </div>
+  </section>
+
+  <section>
+    <h2>Philosophy</h2>
+    <div class="beliefs">
+      <div><b>Data-format-agnostic.</b> <span>One entry point sniffs the shape.</span></div>
+      <div><b>Convention over configuration.</b> <span>Config only narrows, never builds.</span></div>
+      <div><b>Nested is first-class.</b> <span>Unwrapping into a.b.c columns is the baseline.</span></div>
+      <div><b>Batteries included, not headless.</b> <span>The goal is less code, not more control.</span></div>
+      <div><b>A portable primitive.</b> <span>Runs anywhere JavaScript runs, small enough to wrap.</span></div>
+    </div>
+    <p class="close">Throw data in, get a table out — with <em>zero ceremony</em>. The value is not in what you can configure. It is in the 90% of cases that need no configuration at all.</p>
+  </section>
+
+  <footer>MIT © Nurmukhammed Omirzak · <a href="https://github.com/nuromirzak/anytable">source</a> · <a href="../../llms.txt">llms.txt</a></footer>
+</div>
+
+<script src="../../anytable.js"></script>
+<script>
+const SAMPLES = {
+  "JSON": JSON.stringify([
+    {id:1,name:"Aida",role:"eng",address:{city:"Almaty"},salary:4200},
+    {id:2,name:"Timur",role:"pm",address:{city:"Astana"},salary:5100},
+    {id:3,name:"Dana",role:"design",address:{city:"Almaty"},salary:3900}
+  ],null,2),
+  "CSV": "ticker,shares,pnl_pct\nNVDA,12,42.1\nSOXX,30,-3.4\nQCOM,20,8.7",
+  "TSV": "city\televation\nAlmaty\t800\nBaku\t28",
+  "JSONL": '{"run":1,"score":{"acc":0.91}}\n{"run":2,"score":{"acc":0.93}}',
+  "{columns, rows}": JSON.stringify({columns:["item","qty"],rows:[["gel",4],["cap",1]]},null,2)
+};
+const chips = document.getElementById("chips");
+const src = document.getElementById("src");
+let cur = "JSON";
+Object.keys(SAMPLES).forEach((k) => {
+  const b = document.createElement("button");
+  b.textContent = k; b.className = k === cur ? "on" : "";
+  b.onclick = () => { cur = k; src.value = SAMPLES[k];
+    [...chips.children].forEach((c) => c.classList.toggle("on", c.textContent === k)); run(); };
+  chips.appendChild(b);
+});
+src.value = SAMPLES[cur];
+function run(){ try { anytable.renderTable("#out", src.value, { hide:["id"], dense:true }); } catch(e){} }
+src.addEventListener("input", () => { [...chips.children].forEach(c=>c.classList.remove("on")); run(); });
+run();
+</script>
+</body>
+</html>

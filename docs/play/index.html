@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>anytable playground</title>
+<style>
+  :root{
+    --bg:#f6f7f9; --panel:#fff; --ink:#161821; --muted:#6b6f7d;
+    --line:#e5e7ec; --accent:#3b4ff2; --code-bg:#f1f2f6;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{--bg:#101116;--panel:#181a21;--ink:#e9eaee;--muted:#9498a6;
+          --line:#2a2d38;--accent:#8b95ff;--code-bg:#1e2029}
+  }
+  *{box-sizing:border-box}
+  body{margin:0;padding:24px clamp(16px,4vw,48px);background:var(--bg);color:var(--ink);
+       font:14px/1.5 ui-sans-serif,system-ui,sans-serif}
+  h1{font-size:22px;margin:0 0 4px}
+  .sub{color:var(--muted);margin:0 0 20px;font-size:13px}
+  .grid{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:16px;align-items:start;max-width:1180px}
+  @media(max-width:820px){.grid{grid-template-columns:1fr}}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+  .panel h2{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+  .presets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+  .chip{font:12px ui-monospace,monospace;padding:4px 10px;border-radius:999px;
+        border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+  .chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  textarea{width:100%;min-height:200px;resize:vertical;font:12.5px/1.55 ui-monospace,monospace;
+           padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--code-bg);color:var(--ink)}
+  .opts{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;margin:12px 0}
+  .opts label{display:flex;gap:6px;align-items:center;font-size:13px}
+  .field{grid-column:1/-1;display:flex;flex-direction:column;gap:3px}
+  .field span{font:11px ui-monospace,monospace;color:var(--muted)}
+  .field input{font:12px ui-monospace,monospace;padding:5px 8px;border:1px solid var(--line);
+               border-radius:6px;background:var(--code-bg);color:var(--ink)}
+  .err{color:#c0392b;font:12px ui-monospace,monospace;margin-top:8px;white-space:pre-wrap}
+  .call{font:11.5px ui-monospace,monospace;color:var(--muted);background:var(--code-bg);
+        border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-top:12px;
+        overflow-x:auto;white-space:pre}
+</style>
+</head>
+<body>
+<h1>anytable sandbox</h1>
+<p class="sub">Edit data on the left, table re-renders live. <a href="../" style="color:var(--accent)">← back to anytable</a></p>
+
+<div class="grid">
+  <section class="panel">
+    <h2>Input</h2>
+    <div class="presets" id="presets"></div>
+    <textarea id="data" spellcheck="false"></textarea>
+    <div class="opts">
+      <label><input type="checkbox" id="o-sort" checked> sortable</label>
+      <label><input type="checkbox" id="o-search" checked> search</label>
+      <label><input type="checkbox" id="o-filterRow"> filterRow</label>
+      <label><input type="checkbox" id="o-dense"> dense</label>
+      <div class="field"><span>hide (comma-sep, prefix.* ok)</span><input id="o-hide" placeholder="id, address.*"></div>
+      <div class="field"><span>only (comma-sep)</span><input id="o-only" placeholder="blank = all"></div>
+      <div class="field"><span>pageSize (blank = off)</span><input id="o-pageSize" type="number" min="1" placeholder="e.g. 2"></div>
+    </div>
+    <div class="err" id="err"></div>
+  </section>
+
+  <section class="panel">
+    <h2>Output</h2>
+    <div id="mount"></div>
+    <div class="call" id="call"></div>
+  </section>
+</div>
+
+<script src="../anytable.js"></script>
+<script>
+const PRESETS = {
+  "Nested JSON": JSON.stringify([
+    {id:1,name:"Aida",role:"eng",active:true,address:{city:"Almaty",zip:"050000"},skills:["go","rust"],salary:4200},
+    {id:2,name:"Timur",role:"pm",active:false,address:{city:"Astana",zip:"010000"},skills:["roadmap"],salary:5100},
+    {id:3,name:"Dana",role:"design",active:true,address:{city:"Almaty",zip:"050001"},skills:["figma","css"],salary:3900}
+  ],null,2),
+  "CSV": "ticker,shares,avg_price,pnl_pct\nNVDA,12,118.4,42.1\nSOXX,30,238.9,-3.4\nQCOM,20,171.2,8.7\nVOO,8,512.0,15.3",
+  "TSV": "city\televation\tvisited\nAlmaty\t800\ttrue\nBaku\t28\ttrue\nShymbulak\t2200\ttrue",
+  "JSONL": '{"run":1,"model":"opus","score":{"acc":0.91,"f1":0.88}}\n{"run":2,"model":"fable","score":{"acc":0.93,"f1":0.90}}\n{"run":3,"model":"haiku","score":{"acc":0.85,"f1":0.81}}',
+  "Matrix": JSON.stringify([["name","km","pace"],["long run",18,"5:40"],["tempo",8,"4:55"],["recovery",6,"6:30"]],null,2),
+  "{columns, rows}": JSON.stringify({columns:["item","qty","price"],rows:[["gel",4,1200],["cap",1,8900],["socks",2,3400]]},null,2),
+  "Single object": JSON.stringify({name:"anytable",zeroDeps:true,formats:{count:7},author:{login:"nurma"}},null,2)
+};
+
+const $ = (id) => document.getElementById(id);
+const presetsEl = $("presets");
+let current = "Nested JSON";
+
+Object.keys(PRESETS).forEach((k) => {
+  const b = document.createElement("button");
+  b.className = "chip" + (k === current ? " on" : "");
+  b.textContent = k;
+  b.onclick = () => {
+    current = k;
+    $("data").value = PRESETS[k];
+    [...presetsEl.children].forEach((c) => c.classList.toggle("on", c.textContent === k));
+    run();
+  };
+  presetsEl.appendChild(b);
+});
+$("data").value = PRESETS[current];
+
+const csvList = (s) => s.split(",").map((x) => x.trim()).filter(Boolean);
+
+function run() {
+  $("err").textContent = "";
+  const opts = {
+    sortable: $("o-sort").checked,
+    search: $("o-search").checked,
+    filterRow: $("o-filterRow").checked,
+    dense: $("o-dense").checked,
+  };
+  const hide = csvList($("o-hide").value); if (hide.length) opts.hide = hide;
+  const only = csvList($("o-only").value); if (only.length) opts.only = only;
+  const ps = parseInt($("o-pageSize").value, 10); if (ps > 0) opts.pageSize = ps;
+  try {
+    anytable.renderTable($("mount"), $("data").value, opts);
+    $("call").textContent = "anytable.renderTable(mount, data, " + JSON.stringify(opts) + ")";
+  } catch (e) {
+    $("err").textContent = String(e);
+  }
+}
+
+["o-sort","o-search","o-filterRow","o-dense"].forEach((id) => $(id).addEventListener("change", run));
+["o-hide","o-only","o-pageSize"].forEach((id) => $(id).addEventListener("input", run));
+$("data").addEventListener("input", () => {
+  [...presetsEl.children].forEach((c) => c.classList.remove("on"));
+  run();
+});
+run();
+</script>
+</body>
+</html>

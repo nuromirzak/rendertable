@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>anytable — a data specimen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,340;0,9..144,600;1,9..144,340&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:oklch(96.5% 0.012 85);
+  --paper-2:oklch(93.5% 0.014 85);
+  --rule:oklch(80% 0.012 85);
+  --rule-soft:oklch(87% 0.011 85);
+  --neutral:oklch(52% 0.014 78);
+  --muted:oklch(42% 0.012 72);
+  --ink:oklch(20% 0.014 62);
+  --accent:oklch(50% 0.185 32);
+  --focus:oklch(50% 0.185 32);
+  --font-display:"Fraunces",ui-serif,Georgia,serif;
+  --font-body:"Newsreader",ui-serif,Georgia,serif;
+  --font-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,monospace;
+  --measure:62ch;
+  --gutter:clamp(1.25rem,4vw,4rem);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--font-body);
+  font-size:1.0625rem;
+  line-height:1.6;
+  font-variant-numeric:oldstyle-nums;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--accent);color:var(--paper)}
+a{color:inherit;text-decoration-color:var(--rule);text-underline-offset:0.2em}
+a:hover{text-decoration-color:var(--accent)}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.frame{max-width:76rem;margin:0 auto;padding:0 var(--gutter)}
+.masthead{
+  display:flex;align-items:baseline;justify-content:space-between;gap:1.5rem;
+  padding:1.4rem 0 1.1rem;
+  border-bottom:1px solid var(--ink);
+}
+.wordmark{
+  font-family:var(--font-display);
+  font-weight:600;font-size:1.3rem;letter-spacing:-0.02em;
+  text-decoration:none;
+}
+.masthead nav{display:flex;gap:1.6rem}
+.masthead nav a{
+  font-family:var(--font-mono);font-size:0.72rem;letter-spacing:0.12em;
+  text-transform:uppercase;text-decoration:none;color:var(--muted);
+  white-space:nowrap;
+}
+.masthead nav a:hover{color:var(--accent)}
+.issue-row{
+  display:flex;justify-content:space-between;gap:1rem;
+  padding:0.45rem 0;border-bottom:1px solid var(--rule-soft);
+  font-family:var(--font-mono);font-size:0.68rem;letter-spacing:0.1em;
+  text-transform:uppercase;color:var(--neutral);
+}
+.issue-row span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+section{padding:clamp(3rem,7vw,5.5rem) 0}
+section + section{border-top:1px solid var(--rule)}
+.num-label{
+  font-family:var(--font-mono);font-size:0.72rem;font-weight:500;
+  letter-spacing:0.16em;text-transform:uppercase;color:var(--accent);
+  margin-bottom:1.4rem;
+}
+.num-label::after{
+  content:"";display:block;width:2.5rem;height:1px;background:var(--accent);
+  margin-top:0.6rem;
+}
+h1,h2{font-family:var(--font-display);font-weight:300;letter-spacing:-0.025em;line-height:1.06;font-variant-numeric:normal}
+h1{font-size:clamp(3rem,8vw,5.4rem)}
+h2{font-size:clamp(1.9rem,3.6vw,2.75rem)}
+h3{
+  font-family:var(--font-display);font-weight:600;font-size:1.1rem;
+  letter-spacing:-0.01em;line-height:1.3;
+}
+.hero{padding-top:clamp(3rem,7vw,5rem);padding-bottom:clamp(3rem,6vw,4.5rem)}
+.hero h1 em{font-style:normal;font-weight:600}
+.hero-grid{
+  display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);
+  gap:2.5rem clamp(2rem,5vw,5rem);align-items:end;
+}
+.lede{
+  font-size:clamp(1.15rem,1.9vw,1.4rem);line-height:1.45;
+  max-width:34ch;color:var(--ink);margin-top:1.8rem;
+  font-weight:400;
+}
+.install-line{
+  margin-top:2rem;display:inline-flex;align-items:baseline;gap:0.75rem;
+  font-family:var(--font-mono);font-size:0.95rem;
+  border-top:1px solid var(--ink);border-bottom:1px solid var(--rule);
+  padding:0.7rem 0.2rem;
+}
+.install-line .ps1{color:var(--accent);user-select:none}
+.hero-aside{padding-bottom:0.4rem}
+.hero-aside p{
+  font-family:var(--font-mono);font-size:0.74rem;line-height:2.1;
+  letter-spacing:0.06em;color:var(--muted);
+  font-variant-numeric:tabular-nums;
+}
+.hero-aside p b{color:var(--ink);font-weight:500}
+.facts{
+  margin-top:2.6rem;
+  font-family:var(--font-mono);font-size:0.74rem;letter-spacing:0.08em;
+  color:var(--neutral);font-variant-numeric:tabular-nums;
+}
+.demo{margin-top:clamp(2.5rem,5vw,4rem)}
+.demo-head{
+  display:flex;flex-wrap:wrap;align-items:baseline;gap:0.5rem 2rem;
+  border-top:1px solid var(--ink);padding-top:0.75rem;margin-bottom:1.5rem;
+}
+.demo-head .caption{
+  font-family:var(--font-mono);font-size:0.7rem;letter-spacing:0.14em;
+  text-transform:uppercase;color:var(--muted);
+}
+.chips{display:flex;flex-wrap:wrap;gap:0.35rem;margin-left:auto}
+.chip{
+  font-family:var(--font-mono);font-size:0.72rem;letter-spacing:0.05em;
+  background:none;border:1px solid var(--rule);border-radius:0;
+  color:var(--muted);padding:0.35rem 0.75rem;cursor:pointer;
+}
+.chip:hover{border-color:var(--neutral);color:var(--ink)}
+.chip[aria-pressed="true"]{
+  border-color:var(--accent);color:var(--accent);
+  background:oklch(from var(--accent) l c h / 0.06);
+}
+.demo-grid{
+  display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);
+  gap:1.75rem clamp(1.5rem,3vw,3rem);align-items:stretch;
+}
+.demo-col-label{
+  font-family:var(--font-mono);font-size:0.66rem;letter-spacing:0.14em;
+  text-transform:uppercase;color:var(--neutral);margin-bottom:0.55rem;
+}
+.demo-in textarea{
+  width:100%;min-height:19rem;resize:vertical;
+  font-family:var(--font-mono);font-size:0.8rem;line-height:1.55;
+  color:var(--ink);background:var(--paper-2);
+  border:1px solid var(--rule);border-radius:0;padding:1rem;
+  tab-size:2;
+}
+.demo-in textarea:focus-visible{outline-offset:0}
+.demo-error{
+  margin-top:0.6rem;font-family:var(--font-mono);font-size:0.72rem;
+  color:var(--accent);min-height:1.2em;
+}
+.demo-out{
+  --at-font:var(--font-mono);
+  --at-size:12.5px;
+  --at-fg:var(--ink);
+  --at-muted:var(--neutral);
+  --at-accent:var(--accent);
+  --at-border:var(--rule-soft);
+  --at-bg:var(--paper);
+  --at-head:var(--paper-2);
+  --at-hover:oklch(91% 0.014 85);
+  --at-input-bg:var(--paper);
+  --at-radius:0px;
+  --at-pad-y:7px;
+  --at-pad-x:12px;
+  --at-cell-max:260px;
+  min-width:0;
+}
+.why-grid{
+  display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);
+  gap:3rem clamp(2rem,5vw,5rem);margin-top:2.2rem;align-items:start;
+}
+.compare{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.compare-wrap{overflow-x:auto}
+.compare th,.compare td{
+  text-align:left;padding:0.75rem 1rem 0.75rem 0;
+  border-bottom:1px solid var(--rule-soft);vertical-align:baseline;
+  font-size:0.95rem;white-space:nowrap;
+}
+.compare thead th{
+  font-family:var(--font-mono);font-size:0.68rem;font-weight:500;
+  letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);
+  border-bottom:1px solid var(--ink);
+}
+.compare tbody th{font-weight:400;color:var(--muted);font-size:0.9rem}
+.compare td:nth-child(2){font-weight:500;color:var(--accent)}
+.compare-caption{
+  margin-top:0.8rem;font-size:0.85rem;color:var(--neutral);font-style:italic;
+}
+.points{list-style:none}
+.points li{
+  display:grid;grid-template-columns:minmax(9rem,14rem) minmax(0,1fr);
+  gap:0.35rem 1.75rem;padding:1.15rem 0;border-bottom:1px solid var(--rule-soft);
+}
+.points li:first-child{border-top:1px solid var(--ink)}
+.points p{font-size:0.98rem;color:var(--muted);max-width:var(--measure)}
+.points code{font-family:var(--font-mono);font-size:0.85em;color:var(--ink)}
+.install-grid{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:2.5rem clamp(2rem,4vw,4rem);margin-top:2.2rem;
+}
+.codeblock{min-width:0}
+.codeblock .caption{
+  font-family:var(--font-mono);font-size:0.66rem;letter-spacing:0.14em;
+  text-transform:uppercase;color:var(--neutral);
+  border-top:1px solid var(--ink);padding-top:0.55rem;margin-bottom:0.9rem;
+}
+.codeblock pre{
+  overflow-x:auto;font-family:var(--font-mono);font-size:0.82rem;
+  line-height:1.7;color:var(--ink);padding-bottom:0.9rem;
+  border-bottom:1px solid var(--rule-soft);
+}
+.codeblock .kw{color:var(--accent)}
+.codeblock .dim{color:var(--neutral)}
+.cta-row{display:flex;flex-wrap:wrap;gap:1rem 3rem;margin-top:2.5rem}
+.cta{
+  font-family:var(--font-display);font-weight:600;font-size:1.15rem;
+  letter-spacing:-0.01em;text-decoration:none;white-space:nowrap;
+  border-bottom:1px solid var(--ink);padding-bottom:0.15rem;
+}
+.cta:hover{border-color:var(--accent);color:var(--accent)}
+.cta .arrow{color:var(--accent)}
+.phil-grid{
+  display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);
+  gap:2.5rem clamp(2rem,5vw,5rem);margin-top:2.2rem;align-items:start;
+}
+.phil-thesis{
+  font-family:var(--font-display);font-weight:340;
+  font-size:clamp(1.5rem,2.8vw,2.1rem);line-height:1.22;letter-spacing:-0.015em;
+  max-width:22ch;
+}
+.phil-sub{margin-top:1.4rem;color:var(--muted);max-width:36ch}
+.convictions{list-style:none;counter-reset:conv}
+.convictions li{
+  counter-increment:conv;
+  display:grid;grid-template-columns:2.6rem minmax(0,1fr);gap:0 1rem;
+  padding:1rem 0;border-bottom:1px solid var(--rule-soft);
+}
+.convictions li:first-child{border-top:1px solid var(--ink)}
+.convictions li::before{
+  content:counter(conv,lower-roman);
+  font-family:var(--font-mono);font-size:0.72rem;color:var(--accent);
+  padding-top:0.35rem;font-variant-numeric:normal;
+}
+.convictions h3{display:inline}
+.convictions p{color:var(--muted);font-size:0.98rem;max-width:var(--measure)}
+.closing{
+  margin-top:3rem;border-top:1px solid var(--ink);padding-top:1.6rem;
+  font-family:var(--font-display);font-style:italic;font-weight:340;
+  font-size:clamp(1.15rem,2vw,1.45rem);line-height:1.4;max-width:44ch;
+}
+footer{
+  border-top:1px solid var(--ink);margin-top:1rem;
+  padding:1.6rem 0 2.4rem;
+  display:flex;flex-wrap:wrap;justify-content:space-between;gap:0.75rem 2rem;
+  font-family:var(--font-mono);font-size:0.72rem;letter-spacing:0.06em;
+  color:var(--neutral);
+}
+footer a{text-decoration-color:var(--rule)}
+footer .links{display:flex;gap:1.6rem}
+.reveal{opacity:0;transform:translateY(14px);animation:rise 0.7s cubic-bezier(0.16,1,0.3,1) forwards}
+.reveal:nth-child(2){animation-delay:0.08s}
+.reveal:nth-child(3){animation-delay:0.16s}
+@keyframes rise{to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;animation:none}
+}
+@media(max-width:860px){
+  .hero-grid,.demo-grid,.why-grid,.install-grid,.phil-grid{grid-template-columns:minmax(0,1fr)}
+  .hero-aside{padding-bottom:0}
+  .points li{grid-template-columns:minmax(0,1fr)}
+  .masthead{flex-wrap:wrap}
+  .chips{margin-left:0}
+}
+</style>
+</head>
+<body>
+<div class="frame">
+
+<header>
+  <div class="masthead">
+    <a class="wordmark" href="#">anytable</a>
+    <nav aria-label="Site">
+      <a href="../../play/">Sandbox</a>
+      <a href="https://github.com/nuromirzak/anytable">GitHub</a>
+      <a href="https://www.npmjs.com/package/anytable">npm</a>
+    </nav>
+  </div>
+  <div class="issue-row">
+    <span>A specimen of tabular matter</span>
+    <span>Set in Fraunces &amp; Newsreader</span>
+  </div>
+</header>
+
+<section class="hero" aria-labelledby="h-hero">
+  <p class="num-label reveal">01 — Specimen</p>
+  <div class="hero-grid">
+    <div class="reveal">
+      <h1 id="h-hero">Any data, <em>one table.</em></h1>
+      <p class="lede">Throw any data at one function and get back a sortable, searchable, accessible HTML table.</p>
+      <p class="install-line"><span class="ps1">$</span><span>npm i anytable</span></p>
+    </div>
+    <aside class="hero-aside reveal">
+      <p>
+        <b>5.6 KB</b> gzip<br>
+        <b>0</b> dependencies<br>
+        <b>0</b> polyfills<br>
+        <b>7</b> input shapes<br>
+        <b>1</b> function
+      </p>
+    </aside>
+  </div>
+
+  <div class="demo reveal">
+    <div class="demo-head">
+      <p class="caption">Proof, in the metal — paste your own data</p>
+      <div class="chips" role="group" aria-label="Sample input format">
+        <button class="chip" type="button" data-k="JSON" aria-pressed="true">JSON</button>
+        <button class="chip" type="button" data-k="CSV" aria-pressed="false">CSV</button>
+        <button class="chip" type="button" data-k="TSV" aria-pressed="false">TSV</button>
+        <button class="chip" type="button" data-k="JSONL" aria-pressed="false">JSONL</button>
+        <button class="chip" type="button" data-k="{columns, rows}" aria-pressed="false">{columns, rows}</button>
+      </div>
+    </div>
+    <div class="demo-grid">
+      <div class="demo-in">
+        <p class="demo-col-label" id="lbl-in">Input</p>
+        <textarea id="src" aria-labelledby="lbl-in" spellcheck="false"></textarea>
+        <p class="demo-error" id="err" role="status" aria-live="polite"></p>
+      </div>
+      <div>
+        <p class="demo-col-label" id="lbl-out">renderTable(&quot;#out&quot;, input)</p>
+        <div class="demo-out" id="out" aria-labelledby="lbl-out"></div>
+      </div>
+    </div>
+    <p class="facts">5.6 KB gzip · 0 dependencies · 0 polyfills · 7 input shapes · 1 function</p>
+  </div>
+</section>
+
+<section aria-labelledby="h-why">
+  <p class="num-label">02 — Why anytable</p>
+  <h2 id="h-why">Small enough to audit, honest enough to trust.</h2>
+  <div class="why-grid">
+    <div>
+      <div class="compare-wrap">
+        <table class="compare">
+          <thead>
+            <tr><td></td><th scope="col">anytable</th><th scope="col">Grid.js 6.2</th><th scope="col">Tabulator 6.5</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Bundle (gzip)</th><td>5.6 KB</td><td>16.5 KB</td><td>102 KB</td></tr>
+            <tr><th scope="row">Dependencies</th><td>0</td><td>1 (Preact)</td><td>0</td></tr>
+            <tr><th scope="row">Input shapes parsed</th><td>7</td><td>1</td><td>1</td></tr>
+            <tr><th scope="row">Machine-readable API</th><td>describe()</td><td>—</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="compare-caption">Sizes from bundlephobia, August 2026.</p>
+    </div>
+    <ul class="points">
+      <li><h3>Zero attack surface</h3><p>No deps, no polyfills: nothing to compromise, one file to audit.</p></li>
+      <li><h3>SSR-safe</h3><p>Importing is side-effect-free; <code>toRows()</code> and <code>describe()</code> run on the server; only <code>renderTable</code> touches the DOM.</p></li>
+      <li><h3>CSP-friendly</h3><p>No external requests, no eval; works in strict sandboxes.</p></li>
+      <li><h3>Accessible by default</h3><p>aria-sort, keyboard-operable sorting, labeled inputs, live-region row counts.</p></li>
+      <li><h3>AI-native</h3><p>Agents call <code>describe()</code> and get the whole API as JSON.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section aria-labelledby="h-install">
+  <p class="num-label">03 — Install</p>
+  <h2 id="h-install">Two lines, either way.</h2>
+  <div class="install-grid">
+    <div class="codeblock">
+      <p class="caption">Via npm</p>
+      <pre><code>npm install anytable
+<span class="kw">import</span> { renderTable, toRows, describe } <span class="kw">from</span> <span class="dim">&quot;anytable&quot;</span>;</code></pre>
+    </div>
+    <div class="codeblock">
+      <p class="caption">Via CDN</p>
+      <pre><code>&lt;script src=<span class="dim">&quot;https://cdn.jsdelivr.net/npm/anytable/dist/index.global.js&quot;</span>&gt;&lt;/script&gt;
+anytable.renderTable(<span class="dim">&quot;#app&quot;</span>, data);</code></pre>
+    </div>
+  </div>
+  <div class="cta-row">
+    <a class="cta" href="../../play/">Open the sandbox <span class="arrow">→</span></a>
+    <a class="cta" href="https://github.com/nuromirzak/anytable#configuration">All options <span class="arrow">→</span></a>
+  </div>
+</section>
+
+<section aria-labelledby="h-phil">
+  <p class="num-label">04 — Philosophy</p>
+  <h2 id="h-phil">An opinionated data viewer.</h2>
+  <div class="phil-grid">
+    <div>
+      <p class="phil-thesis">Throw data in, get a table out — with zero ceremony.</p>
+      <p class="phil-sub">Not a table construction kit. A viewer with a point of view, set once and set well.</p>
+    </div>
+    <ol class="convictions">
+      <li><div><h3>Data-format-agnostic.</h3> <p>One entry point sniffs the shape.</p></div></li>
+      <li><div><h3>Convention over configuration.</h3> <p>Config only narrows, never builds.</p></div></li>
+      <li><div><h3>Nested is first-class.</h3> <p>Unwrapping into a.b.c columns is the baseline.</p></div></li>
+      <li><div><h3>Batteries included, not headless.</h3> <p>The goal is less code, not more control.</p></div></li>
+      <li><div><h3>A portable primitive.</h3> <p>Runs anywhere JavaScript runs, small enough to wrap.</p></div></li>
+    </ol>
+  </div>
+  <p class="closing">“The value is not in what you can configure. It is in the 90% of cases that need no configuration at all.”</p>
+</section>
+
+<footer>
+  <span>MIT © Nurmukhammed Omirzak</span>
+  <span class="links">
+    <a href="https://github.com/nuromirzak/anytable">Source</a>
+    <a href="../../llms.txt" rel="nofollow">llms.txt</a>
+  </span>
+</footer>
+
+</div>
+<script src="../../anytable.js"></script>
+<script>
+(function(){
+  var SAMPLES = {
+    "JSON": JSON.stringify([
+      {id:1,name:"Aida",role:"eng",address:{city:"Almaty"},salary:4200},
+      {id:2,name:"Timur",role:"pm",address:{city:"Astana"},salary:5100},
+      {id:3,name:"Dana",role:"design",address:{city:"Almaty"},salary:3900}
+    ],null,2),
+    "CSV": "ticker,shares,pnl_pct\nNVDA,12,42.1\nSOXX,30,-3.4\nQCOM,20,8.7",
+    "TSV": "city\televation\nAlmaty\t800\nBaku\t28",
+    "JSONL": '{"run":1,"score":{"acc":0.91}}\n{"run":2,"score":{"acc":0.93}}',
+    "{columns, rows}": JSON.stringify({columns:["item","qty"],rows:[["gel",4],["cap",1]]},null,2)
+  };
+  var src = document.getElementById("src");
+  var err = document.getElementById("err");
+  var out = document.getElementById("out");
+  var chips = Array.prototype.slice.call(document.querySelectorAll(".chip"));
+  var active = "JSON";
+  var t = null;
+
+  function opts(){
+    var o = { dense:true };
+    if (active === "JSON") o.hide = ["id"];
+    return o;
+  }
+  function render(){
+    err.textContent = "";
+    try {
+      anytable.renderTable("#out", src.value, opts());
+    } catch(e){
+      err.textContent = "Could not parse input — " + e.message;
+    }
+  }
+  chips.forEach(function(c){
+    c.addEventListener("click", function(){
+      active = c.getAttribute("data-k");
+      chips.forEach(function(x){ x.setAttribute("aria-pressed", String(x === c)); });
+      src.value = SAMPLES[active];
+      render();
+    });
+  });
+  src.addEventListener("input", function(){
+    clearTimeout(t);
+    t = setTimeout(render, 250);
+  });
+  src.value = SAMPLES[active];
+  render();
+})();
+</script>
+</body>
+</html>

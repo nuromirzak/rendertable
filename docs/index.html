@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>anytable — throw data in, get a table out</title>
+<meta name="description" content="Zero-dependency JavaScript function that turns JSON, JSONL, CSV/TSV, matrices, or {columns, rows} into a sortable, searchable, accessible HTML table. 5.6 KB gzip.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+  :root{
+    color-scheme:light dark;
+    --paper:light-dark(#fafafa,#0f1014);
+    --ink:light-dark(#17181d,#e9eaee);
+    --muted:light-dark(#6b6f7d,#9498a6);
+    --accent:light-dark(#3b4ff2,#8b95ff);
+    --accent-ink:light-dark(#fff,#0f1014);
+    --line:light-dark(#e4e4e9,#2a2d38);
+    --code-bg:light-dark(#f1f2f6,#1a1c24);
+    --panel:light-dark(#fff,#171921);
+    --sans:"IBM Plex Sans",ui-sans-serif,system-ui,sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 var(--sans)}
+  a{color:var(--accent)}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+
+  nav{display:flex;align-items:center;justify-content:space-between;padding:20px 0}
+  .brand{font:600 15px var(--mono);color:var(--ink);text-decoration:none}
+  .brand b{color:var(--accent);font-weight:600}
+  nav .links{display:flex;gap:18px;font-size:13.5px}
+  nav .links a{text-decoration:none;color:var(--muted)}
+  nav .links a:hover{color:var(--accent)}
+
+  header{padding:44px 0 36px}
+  .h1{font:500 clamp(19px,3.4vw,30px)/1.35 var(--mono);margin:0 0 14px;letter-spacing:-.01em;text-wrap:balance}
+  .h1 .fn{color:var(--accent)}
+  .h1 .str{color:light-dark(#0a7d4f,#54c48c)}
+  .sub{color:var(--muted);max-width:62ch;margin:0 0 6px;font-size:15.5px}
+  .sub code{font-family:var(--mono);font-size:.9em;background:var(--code-bg);padding:1px 5px;border-radius:5px;color:var(--ink)}
+  .stats{font:12.5px var(--mono);color:var(--muted);margin-top:10px}
+  .stats b{color:var(--ink);font-weight:500}
+
+  .demo{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:14px;align-items:stretch;margin:26px 0 0}
+  @media(max-width:760px){.demo{grid-template-columns:1fr}}
+  .pane{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px}
+  .pane-label{font:11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .fmt{display:flex;flex-wrap:wrap;gap:6px}
+  .fmt button{font:12px var(--mono);padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+  .fmt button:hover{border-color:var(--accent);color:var(--accent)}
+  .fmt button.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  textarea{flex:1;min-height:190px;resize:vertical;font:12.5px/1.55 var(--mono);padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--code-bg);color:var(--ink)}
+  textarea:focus-visible{outline:2px solid var(--accent)}
+  .becomes{display:none}
+  @media(min-width:761px){
+    .becomes{display:flex;align-items:center;justify-content:center;position:absolute;left:50%;transform:translateX(-50%)}
+  }
+
+  main section{padding:34px 0;border-top:1px solid var(--line)}
+  h2{font:600 13px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 18px}
+
+  .formats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;font:13px var(--mono)}
+  .formats div{border:1px solid var(--line);border-radius:8px;padding:9px 12px;background:var(--panel);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .formats span{color:var(--muted);font-family:var(--sans);font-size:12px;display:block;margin-top:2px}
+
+  pre{background:var(--code-bg);border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow-x:auto;font:13px/1.6 var(--mono);margin:0 0 10px}
+  pre .c{color:var(--muted)}
+  pre .fn{color:var(--accent)}
+  pre .str{color:light-dark(#0a7d4f,#54c48c)}
+
+  .beliefs{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin:0;padding:0;list-style:none}
+  .beliefs li{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--panel)}
+  .beliefs b{display:block;margin-bottom:4px;font-weight:600}
+  .beliefs p{margin:0;color:var(--muted);font-size:13.5px}
+
+  .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:4px}
+  .btn{display:inline-block;padding:9px 18px;border-radius:8px;font:500 14px var(--sans);text-decoration:none}
+  .btn-primary{background:var(--accent);color:var(--accent-ink)}
+  .btn-ghost{border:1px solid var(--line);color:var(--ink)}
+  .btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+  table.cmp{border-collapse:collapse;font-size:13.5px;min-width:480px;margin-bottom:14px}
+  table.cmp th,table.cmp td{text-align:left;padding:7px 18px 7px 0;border-bottom:1px solid var(--line)}
+  table.cmp thead th{font:600 12px var(--mono);color:var(--muted)}
+  table.cmp td b{color:var(--accent);font-weight:600}
+  .sell{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:14px;color:var(--muted)}
+  .sell b{color:var(--ink);font-weight:600}
+  .sell code{font-family:var(--mono);font-size:.9em}
+  footer{padding:26px 0 40px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+  footer a{color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="brand" href="./"><b>any</b>table</a>
+    <div class="links">
+      <a href="./play/">sandbox</a>
+      <a href="https://github.com/nuromirzak/anytable">github</a>
+      <a href="https://www.npmjs.com/package/anytable">npm</a>
+    </div>
+  </nav>
+
+  <header>
+    <h1 class="h1"><span class="fn">renderTable</span>(<span class="str">"#app"</span>, <em>anything</em>)</h1>
+    <p class="sub">One zero-dependency function turns JSON, JSONL, CSV, TSV, a matrix, or a <code>{columns, rows}</code> object into a sortable, searchable, filterable, accessible HTML table. Nested objects unwrap into dot-columns on their own.</p>
+    <p class="stats"><b>5.6 KB</b> gzip · <b>0</b> dependencies · <b>0</b> polyfills · <b>7</b> input shapes · <b>1</b> function</p>
+
+    <div class="demo">
+      <div class="pane">
+        <span class="pane-label">paste any of these</span>
+        <div class="fmt" id="fmt"></div>
+        <textarea id="src" spellcheck="false" aria-label="Input data"></textarea>
+      </div>
+      <div class="pane">
+        <span class="pane-label">get this</span>
+        <div id="out"></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <h2>Seven inputs, one output</h2>
+      <div class="formats">
+        <div>[{…}, {…}]<span>JSON array, nested unwrapped</span></div>
+        <div>{…}<span>single object, one row</span></div>
+        <div>{columns, rows}<span>database result shape</span></div>
+        <div>[[h…], [r…]]<span>matrix, first row is header</span></div>
+        <div>'[{"a":1}]'<span>JSON string</span></div>
+        <div>{…}\n{…}<span>JSONL / NDJSON</span></div>
+        <div>a,b / a\tb / a;b / a|b<span>delimiter auto-detected</span></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Why anytable</h2>
+      <div style="overflow-x:auto">
+      <table class="cmp">
+        <thead><tr><th></th><th>anytable</th><th>Grid.js 6.2</th><th>Tabulator 6.5</th></tr></thead>
+        <tbody>
+          <tr><td>Bundle (gzip)</td><td><b>5.6 KB</b></td><td>16.5 KB</td><td>102 KB</td></tr>
+          <tr><td>Dependencies</td><td><b>0</b></td><td>1 (Preact)</td><td>0</td></tr>
+          <tr><td>Input shapes parsed</td><td><b>7</b></td><td>JSON array</td><td>JSON array</td></tr>
+          <tr><td>Machine-readable API</td><td><b>describe()</b></td><td>—</td><td>—</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <ul class="sell">
+        <li><b>Zero attack surface</b> - no deps, no polyfills: nothing to compromise, one file to audit.</li>
+        <li><b>SSR-safe</b> - import is side-effect-free; <code>toRows()</code> runs on the server, <code>renderTable</code> on the client.</li>
+        <li><b>CSP-friendly</b> - no external requests, no eval; works in strict sandboxes.</li>
+        <li><b>Accessible by default</b> - aria-sort, keyboard sorting, labeled inputs, live-region counts.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Install</h2>
+      <pre><span class="c">// npm</span>
+npm install anytable
+<span class="fn">import</span> { renderTable, toRows, describe } <span class="fn">from</span> <span class="str">"anytable"</span>;
+
+<span class="c">// or a script tag, no build step</span>
+&lt;script src=<span class="str">"https://cdn.jsdelivr.net/npm/anytable/dist/index.global.js"</span>&gt;&lt;/script&gt;
+anytable.<span class="fn">renderTable</span>(<span class="str">"#app"</span>, data);</pre>
+      <div class="cta">
+        <a class="btn btn-primary" href="./play/">Open the sandbox</a>
+        <a class="btn btn-ghost" href="https://github.com/nuromirzak/anytable#configuration">All options</a>
+      </div>
+    </section>
+
+    <section>
+      <h2>Philosophy</h2>
+      <ul class="beliefs">
+        <li><b>Data-format-agnostic</b><p>One entry point sniffs the shape. You think about your data, never about parsers.</p></li>
+        <li><b>Convention over configuration</b><p>Sort and search are on, columns discover themselves. Config only narrows, never builds.</p></li>
+        <li><b>Nested is first-class</b><p>Real data is nested. Unwrapping into a.b.c columns is the baseline, not a flag.</p></li>
+        <li><b>Batteries included, not headless</b><p>Markup, semantics, and themes live inside. The goal is less code, not more control.</p></li>
+        <li><b>A portable primitive</b><p>Runs anywhere JavaScript runs, small enough to wrap without rewriting the core.</p></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>For AI agents</h2>
+      <p class="sub" style="margin-bottom:10px">Agents use <code>describe()</code> to read the whole API as JSON - signature, input shapes, options, CSS variables - and generate a working call without docs.</p>
+      <pre>anytable.<span class="fn">describe</span>()  <span class="c">// → machine-readable API description</span></pre>
+    </section>
+  </main>
+
+  <footer>
+    MIT © Nurmukhammed Omirzak · <a href="https://github.com/nuromirzak/anytable">source</a> · <a href="./llms.txt">llms.txt</a>
+  </footer>
+</div>
+
+<script src="./anytable.js"></script>
+<script>
+const SAMPLES = {
+  "JSON": JSON.stringify([
+    {id:1,name:"Aida",role:"eng",address:{city:"Almaty"},salary:4200},
+    {id:2,name:"Timur",role:"pm",address:{city:"Astana"},salary:5100},
+    {id:3,name:"Dana",role:"design",address:{city:"Almaty"},salary:3900}
+  ],null,2),
+  "CSV": "ticker,shares,pnl_pct\nNVDA,12,42.1\nSOXX,30,-3.4\nQCOM,20,8.7",
+  "TSV": "city\televation\nAlmaty\t800\nBaku\t28",
+  "JSONL": '{"run":1,"score":{"acc":0.91}}\n{"run":2,"score":{"acc":0.93}}',
+  "{columns, rows}": JSON.stringify({columns:["item","qty"],rows:[["gel",4],["cap",1]]},null,2)
+};
+const fmt = document.getElementById("fmt");
+const src = document.getElementById("src");
+let cur = "JSON";
+Object.keys(SAMPLES).forEach((k) => {
+  const b = document.createElement("button");
+  b.textContent = k;
+  b.className = k === cur ? "on" : "";
+  b.onclick = () => {
+    cur = k;
+    src.value = SAMPLES[k];
+    [...fmt.children].forEach((c) => c.classList.toggle("on", c.textContent === k));
+    run();
+  };
+  fmt.appendChild(b);
+});
+src.value = SAMPLES[cur];
+function run() {
+  try { anytable.renderTable("#out", src.value, { hide: ["id"], dense: true }); } catch (e) {}
+}
+src.addEventListener("input", () => {
+  [...fmt.children].forEach((c) => c.classList.remove("on"));
+  run();
+});
+run();
+</script>
+</body>
+</html>

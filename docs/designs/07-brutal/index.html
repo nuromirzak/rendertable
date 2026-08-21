@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>anytable — throw data in, get a table out</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;700&family=Geist+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:oklch(96% 0.012 85);
+  --paper-2:oklch(91% 0.018 85);
+  --ink:oklch(17% 0.015 75);
+  --ink-soft:oklch(30% 0.012 75);
+  --muted:oklch(38% 0.012 75);
+  --accent:oklch(57% 0.225 29);
+  --accent-deep:oklch(48% 0.2 29);
+  --font-display:"Anton",'Arial Narrow',ui-sans-serif,sans-serif;
+  --font-body:"Space Grotesk",ui-sans-serif,system-ui,sans-serif;
+  --font-mono:"Geist Mono",ui-monospace,'SF Mono',monospace;
+  --bw:3px;
+  --bw-heavy:5px;
+  --shadow:8px 8px 0 var(--ink);
+  --shadow-sm:5px 5px 0 var(--ink);
+  --text-display:clamp(2.6rem,6.5vw + 1rem,6rem);
+  --text-claim:clamp(1.5rem,2.6vw + .5rem,2.6rem);
+  --pad:clamp(1rem,4vw,3.5rem);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--font-body);
+  font-size:1.0625rem;
+  line-height:1.55;
+}
+::selection{background:var(--accent);color:var(--paper)}
+:focus-visible{outline:var(--bw) solid var(--accent);outline-offset:2px}
+a{color:var(--ink)}
+.skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:var(--paper);padding:.6rem 1rem;z-index:10;font-weight:700}
+.skip:focus{left:0}
+
+nav{
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  padding:.9rem var(--pad);
+  border-bottom:var(--bw-heavy) solid var(--ink);
+  flex-wrap:wrap;
+}
+.wordmark{
+  font-family:var(--font-display);
+  font-size:1.6rem;
+  letter-spacing:.01em;
+  text-decoration:none;
+  text-transform:lowercase;
+}
+.nav-links{display:flex;gap:1.5rem;list-style:none}
+.nav-links a{
+  font-weight:700;text-transform:uppercase;font-size:.85rem;letter-spacing:.1em;
+  text-decoration:none;border-bottom:var(--bw) solid transparent;padding-bottom:2px;white-space:nowrap;
+}
+.nav-links a:hover{border-bottom-color:var(--accent)}
+
+.hero{padding:clamp(2.5rem,6vw,5rem) var(--pad) clamp(2.5rem,5vw,4rem)}
+.hero-inner{max-width:1200px}
+h1{
+  font-family:var(--font-display);
+  font-size:var(--text-display);
+  font-weight:400;
+  text-transform:uppercase;
+  line-height:1.04;
+  letter-spacing:.005em;
+  transform:rotate(-2deg);
+  transform-origin:left bottom;
+  max-width:16ch;
+  margin-bottom:clamp(1.6rem,3vw,2.6rem);
+}
+h1 span{display:inline-block}
+.h1-accent{
+  background:var(--accent);
+  color:var(--paper);
+  padding:0 .18em;
+  box-shadow:.12em .12em 0 var(--ink);
+}
+.sweep{animation:sweep .55s cubic-bezier(.19,1,.22,1) both}
+.sweep-2{animation-delay:.09s}
+.sweep-3{animation-delay:.18s}
+@keyframes sweep{
+  from{opacity:0;transform:translateX(-2.5rem)}
+  to{opacity:1;transform:translateX(0)}
+}
+.thesis{
+  font-size:clamp(1.1rem,1.4vw + .6rem,1.4rem);
+  font-weight:700;
+  max-width:34ch;
+  line-height:1.35;
+  margin-bottom:1.8rem;
+}
+.install-line{
+  display:inline-flex;align-items:center;gap:.9rem;flex-wrap:wrap;
+  border:var(--bw) solid var(--ink);
+  background:var(--ink);
+  color:var(--paper);
+  padding:.75rem 1.1rem;
+  box-shadow:var(--shadow-sm);
+  margin-bottom:2.6rem;
+}
+.install-line code{font-family:var(--font-mono);font-size:1.05rem;font-weight:700}
+.install-line .dollar{color:var(--accent);font-family:var(--font-mono);font-weight:700;user-select:none}
+
+.demo{max-width:1200px}
+.demo-head{
+  display:flex;align-items:baseline;gap:1rem;flex-wrap:wrap;
+  margin-bottom:.9rem;
+}
+.demo-title{
+  font-family:var(--font-display);
+  font-size:1.15rem;
+  text-transform:uppercase;
+  letter-spacing:.04em;
+}
+.chips{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem}
+.chip{
+  font-family:var(--font-body);
+  font-weight:700;font-size:.82rem;text-transform:uppercase;letter-spacing:.06em;
+  border:var(--bw) solid var(--ink);
+  background:var(--paper);
+  color:var(--ink);
+  padding:.45rem .8rem;
+  cursor:pointer;
+  box-shadow:3px 3px 0 var(--ink);
+}
+.chip:hover{background:var(--paper-2)}
+.chip:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);box-shadow:3px 3px 0 var(--accent)}
+.demo-grid{
+  display:grid;
+  grid-template-columns:minmax(0,5fr) minmax(0,7fr);
+  gap:clamp(1.2rem,2.5vw,2rem);
+  align-items:start;
+}
+.panel{
+  border:var(--bw) solid var(--ink);
+  background:var(--paper);
+  box-shadow:var(--shadow);
+}
+.panel-label{
+  display:block;
+  border-bottom:var(--bw) solid var(--ink);
+  background:var(--paper-2);
+  font-weight:700;font-size:.78rem;text-transform:uppercase;letter-spacing:.12em;
+  padding:.5rem .8rem;
+}
+#src{
+  display:block;width:100%;
+  min-height:16.5rem;
+  border:0;resize:vertical;
+  background:var(--paper);color:var(--ink);
+  font-family:var(--font-mono);font-size:.88rem;line-height:1.5;
+  padding:.9rem;
+}
+#src:focus-visible{outline-offset:-3px}
+.out-body{
+  padding:.9rem;
+  --at-font:var(--font-body);
+  --at-size:14px;
+  --at-fg:var(--ink);
+  --at-muted:var(--muted);
+  --at-accent:var(--accent);
+  --at-border:var(--ink);
+  --at-bg:var(--paper);
+  --at-head:var(--paper-2);
+  --at-hover:var(--paper-2);
+  --at-input-bg:var(--paper);
+  --at-radius:0;
+  --at-pad-y:6px;
+  --at-pad-x:10px;
+  --at-cell-max:280px;
+}
+.facts{
+  margin-top:1.6rem;
+  font-family:var(--font-mono);
+  font-size:.95rem;font-weight:700;
+  letter-spacing:.02em;
+  font-variant-numeric:tabular-nums;
+}
+.facts b{color:var(--accent)}
+
+.bleed{
+  background:var(--ink);
+  color:var(--paper);
+  padding:clamp(3rem,7vw,5.5rem) var(--pad);
+}
+.bleed-inner{max-width:1100px}
+h2{
+  font-family:var(--font-display);
+  font-weight:400;
+  text-transform:uppercase;
+  font-size:clamp(2rem,4vw,3.4rem);
+  line-height:1.05;
+  margin-bottom:clamp(2rem,4vw,3rem);
+}
+.bleed h2 .h1-accent{box-shadow:.12em .12em 0 var(--accent-deep)}
+.claims{list-style:none;max-width:52ch}
+.claims li{
+  font-size:var(--text-claim);
+  font-weight:700;
+  line-height:1.22;
+  padding:clamp(1.1rem,2.5vw,1.8rem) 0;
+  border-top:var(--bw) solid var(--paper);
+}
+.claims li:last-child{border-bottom:var(--bw) solid var(--paper)}
+.claims em{font-style:normal;color:var(--accent);background:none}
+.claims .gloss{
+  display:block;
+  font-size:1rem;font-weight:400;
+  color:oklch(78% 0.01 85);
+  max-width:56ch;
+  margin-top:.5rem;
+  line-height:1.5;
+}
+.closing{
+  margin-top:clamp(2.5rem,5vw,4rem);
+  font-size:clamp(1.25rem,2vw,1.7rem);
+  font-weight:700;
+  line-height:1.35;
+  max-width:44ch;
+}
+.closing mark{background:var(--accent);color:var(--paper);padding:0 .15em}
+
+.why{padding:clamp(3rem,7vw,5.5rem) var(--pad)}
+.why-inner{max-width:1100px}
+.table-frame{
+  border:var(--bw) solid var(--ink);
+  box-shadow:var(--shadow);
+  overflow-x:auto;
+  background:var(--paper);
+  margin-bottom:.8rem;
+}
+table.compare{
+  border-collapse:collapse;
+  width:100%;
+  min-width:560px;
+  font-variant-numeric:tabular-nums;
+}
+.compare th,.compare td{
+  border:var(--bw) solid var(--ink);
+  padding:.75rem 1rem;
+  text-align:left;
+  font-size:1rem;
+}
+.compare thead th{
+  background:var(--ink);color:var(--paper);
+  font-weight:700;text-transform:uppercase;font-size:.82rem;letter-spacing:.08em;
+}
+.compare tbody th{background:var(--paper-2);font-weight:700}
+.compare td.win{font-weight:700;color:var(--accent)}
+.caption{
+  font-family:var(--font-mono);font-size:.82rem;color:var(--muted);
+  margin-bottom:clamp(2.5rem,5vw,3.5rem);
+}
+.points{list-style:none;max-width:70ch}
+.points li{
+  border-top:var(--bw) solid var(--ink);
+  padding:1.2rem 0 1.2rem 0;
+  font-size:1.05rem;
+}
+.points li:last-child{border-bottom:var(--bw) solid var(--ink)}
+.points strong{
+  display:inline-block;
+  text-transform:uppercase;letter-spacing:.05em;font-size:.95rem;
+  margin-right:.5rem;
+}
+.points strong::after{content:" —";color:var(--accent)}
+
+.install{
+  background:var(--paper-2);
+  border-top:var(--bw-heavy) solid var(--ink);
+  border-bottom:var(--bw-heavy) solid var(--ink);
+  padding:clamp(3rem,7vw,5.5rem) var(--pad);
+}
+.install-inner{max-width:1100px}
+.code-cols{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:clamp(1.2rem,2.5vw,2rem);
+  margin-bottom:clamp(2.5rem,5vw,3.5rem);
+}
+.code-block{
+  border:var(--bw) solid var(--ink);
+  background:var(--ink);
+  color:var(--paper);
+  box-shadow:var(--shadow-sm);
+  min-width:0;
+}
+.code-block .panel-label{background:var(--paper);color:var(--ink)}
+.code-block pre{
+  overflow-x:auto;
+  padding:1rem;
+  font-family:var(--font-mono);
+  font-size:.86rem;line-height:1.6;
+}
+.code-block code .kw{color:var(--accent)}
+.ctas{display:flex;gap:1.4rem;flex-wrap:wrap;align-items:center}
+.cta{
+  display:inline-block;
+  font-family:var(--font-display);
+  font-size:clamp(1.3rem,2vw,1.8rem);
+  text-transform:uppercase;
+  text-decoration:none;
+  letter-spacing:.02em;
+  padding:1rem 2.2rem;
+  border:var(--bw) solid var(--ink);
+  background:var(--accent);
+  color:var(--ink);
+  box-shadow:var(--shadow);
+}
+.cta:hover{background:var(--accent-deep);color:var(--paper)}
+.cta:active{transform:translate(4px,4px);box-shadow:2px 2px 0 var(--ink)}
+.cta-ghost{
+  background:var(--paper);
+  color:var(--ink);
+  box-shadow:var(--shadow-sm);
+}
+.cta-ghost:hover{background:var(--ink);color:var(--paper)}
+
+footer{
+  padding:1.4rem var(--pad);
+  display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+  font-family:var(--font-mono);font-size:.85rem;
+}
+footer a{font-weight:700;text-decoration-thickness:2px;text-underline-offset:3px}
+footer a:hover{color:var(--accent)}
+.foot-links{display:flex;gap:1.4rem;list-style:none}
+
+@media (max-width:860px){
+  .demo-grid,.code-cols{grid-template-columns:1fr}
+  h1{transform:rotate(-1.2deg)}
+  .nav-links{gap:1rem}
+}
+@media (max-width:480px){
+  body{font-size:1rem}
+  .install-line{width:100%}
+  .cta{width:100%;text-align:center}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#demo">Skip to the live demo</a>
+<nav aria-label="Main">
+  <a class="wordmark" href="#">anytable</a>
+  <ul class="nav-links">
+    <li><a href="../../play/">Sandbox</a></li>
+    <li><a href="https://github.com/nuromirzak/anytable">GitHub</a></li>
+    <li><a href="https://www.npmjs.com/package/anytable">npm</a></li>
+  </ul>
+</nav>
+
+<header class="hero">
+  <div class="hero-inner">
+    <h1>
+      <span class="sweep">Throw data in.</span><br>
+      <span class="sweep sweep-2">Get a table out.</span><br>
+      <span class="sweep sweep-3"><span class="h1-accent">Zero ceremony.</span></span>
+    </h1>
+    <p class="thesis">Throw any data at one function and get back a sortable, searchable, accessible HTML table.</p>
+    <p class="install-line"><span class="dollar" aria-hidden="true">$</span><code>npm i anytable</code></p>
+
+    <section class="demo" id="demo" aria-label="Live demo">
+      <div class="demo-head">
+        <h2 class="demo-title" style="margin-bottom:0;font-size:1.15rem">Prove it. Paste anything.</h2>
+      </div>
+      <div class="chips" role="group" aria-label="Sample data formats" id="chips"></div>
+      <div class="demo-grid">
+        <div class="panel">
+          <label class="panel-label" for="src">Input — edit me</label>
+          <textarea id="src" spellcheck="false" aria-describedby="facts"></textarea>
+        </div>
+        <div class="panel">
+          <span class="panel-label" id="out-label">Output — one function call</span>
+          <div class="out-body" id="out" role="group" aria-labelledby="out-label"></div>
+        </div>
+      </div>
+      <p class="facts" id="facts"><b>5.6 KB</b> gzip · <b>0</b> dependencies · <b>0</b> polyfills · <b>7</b> input shapes · <b>1</b> function</p>
+    </section>
+  </div>
+</header>
+
+<section class="bleed" aria-labelledby="believe-h">
+  <div class="bleed-inner">
+    <h2 id="believe-h">What we <span class="h1-accent">believe</span></h2>
+    <p style="max-width:44ch;font-size:1.15rem;font-weight:700;margin-bottom:2.5rem">anytable is an opinionated data viewer, not a table construction kit.</p>
+    <ul class="claims">
+      <li><em>Data-format-agnostic.</em>
+        <span class="gloss">One entry point sniffs the shape. JSON, CSV, TSV, JSONL, matrices, {columns, rows} — all the same call.</span>
+      </li>
+      <li><em>Convention over configuration.</em>
+        <span class="gloss">Config only narrows, never builds.</span>
+      </li>
+      <li><em>Nested is first-class.</em>
+        <span class="gloss">Unwrapping into a.b.c columns is the baseline, not a plugin.</span>
+      </li>
+      <li><em>Batteries included, not headless.</em>
+        <span class="gloss">The goal is less code, not more control.</span>
+      </li>
+      <li><em>A portable primitive.</em>
+        <span class="gloss">Runs anywhere JavaScript runs, small enough to wrap.</span>
+      </li>
+    </ul>
+    <p class="closing">"The value is not in what you can configure. It is in the <mark>90% of cases</mark> that need no configuration at all."</p>
+  </div>
+</section>
+
+<section class="why" aria-labelledby="why-h">
+  <div class="why-inner">
+    <h2 id="why-h">Why anytable</h2>
+    <div class="table-frame">
+      <table class="compare">
+        <thead>
+          <tr><th scope="col"><span style="position:absolute;left:-9999px">Criterion</span></th><th scope="col">anytable</th><th scope="col">Grid.js 6.2</th><th scope="col">Tabulator 6.5</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Bundle (gzip)</th><td class="win">5.6 KB</td><td>16.5 KB</td><td>102 KB</td></tr>
+          <tr><th scope="row">Dependencies</th><td class="win">0</td><td>1 (Preact)</td><td>0</td></tr>
+          <tr><th scope="row">Input shapes parsed</th><td class="win">7</td><td>1</td><td>1</td></tr>
+          <tr><th scope="row">Machine-readable API</th><td class="win">describe()</td><td>—</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="caption">Sizes from bundlephobia, August 2026.</p>
+    <ul class="points">
+      <li><strong>Zero attack surface</strong> no deps, no polyfills: nothing to compromise, one file to audit.</li>
+      <li><strong>SSR-safe</strong> importing is side-effect-free; <code>toRows()</code> and <code>describe()</code> run on the server; only <code>renderTable</code> touches the DOM.</li>
+      <li><strong>CSP-friendly</strong> no external requests, no eval; works in strict sandboxes.</li>
+      <li><strong>Accessible by default</strong> aria-sort, keyboard-operable sorting, labeled inputs, live-region row counts.</li>
+      <li><strong>AI-native</strong> agents call <code>describe()</code> and get the whole API as JSON.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="install" aria-labelledby="install-h">
+  <div class="install-inner">
+    <h2 id="install-h">Install it. <span class="h1-accent">Done.</span></h2>
+    <div class="code-cols">
+      <div class="code-block">
+        <span class="panel-label">npm</span>
+        <pre><code><span class="kw">npm install</span> anytable
+<span class="kw">import</span> { renderTable, toRows, describe } <span class="kw">from</span> "anytable";</code></pre>
+      </div>
+      <div class="code-block">
+        <span class="panel-label">CDN</span>
+        <pre><code>&lt;<span class="kw">script</span> src="https://cdn.jsdelivr.net/npm/anytable/dist/index.global.js"&gt;&lt;/<span class="kw">script</span>&gt;
+anytable.<span class="kw">renderTable</span>("#app", data);</code></pre>
+      </div>
+    </div>
+    <div class="ctas">
+      <a class="cta" href="../../play/">Open the sandbox</a>
+      <a class="cta cta-ghost" href="https://github.com/nuromirzak/anytable#configuration">All options</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>MIT © Nurmukhammed Omirzak</p>
+  <ul class="foot-links">
+    <li><a href="https://github.com/nuromirzak/anytable">Source</a></li>
+    <li><a href="../../llms.txt">llms.txt</a></li>
+  </ul>
+</footer>
+
+<script src="../../anytable.js"></script>
+<script>
+const SAMPLES = {
+  "JSON": JSON.stringify([
+    {id:1,name:"Aida",role:"eng",address:{city:"Almaty"},salary:4200},
+    {id:2,name:"Timur",role:"pm",address:{city:"Astana"},salary:5100},
+    {id:3,name:"Dana",role:"design",address:{city:"Almaty"},salary:3900}
+  ],null,2),
+  "CSV": "ticker,shares,pnl_pct\nNVDA,12,42.1\nSOXX,30,-3.4\nQCOM,20,8.7",
+  "TSV": "city\televation\nAlmaty\t800\nBaku\t28",
+  "JSONL": '{"run":1,"score":{"acc":0.91}}\n{"run":2,"score":{"acc":0.93}}',
+  "{columns, rows}": JSON.stringify({columns:["item","qty"],rows:[["gel",4],["cap",1]]},null,2)
+};
+
+const src = document.getElementById("src");
+const chipsWrap = document.getElementById("chips");
+
+function render() {
+  anytable.renderTable("#out", src.value, { hide: ["id"], dense: true, emptyText: "Nothing parseable yet — keep typing." });
+}
+
+function setActive(name) {
+  chipsWrap.querySelectorAll(".chip").forEach(b => {
+    b.setAttribute("aria-pressed", String(b.dataset.name === name));
+  });
+}
+
+Object.keys(SAMPLES).forEach((name, i) => {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = "chip";
+  b.textContent = name;
+  b.dataset.name = name;
+  b.setAttribute("aria-pressed", String(i === 0));
+  b.addEventListener("click", () => {
+    src.value = SAMPLES[name];
+    setActive(name);
+    render();
+  });
+  chipsWrap.appendChild(b);
+});
+
+src.addEventListener("input", () => {
+  setActive("");
+  render();
+});
+
+src.value = SAMPLES["JSON"];
+render();
+</script>
+</body>
+</html>

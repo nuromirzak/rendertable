@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>anytable — any data in, one table out</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper: oklch(96.5% 0.013 85);
+  --paper-2: oklch(93.5% 0.015 85);
+  --grid-line: oklch(88% 0.02 85 / 0.55);
+  --grid-line-major: oklch(84% 0.025 85 / 0.5);
+  --rule: oklch(80% 0.014 85);
+  --neutral: oklch(52% 0.02 78);
+  --muted: oklch(40% 0.018 70);
+  --ink: oklch(22% 0.02 60);
+  --accent: oklch(51% 0.13 45);
+  --accent-soft: oklch(51% 0.13 45 / 0.12);
+  --focus: oklch(51% 0.15 45);
+  --font-display: "Instrument Serif", ui-serif, Georgia, serif;
+  --font-body: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", monospace;
+  --text-sm: 0.8rem;
+  --text-base: 1rem;
+  --text-md: 1.25rem;
+  --text-lg: 1.5625rem;
+  --text-xl: 1.9531rem;
+  --text-2xl: 2.4414rem;
+  --text-display: clamp(3rem, 6vw + 1rem, 5.25rem);
+  --gutter: clamp(1.25rem, 4vw, 4rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none !important;transition:none !important}
+}
+body{
+  font-family:var(--font-body);
+  font-size:var(--text-base);
+  line-height:1.6;
+  color:var(--ink);
+  background-color:var(--paper);
+  background-image:
+    linear-gradient(var(--grid-line-major) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line-major) 1px, transparent 1px),
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size:120px 120px, 120px 120px, 24px 24px, 24px 24px;
+}
+::selection{background:var(--accent-soft);color:var(--ink)}
+a{color:var(--ink);text-decoration-color:var(--rule);text-underline-offset:3px}
+a:hover{text-decoration-color:var(--accent);color:var(--accent)}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:1px}
+.shell{max-width:76rem;margin:0 auto;padding:0 clamp(1.25rem, 4vw, 3rem)}
+.mono{font-family:var(--font-mono)}
+
+nav{
+  display:flex;align-items:baseline;justify-content:space-between;
+  padding:1.5rem 0 1.25rem;border-bottom:1px solid var(--rule);
+}
+.brand{
+  font-family:var(--font-display);font-style:italic;font-size:var(--text-lg);
+  text-decoration:none;letter-spacing:-0.01em;
+}
+.brand:hover{color:var(--accent)}
+nav ul{display:flex;gap:1.75rem;list-style:none}
+nav ul a{
+  font-family:var(--font-mono);font-size:var(--text-sm);text-transform:lowercase;
+  letter-spacing:0.04em;text-decoration:none;color:var(--muted);
+}
+nav ul a:hover{color:var(--accent);text-decoration:underline;text-decoration-color:var(--accent)}
+
+.split{
+  display:grid;grid-template-columns:1fr 1fr;gap:var(--gutter);
+  align-items:start;padding:clamp(3rem, 7vw, 5.5rem) 0;
+}
+.split + .split{border-top:1px solid var(--rule)}
+.split--flip > .pane-text{order:2}
+.split--flip > .pane-proof{order:1}
+
+.hero{padding-top:clamp(3rem, 8vw, 6rem);padding-bottom:clamp(3.5rem, 8vw, 6rem)}
+h1{
+  font-family:var(--font-display);font-style:italic;font-weight:400;
+  font-size:var(--text-display);line-height:1.02;letter-spacing:-0.015em;
+}
+h1 .tick{color:var(--accent)}
+.thesis{
+  font-size:var(--text-md);line-height:1.55;color:var(--muted);
+  margin-top:1.5rem;max-width:34ch;
+}
+.install-line{
+  display:inline-flex;align-items:center;gap:0.75rem;margin-top:2rem;
+  font-family:var(--font-mono);font-size:var(--text-base);
+  padding:0.65rem 1.1rem;border:1px solid var(--ink);
+  background:var(--paper);color:var(--ink);border-radius:2px;
+}
+.install-line .prompt{color:var(--accent);user-select:none}
+.copy-btn{
+  font-family:var(--font-mono);font-size:var(--text-sm);color:var(--muted);
+  background:none;border:none;cursor:pointer;padding:0.15rem 0.35rem;border-radius:1px;
+}
+.copy-btn:hover{color:var(--accent)}
+.facts{
+  margin-top:1.75rem;font-family:var(--font-mono);font-size:var(--text-sm);
+  color:var(--neutral);letter-spacing:0.02em;
+  font-variant-numeric:tabular-nums;
+}
+.facts strong{color:var(--ink);font-weight:500}
+
+.demo{
+  border:1px solid var(--ink);background:var(--paper);border-radius:2px;
+  box-shadow:6px 6px 0 var(--paper-2), 6px 6px 0 1px var(--rule);
+}
+.demo-head{
+  display:flex;align-items:center;justify-content:space-between;gap:0.75rem;
+  padding:0.6rem 0.9rem;border-bottom:1px solid var(--rule);flex-wrap:wrap;
+}
+.demo-title{
+  font-family:var(--font-mono);font-size:var(--text-sm);color:var(--muted);
+  letter-spacing:0.06em;text-transform:uppercase;
+}
+.chips{display:flex;gap:0.4rem;flex-wrap:wrap}
+.chip{
+  font-family:var(--font-mono);font-size:0.78rem;padding:0.28rem 0.65rem;
+  border:1px solid var(--rule);background:var(--paper);color:var(--muted);
+  border-radius:999px;cursor:pointer;transition:border-color 120ms var(--ease-out), color 120ms var(--ease-out);
+}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+.chip[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.demo-input{
+  display:block;width:100%;min-height:8.5rem;resize:vertical;
+  font-family:var(--font-mono);font-size:0.82rem;line-height:1.55;
+  color:var(--ink);background:var(--paper-2);border:none;border-bottom:1px solid var(--rule);
+  padding:0.85rem 0.95rem;
+}
+.demo-input:focus-visible{outline-offset:-2px}
+.demo-out{
+  padding:0.9rem 0.95rem 1rem;min-height:10rem;
+  --at-font:var(--font-mono);
+  --at-size:12.5px;
+  --at-fg:var(--ink);
+  --at-muted:var(--neutral);
+  --at-accent:var(--accent);
+  --at-border:var(--rule);
+  --at-bg:var(--paper);
+  --at-head:var(--paper-2);
+  --at-hover:var(--accent-soft);
+  --at-input-bg:var(--paper);
+  --at-radius:2px;
+  --at-pad-y:6px;
+  --at-pad-x:10px;
+  --at-cell-max:16ch;
+}
+
+h2{
+  font-family:var(--font-display);font-style:italic;font-weight:400;
+  font-size:var(--text-2xl);line-height:1.08;letter-spacing:-0.01em;
+}
+h2::after{
+  content:"";display:block;width:3rem;height:2px;background:var(--accent);
+  margin-top:0.9rem;
+}
+.pane-text > p{margin-top:1.25rem;color:var(--muted);max-width:52ch}
+
+.points{list-style:none;margin-top:1.75rem;display:grid;gap:1.1rem;max-width:52ch}
+.points li{
+  padding-left:1.4rem;position:relative;
+}
+.points li::before{
+  content:"+";position:absolute;left:0;top:0;
+  font-family:var(--font-mono);color:var(--accent);font-weight:500;
+}
+.points strong{font-weight:600}
+.points span{color:var(--muted)}
+
+figure.compare{margin:0}
+.compare-scroll{overflow-x:auto;border:1px solid var(--ink);background:var(--paper);border-radius:2px}
+table.vs{
+  width:100%;border-collapse:collapse;
+  font-family:var(--font-mono);font-size:var(--text-sm);
+  font-variant-numeric:tabular-nums;
+}
+table.vs th, table.vs td{
+  padding:0.7rem 0.9rem;text-align:left;border-bottom:1px solid var(--rule);
+  white-space:nowrap;
+}
+table.vs thead th{
+  background:var(--paper-2);color:var(--muted);font-weight:400;
+  letter-spacing:0.04em;
+}
+table.vs thead th:first-child{width:38%}
+table.vs tbody tr:last-child th, table.vs tbody tr:last-child td{border-bottom:none}
+table.vs tbody th{font-weight:400;color:var(--muted)}
+table.vs td.win{color:var(--accent);font-weight:500}
+table.vs td{color:var(--ink)}
+figcaption{
+  margin-top:0.6rem;font-family:var(--font-mono);font-size:0.78rem;color:var(--neutral);
+}
+
+.codeblock{
+  border:1px solid var(--ink);border-radius:2px;background:var(--paper);
+  margin-top:1.25rem;
+}
+.codeblock:first-child{margin-top:0}
+.codeblock-label{
+  display:block;font-family:var(--font-mono);font-size:0.72rem;color:var(--muted);
+  letter-spacing:0.08em;text-transform:uppercase;
+  padding:0.45rem 0.9rem;border-bottom:1px solid var(--rule);background:var(--paper-2);
+}
+.codeblock pre{
+  overflow-x:auto;padding:0.9rem;font-family:var(--font-mono);
+  font-size:0.82rem;line-height:1.65;color:var(--ink);
+}
+.codeblock .kw{color:var(--accent)}
+.codeblock .str{color:var(--muted)}
+.ctas{display:flex;gap:0.9rem;margin-top:2rem;flex-wrap:wrap}
+.cta{
+  display:inline-block;font-family:var(--font-mono);font-size:var(--text-sm);
+  padding:0.6rem 1.2rem;border:1px solid var(--ink);border-radius:2px;
+  text-decoration:none;color:var(--ink);white-space:nowrap;
+  transition:background-color 120ms var(--ease-out), color 120ms var(--ease-out);
+}
+.cta:hover{background:var(--ink);color:var(--paper)}
+.cta--accent{border-color:var(--accent);color:var(--accent)}
+.cta--accent:hover{background:var(--accent);color:var(--paper)}
+
+.convictions{list-style:none;margin-top:1.75rem;display:grid;gap:1rem;max-width:52ch}
+.convictions li{border-bottom:1px dashed var(--rule);padding-bottom:1rem}
+.convictions li:last-child{border-bottom:none}
+.convictions strong{font-weight:600}
+.convictions span{color:var(--muted)}
+.closing{
+  font-family:var(--font-display);font-style:italic;font-size:var(--text-lg);
+  line-height:1.35;margin-top:2rem;max-width:30ch;color:var(--ink);
+}
+.closing em{font-style:normal;color:var(--accent)}
+
+.describe-block{
+  border:1px solid var(--ink);border-radius:2px;background:var(--paper);
+}
+.describe-block pre{
+  overflow:auto;max-height:26rem;padding:0.9rem;
+  font-family:var(--font-mono);font-size:0.76rem;line-height:1.6;color:var(--muted);
+}
+.describe-note{
+  font-family:var(--font-mono);font-size:0.78rem;color:var(--neutral);margin-top:0.6rem;
+}
+
+footer{
+  border-top:1px solid var(--ink);padding:1.5rem 0 2.5rem;
+  display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+  font-family:var(--font-mono);font-size:var(--text-sm);color:var(--muted);
+}
+footer .links{display:flex;gap:1.5rem}
+footer a{color:var(--muted)}
+
+@media (max-width: 880px){
+  .split{grid-template-columns:1fr;gap:2rem;padding:2.75rem 0}
+  .split--flip > .pane-text{order:1}
+  .split--flip > .pane-proof{order:2}
+  nav ul{gap:1.1rem}
+  .demo{box-shadow:4px 4px 0 var(--paper-2), 4px 4px 0 1px var(--rule)}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+
+<nav aria-label="Main">
+  <a class="brand" href="#">anytable</a>
+  <ul>
+    <li><a href="../../play/">sandbox</a></li>
+    <li><a href="https://github.com/nuromirzak/anytable">github</a></li>
+    <li><a href="https://www.npmjs.com/package/anytable">npm</a></li>
+  </ul>
+</nav>
+
+<header class="split hero">
+  <div class="pane-text">
+    <h1>any<span class="tick">table</span></h1>
+    <p class="thesis">Throw any data at one function and get back a sortable, searchable, accessible HTML table.</p>
+    <div class="install-line">
+      <span class="prompt" aria-hidden="true">$</span>
+      <code id="install-cmd">npm i anytable</code>
+      <button class="copy-btn" id="copy-install" type="button" aria-label="Copy install command">copy</button>
+    </div>
+    <p class="facts"><strong>5.6&nbsp;KB</strong> gzip&nbsp;·&nbsp;<strong>0</strong> dependencies&nbsp;·&nbsp;<strong>0</strong> polyfills&nbsp;·&nbsp;<strong>7</strong> input shapes&nbsp;·&nbsp;<strong>1</strong> function</p>
+  </div>
+  <div class="pane-proof">
+    <div class="demo">
+      <div class="demo-head">
+        <span class="demo-title">Live · paste anything</span>
+        <div class="chips" role="group" aria-label="Sample formats" id="chips"></div>
+      </div>
+      <textarea class="demo-input" id="demo-input" spellcheck="false" aria-label="Data input — JSON, CSV, TSV, JSONL, or columns-and-rows"></textarea>
+      <div class="demo-out" id="demo-out" aria-live="polite"></div>
+    </div>
+  </div>
+</header>
+
+<section class="split split--flip" aria-labelledby="why-h">
+  <div class="pane-text">
+    <h2 id="why-h">Why anytable</h2>
+    <ul class="points">
+      <li><strong>Zero attack surface</strong> — <span>no deps, no polyfills: nothing to compromise, one file to audit.</span></li>
+      <li><strong>SSR-safe</strong> — <span>importing is side-effect-free; <code class="mono">toRows()</code> and <code class="mono">describe()</code> run on the server; only <code class="mono">renderTable</code> touches the DOM.</span></li>
+      <li><strong>CSP-friendly</strong> — <span>no external requests, no eval; works in strict sandboxes.</span></li>
+      <li><strong>Accessible by default</strong> — <span>aria-sort, keyboard-operable sorting, labeled inputs, live-region row counts.</span></li>
+      <li><strong>AI-native</strong> — <span>agents call <code class="mono">describe()</code> and get the whole API as JSON.</span></li>
+    </ul>
+  </div>
+  <div class="pane-proof">
+    <figure class="compare">
+      <div class="compare-scroll">
+        <table class="vs">
+          <thead>
+            <tr><th scope="col"></th><th scope="col">anytable</th><th scope="col">Grid.js 6.2</th><th scope="col">Tabulator 6.5</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Bundle (gzip)</th><td class="win">5.6 KB</td><td>16.5 KB</td><td>102 KB</td></tr>
+            <tr><th scope="row">Dependencies</th><td class="win">0</td><td>1 (Preact)</td><td>0</td></tr>
+            <tr><th scope="row">Input shapes parsed</th><td class="win">7</td><td>1</td><td>1</td></tr>
+            <tr><th scope="row">Machine-readable API</th><td class="win">describe()</td><td>—</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figcaption>Sizes from bundlephobia, August 2026.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="split" aria-labelledby="install-h">
+  <div class="pane-text">
+    <h2 id="install-h">Install</h2>
+    <p>One package from npm, or one script tag from a CDN. Either way you get the same three functions and nothing else.</p>
+    <div class="ctas">
+      <a class="cta cta--accent" href="../../play/">Open the sandbox</a>
+      <a class="cta" href="https://github.com/nuromirzak/anytable#configuration">All options</a>
+    </div>
+  </div>
+  <div class="pane-proof">
+    <div class="codeblock">
+      <span class="codeblock-label">npm / esm</span>
+      <pre><code>npm install anytable
+<span class="kw">import</span> { renderTable, toRows, describe } <span class="kw">from</span> <span class="str">"anytable"</span>;</code></pre>
+    </div>
+    <div class="codeblock">
+      <span class="codeblock-label">cdn / global</span>
+      <pre><code>&lt;script src=<span class="str">"https://cdn.jsdelivr.net/npm/anytable/dist/index.global.js"</span>&gt;&lt;/script&gt;
+anytable.renderTable(<span class="str">"#app"</span>, data);</code></pre>
+    </div>
+  </div>
+</section>
+
+<section class="split split--flip" aria-labelledby="phil-h">
+  <div class="pane-text">
+    <h2 id="phil-h">Philosophy</h2>
+    <p>Throw data in, get a table out — with zero ceremony. anytable is an opinionated data viewer, not a table construction kit.</p>
+    <ul class="convictions">
+      <li><strong>Data-format-agnostic</strong> — <span>one entry point sniffs the shape.</span></li>
+      <li><strong>Convention over configuration</strong> — <span>config only narrows, never builds.</span></li>
+      <li><strong>Nested is first-class</strong> — <span>unwrapping into a.b.c columns is the baseline.</span></li>
+      <li><strong>Batteries included, not headless</strong> — <span>the goal is less code, not more control.</span></li>
+      <li><strong>A portable primitive</strong> — <span>runs anywhere JavaScript runs, small enough to wrap.</span></li>
+    </ul>
+    <p class="closing">"The value is not in what you can configure. It is in the <em>90% of cases</em> that need no configuration at all."</p>
+  </div>
+  <div class="pane-proof">
+    <div class="describe-block">
+      <pre id="describe-out" tabindex="0" aria-label="Output of describe()"></pre>
+    </div>
+    <p class="describe-note">↑ live output of <code>anytable.describe()</code> — the whole API, as JSON, for humans and agents alike.</p>
+  </div>
+</section>
+
+<footer>
+  <span>MIT © Nurmukhammed Omirzak</span>
+  <div class="links">
+    <a href="https://github.com/nuromirzak/anytable">source</a>
+    <a href="../../llms.txt">llms.txt</a>
+  </div>
+</footer>
+
+</div>
+
+<script src="../../anytable.js"></script>
+<script>
+const SAMPLES = {
+  "JSON": JSON.stringify([
+    {id:1,name:"Aida",role:"eng",address:{city:"Almaty"},salary:4200},
+    {id:2,name:"Timur",role:"pm",address:{city:"Astana"},salary:5100},
+    {id:3,name:"Dana",role:"design",address:{city:"Almaty"},salary:3900}
+  ],null,2),
+  "CSV": "ticker,shares,pnl_pct\nNVDA,12,42.1\nSOXX,30,-3.4\nQCOM,20,8.7",
+  "TSV": "city\televation\nAlmaty\t800\nBaku\t28",
+  "JSONL": '{"run":1,"score":{"acc":0.91}}\n{"run":2,"score":{"acc":0.93}}',
+  "{columns, rows}": JSON.stringify({columns:["item","qty"],rows:[["gel",4],["cap",1]]},null,2)
+};
+
+const input = document.getElementById("demo-input");
+const chipsEl = document.getElementById("chips");
+let activeChip = null;
+
+function render() {
+  try {
+    anytable.renderTable("#demo-out", input.value, { dense: true });
+  } catch (e) {
+    document.getElementById("demo-out").textContent = "Could not parse that — keep typing.";
+  }
+}
+
+Object.keys(SAMPLES).forEach((label, i) => {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = "chip";
+  b.textContent = label;
+  b.setAttribute("aria-pressed", String(i === 0));
+  b.addEventListener("click", () => {
+    input.value = SAMPLES[label];
+    if (activeChip) activeChip.setAttribute("aria-pressed", "false");
+    b.setAttribute("aria-pressed", "true");
+    activeChip = b;
+    render();
+  });
+  if (i === 0) activeChip = b;
+  chipsEl.appendChild(b);
+});
+
+input.value = SAMPLES["JSON"];
+render();
+
+input.addEventListener("input", () => {
+  if (activeChip) {
+    activeChip.setAttribute("aria-pressed", "false");
+    activeChip = null;
+  }
+  render();
+});
+
+document.getElementById("copy-install").addEventListener("click", (e) => {
+  navigator.clipboard.writeText("npm i anytable").then(() => {
+    e.target.textContent = "copied";
+    setTimeout(() => { e.target.textContent = "copy"; }, 1200);
+  });
+});
+
+const desc = document.getElementById("describe-out");
+try {
+  desc.textContent = JSON.stringify(anytable.describe(), null, 2);
+} catch (e) {
+  desc.textContent = "describe() unavailable in this build.";
+}
+</script>
+</body>
+</html>
