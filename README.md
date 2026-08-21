@@ -82,7 +82,7 @@ Or straight from a CDN, no build step:
 <script src="https://cdn.jsdelivr.net/npm/rendertable/dist/index.global.js"></script>
 <div id="app"></div>
 <script>
-  rendertable.renderTable("#app", DATA);
+  rendertable("#app", DATA);
 </script>
 ```
 
