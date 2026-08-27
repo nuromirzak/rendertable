@@ -1,6 +1,6 @@
 {
   "name": "rendertable",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Render any JSON, object, or CSV into a sortable, searchable, filterable HTML table. Nested fields auto-unwrapped. Zero dependencies.",
   "type": "module",
   "main": "./dist/index.cjs",

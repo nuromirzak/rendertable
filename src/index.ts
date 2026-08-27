@@ -407,6 +407,9 @@ export function renderTable(
   let sortDir = 1;
   const pageSize = opts.pageSize && opts.pageSize > 0 ? Math.floor(opts.pageSize) : 0;
   let page = 0;
+  // draw() rebuilds the whole <table>, destroying the filter inputs. Remember which
+  // filter column was focused (and its caret) so we can restore it after the redraw.
+  let focusFilter: { col: string; start: number | null; end: number | null } | null = null;
 
   const numeric: Record<string, boolean> = {};
   visible.forEach((c) => {
@@ -617,10 +620,21 @@ export function renderTable(
         inp.addEventListener("input", () => {
           colFilters[c] = inp.value;
           page = 0;
+          focusFilter = { col: c, start: inp.selectionStart, end: inp.selectionEnd };
           draw();
         });
         inp.addEventListener("click", (e) => e.stopPropagation());
         th.appendChild(inp);
+        if (focusFilter && focusFilter.col === c) {
+          const f = focusFilter;
+          focusFilter = null;
+          inp.focus();
+          try {
+            inp.setSelectionRange(f.start, f.end);
+          } catch (e) {
+            /* setSelectionRange throws on some input types; focus alone is fine */
+          }
+        }
         ftr.appendChild(th);
       });
       thead.appendChild(ftr);
